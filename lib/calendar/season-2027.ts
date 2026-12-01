@@ -59,7 +59,7 @@ export const season2027: Season = {
       source: 'Save-the-date post on Facebook, late November 2026', lastVerified: '2026-12-01',
     },
     expected({ id: 'rorallymarathon', month: 7, name: 'RoRallyMarathon', category: 'race', location: 'Râmnicu Sărat', region: 'Muntenia', href: 'https://www.facebook.com/RoRallyMarathon' }),
-    expected({ id: 'touratech-rally-romania', month: 7, name: 'Touratech Rally Romania', category: 'adventure', location: 'Cheile Grădiștei', region: 'Transilvania', organizer: 'Touratech Romania' }),
+    expected({ id: 'touratech-rally-romania', month: 7, name: 'Touratech Rally Romania', category: 'adventure', organizer: 'Touratech Romania' }),
     {
       id: 'red-bull-romaniacs', name: 'Red Bull Romaniacs', startDate: '2027-07-27', endDate: '2027-07-31',
       category: 'race', status: 'confirmed', location: 'Sibiu', region: 'Transilvania',
