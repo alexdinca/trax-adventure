@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { Container, Spacer } from '@/components/ui/Container';
-import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
+import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/legacy/Typography';
 import { ROUTES, WAYPOINTS } from './briefing-data';
 
 const CarpathianRidgeMap = dynamic(() => import('@/components/CarpathianRidgeMap'), { ssr: false });

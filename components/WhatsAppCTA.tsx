@@ -1,6 +1,6 @@
 'use client';
 import { useAptabase } from '@aptabase/react';
-import { BUTTON_CLASSES } from './ui/Button';
+import { BUTTON_CLASSES, WhatsAppIcon } from './ui/Button';
 
 interface WhatsAppCTAProps {
   label: string;
@@ -18,7 +18,8 @@ export function WhatsAppCTA({ label, source, href, eventName = 'join_button_clic
 
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" onClick={handleClick} className={BUTTON_CLASSES}>
-      {label}
+      <WhatsAppIcon className="w-6 h-6" />
+      <span>{label}</span>
     </a>
   );
 }

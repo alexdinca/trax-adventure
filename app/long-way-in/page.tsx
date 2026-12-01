@@ -18,15 +18,15 @@ export const metadata: Metadata = {
 
 export default function LongWayInPage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24 relative">
+    <div className="min-h-screen pb-24 relative">
       {/* Hero */}
-      <div className="pt-32 pb-20 md:pb-32">
+      <div className="pt-12 md:pt-16 pb-20 md:pb-32">
         <Container>
           <div className="flex flex-col gap-6">
-            <MonoLabel className="text-trax-red">FIVE DAYS. ONE COUNTRY.</MonoLabel>
+            <MonoLabel className="text-trax-ochre">FIVE DAYS. ONE COUNTRY.</MonoLabel>
             <Headline className="text-5xl md:text-6xl leading-tight">The Long Way In</Headline>
-            <SubHeadline className="text-2xl md:text-3xl text-trax-grey max-w-3xl">A five-day TRAX experience across ACT Romania</SubHeadline>
-            <Body className="text-lg text-trax-grey max-w-2xl mt-4">Five days. One country. No shortcuts.</Body>
+            <SubHeadline className="text-2xl md:text-3xl text-trax-ash max-w-3xl">A five-day TRAX experience across ACT Romania</SubHeadline>
+            <Body className="text-lg text-trax-ash max-w-2xl mt-4">Five days. One country. No shortcuts.</Body>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <WhatsAppCTA label="Request Access" source="the_long_way_in_page" href={whatsappLink('Salut,\nVreau să mă alătur experienței The Long Way In.\nÎmi dai te rog mai multe detalii?')} />
             </div>
@@ -40,7 +40,7 @@ export default function LongWayInPage() {
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start mb-20">
           <div className="md:col-span-7">
-            <SubHeadline className="text-trax-red mb-6">The Purpose</SubHeadline>
+            <SubHeadline className="text-trax-ochre mb-6">The Purpose</SubHeadline>
             <Headline className="mb-8">This Is Not About Crossing Romania</Headline>
             <Body className="text-lg space-y-6">
               <p>ACT Romania already maps the land. TRAX maps the experience.</p>
@@ -50,7 +50,7 @@ export default function LongWayInPage() {
           </div>
           <div className="md:col-span-5 flex items-center">
             <div className="w-full aspect-square bg-trax-grey/10 rounded-lg flex items-center justify-center">
-              <div className="text-center text-trax-grey">
+              <div className="text-center text-trax-ash">
                 <div className="text-sm">Route Visualization</div>
               </div>
             </div>
@@ -68,7 +68,7 @@ export default function LongWayInPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="flex items-center justify-center">
             <div className="w-full aspect-[1/2] bg-trax-grey/10 rounded-lg flex items-center justify-center">
-              <div className="text-center text-trax-grey">
+              <div className="text-center text-trax-ash">
                 <div className="text-sm">Route Map</div>
                 <div className="text-xs mt-2">North → South</div>
               </div>
@@ -84,7 +84,7 @@ export default function LongWayInPage() {
               { label: 'Accommodation', value: 'Small hotels & guesthouses (camping optional)' },
             ].map((item) => (
               <div key={item.label}>
-                <MonoLabel className="text-trax-red">{item.label}</MonoLabel>
+                <MonoLabel className="text-trax-ochre">{item.label}</MonoLabel>
                 <Body className="text-xl mt-2">{item.value}</Body>
               </div>
             ))}
@@ -106,7 +106,7 @@ export default function LongWayInPage() {
             { label: 'Evening', text: 'Food, stories, rest. Phones down when it matters. Some moments stay undocumented.' },
           ].map((item) => (
             <div key={item.label}>
-              <SubHeadline className="text-trax-red mb-4">{item.label}</SubHeadline>
+              <SubHeadline className="text-trax-ochre mb-4">{item.label}</SubHeadline>
               <Body className="text-lg leading-relaxed">{item.text}</Body>
             </div>
           ))}
@@ -126,8 +126,8 @@ export default function LongWayInPage() {
             <p>Wooden churches in Maramureș. Painted monasteries in Bucovina. Transylvania's farmland and citadels. The quiet ridges of the Apuseni. The route ends high, on Transalpina and Transfăgărășan.</p>
           </Body>
           <div className="border-l-2 border-trax-red pl-6 py-4">
-            <MonoLabel className="text-sm text-trax-grey">Note</MonoLabel>
-            <Body className="text-sm text-trax-grey mt-2">Riders must respect all local regulations and border areas. No off-track riding.</Body>
+            <MonoLabel className="text-sm text-trax-ash">Note</MonoLabel>
+            <Body className="text-sm text-trax-ash mt-2">Riders must respect all local regulations and border areas. No off-track riding.</Body>
           </div>
         </div>
       </Container>
@@ -141,22 +141,22 @@ export default function LongWayInPage() {
         <Headline className="mb-12">This Experience Has a Filter</Headline>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            <SubHeadline className="text-trax-grey mb-6">This Is Not For</SubHeadline>
+            <SubHeadline className="text-trax-ash mb-6">This Is Not For</SubHeadline>
             <ul className="space-y-4">
               {['First-time off-road riders', 'Content-first mindsets', 'Those in a hurry', 'Riders looking for hand-holding'].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="text-trax-red mt-1">•</span>
+                  <span className="text-trax-ochre mt-1">•</span>
                   <Body className="text-lg">{item}</Body>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <SubHeadline className="text-trax-red mb-6">This Is For</SubHeadline>
+            <SubHeadline className="text-trax-ochre mb-6">This Is For</SubHeadline>
             <ul className="space-y-4">
               {['Experienced adventure riders', 'People comfortable with discomfort', 'Riders who value depth over highlights', 'Those ready for five demanding days'].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="text-trax-red mt-1">•</span>
+                  <span className="text-trax-ochre mt-1">•</span>
                   <Body className="text-lg">{item}</Body>
                 </li>
               ))}
@@ -198,7 +198,7 @@ export default function LongWayInPage() {
               { label: 'Support', value: 'Self-supported riding with TRAX coordination' },
             ].map((item) => (
               <li key={item.label} className="flex flex-col sm:flex-row sm:gap-6">
-                <MonoLabel className="text-trax-red flex-shrink-0">{item.label}</MonoLabel>
+                <MonoLabel className="text-trax-ochre flex-shrink-0">{item.label}</MonoLabel>
                 <Body className="text-lg">{item.value}</Body>
               </li>
             ))}
@@ -227,12 +227,12 @@ export default function LongWayInPage() {
 
       <Container>
         <div className="text-center py-20">
-          <Body className="text-lg text-trax-grey italic max-w-2xl mx-auto">
+          <Body className="text-lg text-trax-ash italic max-w-2xl mx-auto">
             You won't remember every kilometer.
             <br />
             You'll remember the ones that nearly stopped you.
           </Body>
-          <MonoLabel className="text-trax-red mt-6">#OnTRAX</MonoLabel>
+          <MonoLabel className="text-trax-ochre mt-6">#OnTRAX</MonoLabel>
         </div>
       </Container>
     </div>

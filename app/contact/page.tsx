@@ -21,12 +21,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24">
+    <div className="min-h-screen pb-24">
       <Container>
         <Spacer size="lg" />
         <MonoLabel className="mb-6 block">Contact</MonoLabel>
         <Headline className="mb-8 max-w-3xl">
-          Answered by a person, <span className="text-trax-red">not a system.</span>
+          Answered by a person, <span className="text-trax-ochre">not a system.</span>
         </Headline>
 
         <Divider />
@@ -72,7 +72,7 @@ export default function ContactPage() {
                     href={c.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-sm uppercase tracking-widest text-trax-red hover:text-trax-white transition-colors border-b border-trax-red/40 hover:border-trax-white pb-1"
+                    className="font-mono text-sm uppercase tracking-widest text-trax-ochre hover:text-trax-white transition-colors border-b border-trax-red/40 hover:border-trax-white pb-1"
                   >
                     {c.label} →
                   </a>
@@ -104,16 +104,16 @@ export default function ContactPage() {
             For what each experience asks of a rider, read its page under{' '}
             <Link
               href="/experiences"
-              className="text-trax-red hover:text-trax-white transition-colors"
+              className="text-trax-ochre hover:text-trax-white transition-colors"
             >
               experiences
             </Link>
             . For dates, see the{' '}
-            <Link href="/calendar" className="text-trax-red hover:text-trax-white transition-colors">
+            <Link href="/calendar" className="text-trax-ochre hover:text-trax-white transition-colors">
               calendar
             </Link>
             . For how personal data is handled, see{' '}
-            <Link href="/privacy" className="text-trax-red hover:text-trax-white transition-colors">
+            <Link href="/privacy" className="text-trax-ochre hover:text-trax-white transition-colors">
               privacy
             </Link>
             .

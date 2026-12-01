@@ -22,12 +22,12 @@ export function ExperiencesClient() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 relative">
+    <div className="min-h-screen pt-12 md:pt-16 pb-24 relative">
       <Container>
         <MonoLabel className="mb-8 block">The Index</MonoLabel>
         <Headline className="mb-12 max-w-3xl">
           TRAX designs experiences, not itineraries.{' '}
-          <span className="text-trax-grey block mt-2">Five levels. Each with a role. Each earned.</span>
+          <span className="text-trax-ash block mt-2">Five levels. Each with a role. Each earned.</span>
         </Headline>
 
         <Spacer size="md" />
@@ -45,18 +45,18 @@ export function ExperiencesClient() {
                 alt="Dobrogea"
                 width={700}
                 height={400}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 trax-image"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex justify-between items-start mb-4">
-              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-red transition-colors">Dobrogea Calling</h3>
+              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-ochre transition-colors">Dobrogea Calling</h3>
               <MonoLabel>RO</MonoLabel>
             </div>
-            <p className="font-body text-trax-grey text-xs mb-2">1st – 3rd May</p>
-            <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors mb-6">
+            <p className="font-body text-trax-ash text-xs mb-2">1st – 3rd May</p>
+            <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors mb-6">
               650km across Dobrogea. Ancient terrain, quiet effort, shared discovery. No tour guides, no performance metrics.
             </p>
-            <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
+            <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
           </Link>
 
           {/* Out There — active */}
@@ -71,18 +71,18 @@ export function ExperiencesClient() {
                 alt="Out There"
                 width={700}
                 height={400}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 trax-image"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex justify-between items-start mb-4">
-              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-red transition-colors">Out There</h3>
+              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-ochre transition-colors">Out There</h3>
               <MonoLabel>RO</MonoLabel>
             </div>
-            <p className="font-body text-trax-grey text-xs mb-2">14th – 16th August</p>
-            <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors mb-6">
+            <p className="font-body text-trax-ash text-xs mb-2">14th – 16th August</p>
+            <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors mb-6">
               Self-supported off-road riding and remote camping. Ride remote, camp without infrastructure, live intentionally off the bike.
             </p>
-            <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
+            <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
           </Link>
 
           {/* Carpathian Ridge — postponed 31 Jul 2026, no new date */}
@@ -97,26 +97,26 @@ export function ExperiencesClient() {
                 alt="Carpathian Ridge"
                 width={700}
                 height={400}
-                className="w-full h-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105 trax-image"
+                className="w-full h-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex justify-between items-start mb-4">
-              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-red transition-colors">Carpathian Ridge</h3>
+              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-ochre transition-colors">Carpathian Ridge</h3>
               <MonoLabel>RO</MonoLabel>
             </div>
             {/* The struck date says a decision was made, where a missing date
                 would only look like an oversight. */}
             <p className="flex items-center gap-3 mb-2">
-              <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-trax-red border border-trax-red/60 px-2 py-0.5">
+              <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-trax-ochre border border-trax-red/60 px-2 py-0.5">
                 Postponed
               </span>
-              <span className="font-body text-trax-grey text-xs line-through">28th – 30th August</span>
+              <span className="font-body text-trax-ash text-xs line-through">28th – 30th August</span>
             </p>
-            <p className="font-body text-trax-grey text-xs mb-2">To be rescheduled</p>
-            <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors mb-6">
+            <p className="font-body text-trax-ash text-xs mb-2">To be rescheduled</p>
+            <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors mb-6">
               Three days of sustained mountain riding in the Carpathians. Fatigue as design. Technical terrain. Honest mountains.
             </p>
-            <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
+            <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
           </Link>
 
           {/* The Ground — active */}
@@ -131,18 +131,18 @@ export function ExperiencesClient() {
                 alt="The Ground"
                 width={700}
                 height={400}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 trax-image"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex justify-between items-start mb-4">
-              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-red transition-colors">The Ground</h3>
+              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-ochre transition-colors">The Ground</h3>
               <MonoLabel>RO</MonoLabel>
             </div>
-            <p className="font-body text-trax-grey text-xs mb-2">14th November</p>
-            <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors mb-6">
+            <p className="font-body text-trax-ash text-xs mb-2">14th November</p>
+            <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors mb-6">
               One year since the first TRAX gathering. A return to where it began. Open training day at TCS Racing Park.
             </p>
-            <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
+            <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
           </Link>
 
           {/* The Long Way In — active */}
@@ -157,18 +157,18 @@ export function ExperiencesClient() {
                 alt="The Long Way In"
                 width={700}
                 height={400}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 trax-image"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex justify-between items-start mb-4">
-              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-red transition-colors">The Long Way In</h3>
+              <h3 className="font-sans text-2xl md:text-3xl text-trax-white group-hover:text-trax-ochre transition-colors">The Long Way In</h3>
               <MonoLabel>RO</MonoLabel>
             </div>
-            <p className="font-body text-trax-grey text-xs mb-2">5 Days / Advanced</p>
-            <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors mb-6">
+            <p className="font-body text-trax-ash text-xs mb-2">5 Days / Advanced</p>
+            <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors mb-6">
               1370km across ACT Romania. Maramureș to Transfăgărășan. 45% off-road. Self-supported. No shortcuts.
             </p>
-            <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
+            <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors">See details →</span>
           </Link>
         </div>
       </Container>

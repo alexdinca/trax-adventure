@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,6 +5,31 @@
 :root {
   --background: #0E0F11;
   --foreground: #F4F3EF;
+  /* Public pages: one family, Plex Sans, for headings and body. */
+  --font-body-face: var(--font-plex-sans);
+  /* Label colour flips with the band it sits on (components/ui/Band.tsx). */
+  --label-color: #D0A564;
+}
+
+/* Out of scope of the design refresh: /app and the briefings keep Inter. */
+.trax-app,
+.trax-briefing {
+  --font-body-face: var(--font-inter);
+}
+
+/* Visible focus everywhere on public pages: 3px ochre ring. */
+:where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
+  outline: 3px solid #D0A564;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html {
@@ -184,11 +207,3 @@ body {
   }
 }
 .cal ::selection { background: rgb(var(--cal-accent)); color: #F4F3EF; }
-
-/* The site nav is white text in a blend layer that only works on dark pages.
-   When the calendar is light, CalendarClient sets data-cal-light on <html>. */
-html[data-cal-light] nav ul,
-html[data-cal-light] nav .md\:hidden > button { mix-blend-mode: normal; }
-html[data-cal-light] nav > ul .text-trax-white { color: #0E0F11; }
-html[data-cal-light] nav > ul .text-trax-white:hover { color: #8C1D18; }
-html[data-cal-light] nav .md\:hidden > button span { background-color: #0E0F11; }

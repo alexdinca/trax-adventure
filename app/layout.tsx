@@ -3,7 +3,31 @@ import { AptabaseProvider } from '@aptabase/react';
 import { Analytics } from '@/components/Analytics';
 import { PublicChrome, PublicFooter, BackgroundMark } from '@/components/PublicChrome';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { IBM_Plex_Sans, IBM_Plex_Mono, Inter } from 'next/font/google';
 import './globals.css';
+
+// latin-ext carries the Romanian diacritics (ă â î ș ț).
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plex-sans',
+  display: 'swap',
+});
+// Mono and Inter only for /app and the briefings, which keep their own type.
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500'],
+  variable: '--font-plex-mono',
+  display: 'swap',
+  preload: false,
+});
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['300', '400', '500'],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ridetrax.eu'),
@@ -78,8 +102,8 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-trax-black min-h-screen w-full selection:bg-trax-red selection:text-trax-white relative">
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${inter.variable}`}>
+      <body className="bg-trax-ink min-h-screen w-full selection:bg-trax-burgundy selection:text-trax-bone relative">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

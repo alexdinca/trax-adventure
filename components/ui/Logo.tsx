@@ -1,9 +1,13 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 
+/** The text wordmark (Alex, 1 Dec 2026: keep the wordmark in the header). */
 export const Logo: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <Link href="/" className={`font-sans font-bold text-2xl tracking-[0.2em] text-trax-white select-none ${className}`}>
+  <Link
+    href="/"
+    aria-label="TRAX home"
+    className={`inline-flex items-center min-h-[48px] font-sans font-bold text-2xl tracking-[0.2em] text-trax-bone select-none ${className}`}
+  >
     TRAX
   </Link>
 );

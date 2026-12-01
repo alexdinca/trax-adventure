@@ -23,13 +23,13 @@ export default function ManifestoPage() {
             WE CHASE PRESENCE.
           </p>
 
-          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-white/80 leading-[1.6]">
+          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-bone leading-[1.6]">
             WE BELIEVE COMFORT DULLS INSTINCT,
             <br />
             AND UNCERTAINTY REVEALS CHARACTER.
           </p>
 
-          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-white/80 leading-[1.6]">
+          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-bone leading-[1.6]">
             WE RIDE WHERE MAPS BECOME SUGGESTIONS,
             <br />
             WHERE EFFORT IS SHARED,
@@ -45,7 +45,7 @@ export default function ManifestoPage() {
         </div>
 
         <div className="mt-16 md:mt-24">
-          <p className="font-mono text-xs md:text-sm uppercase tracking-widest text-trax-grey/60">
+          <p className="font-mono text-xs md:text-sm uppercase tracking-widest text-trax-ash">
             TRAX, MMXXV
           </p>
         </div>

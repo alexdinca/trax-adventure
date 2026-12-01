@@ -23,17 +23,17 @@ export const metadata: Metadata = {
 
 export default function OutTherePage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24 relative">
+    <div className="min-h-screen pb-24 relative">
       {/* Hero */}
       <div className="relative w-full h-[70vh] flex flex-col justify-end pb-24">
         <div className="absolute inset-0 z-0">
-          <Image src="/assets/out-there/bliss-there.jpg" alt="Loaded adventure motorcycle on a remote Romanian trail" fill className="object-cover trax-image" sizes="100vw" priority />
-          <div className="absolute inset-0 bg-gradient-to-t from-trax-black via-transparent to-transparent" />
+          <Image src="/assets/out-there/bliss-there.jpg" alt="Loaded adventure motorcycle on a remote Romanian trail" fill className="object-cover" sizes="100vw" priority />
+          <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-trax-ink via-trax-ink/75 to-transparent" />
         </div>
         <Container className="relative z-10">
           <MonoLabel className="mb-4 block">A TRAX Experience · Romania</MonoLabel>
-          <h1 className="font-sans text-trax-white text-5xl md:text-7xl font-medium tracking-trax-wide leading-none mb-4">Out There</h1>
-          <p className="font-body text-trax-white/80 text-xl md:text-2xl font-light italic">Carry what matters. Leave the rest behind.</p>
+          <h1 className="font-sans text-trax-white text-5xl md:text-7xl font-medium tracking-normal leading-none mb-4">Out There</h1>
+          <p className="font-body text-trax-bone text-xl md:text-2xl font-normal">Carry what matters. Leave the rest behind.</p>
         </Container>
       </div>
 
@@ -45,15 +45,15 @@ export default function OutTherePage() {
           <div>
             <MonoLabel className="mb-6 block">The Threshold</MonoLabel>
             <SubHeadline>Why Out There Exists</SubHeadline>
-            <Image src="/assets/out-there/out-there.jpg" alt="Aerial view of a rider on a valley road" width={600} height={750} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/out-there/out-there.jpg" alt="Aerial view of a rider on a valley road" width={600} height={750} className="w-full h-[600px] object-cover" />
           </div>
           <div>
             <Spacer size="md" />
             <Body className="text-xl md:text-2xl leading-relaxed mb-6">
-              Every rider reaches a point where day rides stop being enough. Not because the riding got boring. <span className="text-trax-red font-medium">Because coming home started feeling too easy.</span>
+              Every rider reaches a point where day rides stop being enough. Not because the riding got boring. <span className="text-trax-ochre font-medium">Because coming home started feeling too easy.</span>
             </Body>
-            <Body className="mb-6">Out There is the first threshold. Three days, two nights. You leave Bucharest with everything you need strapped to the bike, and for one weekend, <span className="text-trax-red font-medium">home is wherever you stop.</span></Body>
-            <Body>You don&apos;t need much. <span className="text-trax-red font-medium">Comfort is negotiable.</span></Body>
+            <Body className="mb-6">Out There is the first threshold. Three days, two nights. You leave Bucharest with everything you need strapped to the bike, and for one weekend, <span className="text-trax-ochre font-medium">home is wherever you stop.</span></Body>
+            <Body>You don&apos;t need much. <span className="text-trax-ochre font-medium">Comfort is negotiable.</span></Body>
           </div>
         </div>
 
@@ -70,8 +70,8 @@ export default function OutTherePage() {
               { title: 'Loaded Riding', body: 'Carpathian trails with real climbs, rocks and loose surfaces. Medium technical terrain that gets a full vote on how your bike is packed.' },
             ].map((pillar) => (
               <div key={pillar.title} className="bg-trax-white/5 p-6 md:p-8">
-                <h4 className="font-sans text-trax-red text-lg mb-3">{pillar.title}</h4>
-                <Body className="text-trax-white/80">{pillar.body}</Body>
+                <h4 className="font-sans text-trax-ochre text-lg mb-3">{pillar.title}</h4>
+                <Body className="text-trax-bone">{pillar.body}</Body>
               </div>
             ))}
           </div>
@@ -79,8 +79,8 @@ export default function OutTherePage() {
           <Spacer size="lg" />
 
           <div className="bg-trax-white/5 p-8 md:p-12 max-w-2xl">
-            <SubHeadline className="text-trax-red">What This Is Not</SubHeadline>
-            <ul className="space-y-4 font-sans text-trax-grey text-lg mt-8">
+            <SubHeadline className="text-trax-ochre">What This Is Not</SubHeadline>
+            <ul className="space-y-4 font-sans text-trax-ash text-lg mt-8">
               {['Not a camping course', 'Not a survival test', 'Not a guided tour', 'Not glamping. Not even close.'].map((item) => (
                 <li key={item} className="flex items-center gap-3"><span className="w-1 h-1 bg-trax-red rounded-full"></span> {item}</li>
               ))}
@@ -103,10 +103,10 @@ export default function OutTherePage() {
             ].map(({ day, title, body }) => (
               <div key={day} className="bg-trax-black p-6 md:p-8">
                 <div className="flex items-baseline justify-between mb-5 pb-3 border-b border-trax-white/10">
-                  <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-trax-red">Day {day}</span>
+                  <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-trax-ochre">Day {day}</span>
                 </div>
                 <h4 className="font-sans text-trax-white text-xl font-medium mb-4">{title}</h4>
-                <Body className="text-trax-white/70 text-sm md:text-base">{body}</Body>
+                <Body className="text-trax-bone text-sm md:text-base">{body}</Body>
               </div>
             ))}
           </div>
@@ -119,14 +119,14 @@ export default function OutTherePage() {
           <div>
             <MonoLabel className="mb-6 block">The Night</MonoLabel>
             <SubHeadline>Intentionally Undocumented</SubHeadline>
-            <Image src="/assets/out-there/on-there.jpg" alt="Loaded motorcycle in a high meadow at evening" width={600} height={800} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/out-there/on-there.jpg" alt="Loaded motorcycle in a high meadow at evening" width={600} height={800} className="w-full h-[600px] object-cover" />
           </div>
           <div>
             <Spacer size="md" />
             <Body className="mb-6">The high camp is wild. No infrastructure, no facilities, no backup plan parked nearby.</Body>
-            <Body className="mb-6">Phones stay away. Cameras stay down. <span className="text-trax-red font-medium">The nights are intentionally undocumented.</span></Body>
+            <Body className="mb-6">Phones stay away. Cameras stay down. <span className="text-trax-ochre font-medium">The nights are intentionally undocumented.</span></Body>
             <div className="bg-trax-white/5 p-8">
-              <p className="font-body text-trax-white/80 italic leading-relaxed">What you remember without a camera is what you actually keep.</p>
+              <p className="font-body text-trax-bone italic leading-relaxed">What you remember without a camera is what you actually keep.</p>
             </div>
           </div>
         </div>
@@ -139,14 +139,14 @@ export default function OutTherePage() {
           <SubHeadline>Who This Is For</SubHeadline>
           <Body className="mb-6">Out There is a first night in the wild, not a first ride off-road.</Body>
           <Body className="mb-6">For riders who:</Body>
-          <ul className="space-y-4 font-body text-trax-white/80 mt-6 max-w-2xl">
+          <ul className="space-y-4 font-body text-trax-bone mt-6 max-w-2xl">
             {['have solid off-road fundamentals and want to add the overnight', 'can handle climbs, rocks and loose terrain on a loaded bike', 'value simplicity over equipment', 'can carry their own weight, literally'].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <span className="w-1 h-1 bg-trax-red rounded-full mt-2 flex-shrink-0"></span><span>{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-2xl text-trax-grey text-sm">The camping is the threshold. The riding is not. <span className="text-trax-red">Access is granted on mindset and ability, both.</span></p>
+          <p className="mt-6 max-w-2xl text-trax-ash text-sm">The camping is the threshold. The riding is not. <span className="text-trax-ochre">Access is granted on mindset and ability, both.</span></p>
         </div>
 
         <Spacer size="lg" />
@@ -157,7 +157,7 @@ export default function OutTherePage() {
           <SubHeadline>Pack Light. Pack Right.</SubHeadline>
           <Spacer size="md" />
           <Body className="text-xl md:text-2xl leading-relaxed mb-6">Your shelter, your gear, your essentials. A detailed packing list is provided after access is granted.</Body>
-          <Body><span className="text-trax-red font-medium">If you&apos;re questioning whether you need it, you don&apos;t.</span> Excess becomes obvious on the first climb.</Body>
+          <Body><span className="text-trax-ochre font-medium">If you&apos;re questioning whether you need it, you don&apos;t.</span> Excess becomes obvious on the first climb.</Body>
         </div>
 
         <Spacer size="lg" />
@@ -174,9 +174,9 @@ export default function OutTherePage() {
               { label: 'Nights', value: 'Two', sub: 'Cabana, then wild camp' },
             ].map((item) => (
               <div key={item.label} className="space-y-2">
-                <p className="font-sans text-trax-red text-sm tracking-widest uppercase">{item.label}</p>
+                <p className="font-sans text-trax-ochre text-sm tracking-widest uppercase">{item.label}</p>
                 <Body className="text-lg">{item.value}</Body>
-                <p className="font-sans text-trax-grey text-xs">{item.sub}</p>
+                <p className="font-sans text-trax-ash text-xs">{item.sub}</p>
               </div>
             ))}
           </div>
@@ -188,7 +188,7 @@ export default function OutTherePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <div>
             <MonoLabel className="mb-6 block">The Invitation</MonoLabel>
-            <Image src="/assets/out-there/up-there.jpg" alt="Rider standing above a lake" width={600} height={750} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/out-there/up-there.jpg" alt="Rider standing above a lake" width={600} height={750} className="w-full h-[600px] object-cover" />
           </div>
           <div>
             <Spacer size="md" />

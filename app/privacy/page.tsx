@@ -28,12 +28,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24">
+    <div className="min-h-screen pb-24">
       <Container>
         <Spacer size="lg" />
         <MonoLabel className="mb-6 block">Privacy</MonoLabel>
         <Headline className="mb-8 max-w-3xl">
-          Little is collected. <span className="text-trax-red">None of it is sold.</span>
+          Little is collected. <span className="text-trax-ochre">None of it is sold.</span>
         </Headline>
 
         <Divider />
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
           <Section title="Public provenance">
             <Body>
               The serial lookup at{' '}
-              <Link href="/app/m" className="text-trax-red hover:text-trax-white transition-colors">
+              <Link href="/app/m" className="text-trax-ochre hover:text-trax-white transition-colors">
                 /app/m
               </Link>{' '}
               is public and requires no identity. It returns the tier, year, issue date and status
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
             </Body>
             <Body className="mb-6">
               For anything else, message the WhatsApp number on the{' '}
-              <Link href="/contact" className="text-trax-red hover:text-trax-white transition-colors">
+              <Link href="/contact" className="text-trax-ochre hover:text-trax-white transition-colors">
                 contact
               </Link>{' '}
               page and say what you want done. Requests are handled by a person.

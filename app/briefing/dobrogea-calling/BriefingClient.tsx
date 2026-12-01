@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { Container, Spacer } from '@/components/ui/Container';
-import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
+import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/legacy/Typography';
 import { DAY_STATS, DAY_COLORS, ELEVATION_DATA } from './briefing-data';
 
 const LeafletMap = dynamic(() => import('@/components/LeafletMap'), { ssr: false });
