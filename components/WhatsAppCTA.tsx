@@ -9,11 +9,11 @@ interface WhatsAppCTAProps {
   eventName?: string;
 }
 
-export function WhatsAppCTA({ label, source, href, eventName = 'join_button_click' }: WhatsAppCTAProps) {
+export function WhatsAppCTA({ label, source, href, eventName }: WhatsAppCTAProps) {
   const { trackEvent } = useAptabase();
 
   const handleClick = () => {
-    trackEvent(eventName, { source, url: href, timestamp: new Date().toISOString() });
+    trackEvent(eventName ?? 'join_button_click', { source, url: href, timestamp: new Date().toISOString() });
   };
 
   return (

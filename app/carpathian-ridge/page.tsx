@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Container, Spacer } from '@/components/ui/Container';
-import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
-import { WhatsAppCTA } from '@/components/WhatsAppCTA';
+import { Container } from '@/components/ui/Container';
+import { Band } from '@/components/ui/Band';
+import { FactGrid } from '@/components/ui/FactGrid';
+import { DayBlock } from '@/components/ui/DayBlock';
+import { LevelBadge } from '@/components/ui/LevelBadge';
+import { BulletList } from '@/components/ui/BulletList';
+import { Headline, SubHeadline, Body, Label, Em } from '@/components/ui/Typography';
+import { ExperienceHero } from '@/components/ExperienceHero';
+import { HowToJoin } from '@/components/HowToJoin';
+import { StickyJoinBar } from '@/components/StickyJoinBar';
 import { whatsappLink } from '@/lib/whatsapp';
+import { experienceDate } from '@/lib/experiences';
 
 export const metadata: Metadata = {
   title: 'Carpathian Ridge · TRAX',
@@ -21,185 +29,153 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 86400;
+
+const JOIN_HREF = whatsappLink('Salut,\nAm văzut că Carpathian Ridge a fost amânat.\nMă anunți te rog când se reprogramează?');
+const JOIN_SOURCE = 'carpathian_ridge_page';
+const JOIN_EVENT = 'postponed_interest_click';
+
+/** Experience template (docs/design-refresh-plan.md §8.1). Copy unchanged, reordered. */
 export default function CarpathianRidgePage() {
+  const when = experienceDate('carpathian-ridge');
+
   return (
-    <div className="min-h-screen pb-24 relative">
-      {/* Hero */}
-      <div className="relative w-full h-[70vh] flex flex-col justify-end pb-24">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/assets/carpathian-ridge/IMG_6451.jpg"
-            alt="Loaded KTM adventure motorcycle on a ridge above a mountain lake in the Carpathians"
-            fill
-            className="object-cover object-bottom"
-            sizes="100vw"
-            priority
+    <div className="relative">
+      <ExperienceHero
+        photo="/assets/carpathian-ridge/IMG_6451.jpg"
+        photoAlt="Loaded KTM adventure motorcycle on a ridge above a mountain lake in the Carpathians"
+        photoPosition="center bottom"
+        kicker="A TRAX Experience · Romania"
+        name="Carpathian Ridge"
+        plain="Three days of sustained mountain riding in the Romanian Carpathians."
+        date={when.date}
+        dateTag={when.tag}
+        dateTagSolid={when.status === 'postponed'}
+        tagline="An endurance, not an escape."
+      />
+
+      {/* Facts */}
+      <Band tone="paper">
+        <Container>
+          <h2 className="sr-only">The details</h2>
+          <FactGrid
+            items={[
+              { label: 'When', value: 'Postponed', note: 'To be rescheduled' },
+              { label: 'Where', value: 'Sibiu → Ranca', note: 'Cabana nights, mountain days' },
+              { label: 'Length', value: '3 days / 2 nights' },
+              { label: 'Level', value: <LevelBadge level="hard" className="!text-[22px] md:!text-[26px]" />, note: 'Technical, sustained' },
+              { label: 'Bike', value: 'Maxitrail or enduro', note: 'Experienced riders only' },
+              { label: 'Sleeping', value: 'Sibiu, then Ranca', note: 'Two nights, two roofs' },
+              { label: 'Support', value: 'None', note: 'You and your bike' },
+              { label: 'Group size', value: 'Small group' },
+            ]}
           />
-          <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-trax-ink via-trax-ink/75 to-transparent" />
-        </div>
-        <Container className="relative z-10">
-          <div className="flex flex-wrap items-center gap-4 mb-4">
-            <MonoLabel className="block">A TRAX Experience · Romania</MonoLabel>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-trax-ochre border border-trax-red/60 px-2 py-0.5">
-              Postponed
-            </span>
-          </div>
-          <h1 className="font-sans text-trax-white text-5xl md:text-7xl font-medium tracking-normal leading-none mb-4">Carpathian Ridge</h1>
-          <p className="font-body text-trax-bone text-xl md:text-2xl font-normal">An endurance, not an escape.</p>
-          <p className="font-mono text-xs text-trax-ash uppercase tracking-widest mt-4">To be rescheduled</p>
         </Container>
-      </div>
+      </Band>
 
-      <Container>
-        <Divider />
-
-        {/* 01 — Why the Carpathians */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-          <div>
-            <MonoLabel className="mb-6 block">The Character</MonoLabel>
-            <SubHeadline>Why the Carpathians</SubHeadline>
-            <Image src="/assets/carpathian-ridge/IMG_6440.jpg" alt="Cockpit point of view riding a rocky ridgeline trail" width={600} height={750} className="w-full h-[600px] object-cover" />
-          </div>
-          <div>
-            <Spacer size="md" />
-            <Body className="mb-6">The Carpathians don&apos;t impress loudly. <span className="text-trax-ochre font-medium">They wear you down.</span></Body>
-            <Body className="mb-6">Long forest climbs. Narrow ridgelines. Rocky descents that punish impatience. Weather that changes the rules mid-day.</Body>
-            <Body className="mb-6">These are the same trails that hosted the <span className="text-trax-ochre font-medium">KTM Europe Adventure Rally</span> in 2025. Not because they are friendly. Because they are honest.</Body>
-            <Body>Here, skill matters. <span className="text-trax-ochre font-medium">Judgment matters more.</span></Body>
-          </div>
-        </div>
-
-        <Spacer size="lg" />
-
-        {/* 02 — What This Is */}
-        <div className="border-t border-trax-grey/20 pt-16">
-          <MonoLabel className="mb-6 block">The Experience</MonoLabel>
-          <SubHeadline>What This Is</SubHeadline>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      {/* What it is */}
+      <Band tone="paper" className="!pt-0">
+        <Container>
+          <Label className="mb-4 block">The Experience</Label>
+          <Headline className="mb-8">What This Is</Headline>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { title: 'Sustained Mountain Riding', body: 'Not one hard section. Three days of consistency. Forest and alpine trails, long technical climbs, changing grip and altitude. Fatigue is part of the design.' },
               { title: 'Skill Under Pressure', body: "Physical fatigue, mental load, decisions that have to be right the first time. You don't conquer this terrain. You adapt to it." },
               { title: 'Shared Responsibility', body: "The mountains don't allow shortcuts. We ride as a group, manage risk together, finish together. Strength here isn't loud. It's reliable." },
             ].map((pillar) => (
-              <div key={pillar.title} className="bg-trax-white/5 p-6 md:p-8">
-                <h4 className="font-sans text-trax-ochre text-lg mb-3">{pillar.title}</h4>
-                <Body className="text-trax-bone">{pillar.body}</Body>
+              <div key={pillar.title} className="border-t-2 border-trax-ink pt-5">
+                <SubHeadline className="!mb-3">{pillar.title}</SubHeadline>
+                <Body>{pillar.body}</Body>
               </div>
             ))}
           </div>
 
-          <Spacer size="lg" />
-
-          <div className="bg-trax-white/5 p-8 md:p-12 max-w-2xl">
-            <SubHeadline className="text-trax-ochre">What This Is Not</SubHeadline>
-            <ul className="space-y-4 font-sans text-trax-ash text-lg mt-8">
-              {['Not a race', 'Not a guided tour', 'Not a training camp', 'Not a place to learn the basics'].map((item) => (
-                <li key={item} className="flex items-center gap-3"><span className="w-1 h-1 bg-trax-red rounded-full"></span> {item}</li>
-              ))}
-            </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start mt-16 md:mt-24">
+            <div>
+              <Label className="mb-4 block">The Character</Label>
+              <Headline className="mb-6">Why the Carpathians</Headline>
+              <Body className="mb-5">The Carpathians don&apos;t impress loudly. <Em>They wear you down.</Em></Body>
+              <Body className="mb-5">Long forest climbs. Narrow ridgelines. Rocky descents that punish impatience. Weather that changes the rules mid-day.</Body>
+              <Body className="mb-5">These are the same trails that hosted the <Em>KTM Europe Adventure Rally</Em> in 2025. Not because they are friendly. Because they are honest.</Body>
+              <Body>Here, skill matters. <Em>Judgment matters more.</Em></Body>
+            </div>
+            <Image src="/assets/carpathian-ridge/IMG_6440.jpg" alt="Cockpit point of view riding a rocky ridgeline trail" width={600} height={750} sizes="(min-width: 768px) 50vw, 100vw" className="w-full h-[420px] md:h-[600px] object-cover" />
           </div>
-        </div>
+        </Container>
+      </Band>
 
-        <Spacer size="lg" />
+      {/* Day by day */}
+      <Band tone="paper" className="!pt-0">
+        <Container>
+          <Label className="mb-4 block">The Flow</Label>
+          <Headline className="mb-10">Three Days</Headline>
+          <DayBlock
+            days={[
+              { title: 'Into the Forest', route: 'Sibiu → Sibiu', km: 142, body: 'The group forms in the Sibiu area and the mountains start immediately. Forest roads first, then the terrain sharpens. The day ends back in Sibiu. A real bed, because tomorrow asks for everything.' },
+              { title: 'The Ridge', route: 'Sibiu → Ranca', km: 260, body: 'The long day. The group moves south through the high country toward Ranca, climbing into alpine terrain where the trees stop and the exposure starts. You arrive at the cabana tired in a way a day ride never makes you. That was the intention.' },
+              { title: 'The Way Down', km: 165, body: "The mountains don't get easier on the last day. You do the same work with less in the tank, and that is the actual test. By afternoon the trails release you back to asphalt, and everyone rides home carrying the same three days." },
+            ]}
+          />
 
-        {/* 03 — Three Days */}
-        <div className="border-t border-trax-grey/20 pt-16">
-          <MonoLabel className="mb-6 block">The Flow</MonoLabel>
-          <SubHeadline>Three Days</SubHeadline>
-          <Spacer size="lg" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-            <Image src="/assets/carpathian-ridge/IMG_6411.jpg" alt="Loaded adventure motorcycle on winding gravel through the hills" width={600} height={800} className="w-full h-[600px] object-cover" />
-            <div className="flex flex-col gap-[1px] bg-trax-white/10">
-              {[
-                { day: 1, title: 'Into the Forest', body: 'The group forms in the Sibiu area and the mountains start immediately. Forest roads first, then the terrain sharpens. The day ends back in Sibiu. A real bed, because tomorrow asks for everything.' },
-                { day: 2, title: 'The Ridge', body: 'The long day. The group moves south through the high country toward Ranca, climbing into alpine terrain where the trees stop and the exposure starts. You arrive at the cabana tired in a way a day ride never makes you. That was the intention.' },
-                { day: 3, title: 'The Way Down', body: "The mountains don't get easier on the last day. You do the same work with less in the tank, and that is the actual test. By afternoon the trails release you back to asphalt, and everyone rides home carrying the same three days." },
-              ].map(({ day, title, body }) => (
-                <div key={day} className="bg-trax-black p-6 md:p-8">
-                  <div className="flex items-baseline justify-between mb-4 pb-3 border-b border-trax-white/10">
-                    <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-trax-ochre">Day {day}</span>
-                    <span className="font-sans text-trax-white text-lg font-medium">{title}</span>
-                  </div>
-                  <Body className="text-trax-bone text-sm md:text-base">{body}</Body>
-                </div>
-              ))}
+          <div className="mt-16 md:mt-24 max-w-[62ch]">
+            <Label className="mb-4 block">The Nights</Label>
+            <Headline className="mb-6">Recovery Is Part of the Design</Headline>
+            <Body className="mb-5">Two nights, two roofs. Sibiu, then a cabana in Ranca.</Body>
+            <Body className="mb-5">This is not comfort. <Em>It&apos;s arithmetic.</Em> Three days of technical mountain riding require real recovery, and the terrain takes everything a camp would have asked of you.</Body>
+            <Body>Evenings are quiet. Stories are short. <Em>Sleep is earned.</Em></Body>
+          </div>
+        </Container>
+      </Band>
+
+      {/* Who it is for / what it is not */}
+      <Band tone="ink">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+            <div>
+              <Label className="mb-4 block">The Filter</Label>
+              <Headline className="mb-6">Who This Is For</Headline>
+              <Body className="mb-5">Carpathian Ridge is not a first TRAX experience.</Body>
+              <Body className="mb-4">It requires experienced maxitrail and enduro riders who:</Body>
+              <BulletList items={['are comfortable riding tired', 'can manage a heavy bike in technical terrain', 'respect mountain conditions and changing weather', 'understand group discipline']} />
+              <Body className="mt-6">There is no support crew, no chase vehicle, no luggage transfer. You, your bike, and your judgment. <Em>Access is reviewed, not sold.</Em></Body>
+            </div>
+            <div>
+              <SubHeadline className="md:mt-12">What This Is Not</SubHeadline>
+              <BulletList items={['Not a race', 'Not a guided tour', 'Not a training camp', 'Not a place to learn the basics']} />
             </div>
           </div>
-        </div>
+        </Container>
+      </Band>
 
-        <Spacer size="lg" />
-
-        {/* 04 — Recovery Is Part of the Design */}
-        <div className="border-t border-trax-grey/20 pt-16">
-          <MonoLabel className="mb-6 block">The Nights</MonoLabel>
-          <SubHeadline>Recovery Is Part of the Design</SubHeadline>
-          <Spacer size="md" />
-          <Body className="text-xl md:text-2xl leading-relaxed mb-6">Two nights, two roofs. Sibiu, then a cabana in Ranca.</Body>
-          <Body className="mb-6">This is not comfort. <span className="text-trax-ochre font-medium">It&apos;s arithmetic.</span> Three days of technical mountain riding require real recovery, and the terrain takes everything a camp would have asked of you.</Body>
-          <Body>Evenings are quiet. Stories are short. <span className="text-trax-ochre font-medium">Sleep is earned.</span></Body>
-        </div>
-
-        <Spacer size="lg" />
-
-        {/* 05 — Who This Is For */}
-        <div className="border-t border-trax-grey/20 pt-16">
-          <MonoLabel className="mb-6 block">The Filter</MonoLabel>
-          <SubHeadline>Who This Is For</SubHeadline>
-          <Body className="mb-6">Carpathian Ridge is not a first TRAX experience.</Body>
-          <Body className="mb-6">It requires experienced maxitrail and enduro riders who:</Body>
-          <ul className="space-y-4 font-body text-trax-bone mt-6 max-w-2xl">
-            {['are comfortable riding tired', 'can manage a heavy bike in technical terrain', 'respect mountain conditions and changing weather', 'understand group discipline'].map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <span className="w-1 h-1 bg-trax-red rounded-full mt-2 flex-shrink-0"></span><span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-2xl text-trax-ash text-sm">There is no support crew, no chase vehicle, no luggage transfer. You, your bike, and your judgment. <span className="text-trax-ochre">Access is reviewed, not sold.</span></p>
-        </div>
-
-        <Spacer size="lg" />
-
-        {/* 06 — The Details */}
-        <div className="border-t border-trax-grey/20 pt-16">
-          <MonoLabel className="mb-6 block">When &amp; Where</MonoLabel>
-          <SubHeadline>The Details</SubHeadline>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
-            {[
-              { label: 'Duration', value: '3 Days / 2 Nights', sub: 'Postponed · To be rescheduled' },
-              { label: 'Base', value: 'Sibiu → Ranca', sub: 'Cabana nights, mountain days' },
-              { label: 'Terrain', value: 'Forest & Alpine', sub: 'Technical, sustained' },
-              { label: 'Support', value: 'None', sub: 'You and your bike' },
-            ].map((item) => (
-              <div key={item.label} className="space-y-2">
-                <p className="font-sans text-trax-ochre text-sm tracking-widest uppercase">{item.label}</p>
-                <Body className="text-lg">{item.value}</Body>
-                <p className="font-sans text-trax-ash text-xs">{item.sub}</p>
-              </div>
-            ))}
+      {/* Photos */}
+      <Band tone="ink" className="!pt-0">
+        <Container>
+          <h2 className="sr-only">Photos</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <Image src="/assets/carpathian-ridge/IMG_6411.jpg" alt="Loaded adventure motorcycle on winding gravel through the hills" width={600} height={800} sizes="(min-width: 768px) 50vw, 100vw" className="w-full h-[420px] md:h-[600px] object-cover" />
+            <Image src="/assets/carpathian-ridge/IMG_6444.jpg" alt="Loaded adventure motorcycle at the top of the ridge with mountain ranges to the horizon" width={600} height={750} sizes="(min-width: 768px) 50vw, 100vw" className="w-full h-[420px] md:h-[600px] object-cover" />
           </div>
-        </div>
+        </Container>
+      </Band>
 
-        <Spacer size="xl" />
+      {/* Postponed: no steps, because there is no place to confirm yet. */}
+      <HowToJoin
+        label="Tell me when it runs"
+        source={JOIN_SOURCE}
+        eventName={JOIN_EVENT}
+        href={JOIN_HREF}
+        showSteps={false}
+        intro={
+          <>
+            <Body>Carpathian Ridge runs with a small group. The mountains set the limit, not the marketing.</Body>
+            <Body>This one has been postponed. There is no new date yet, and there will not be one until it can be ridden properly.</Body>
+            <Body>When it is set, it appears here first.</Body>
+          </>
+        }
+      />
 
-        {/* 07 — The Invitation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-          <div>
-            <MonoLabel className="mb-6 block">The Invitation</MonoLabel>
-            <Image src="/assets/carpathian-ridge/IMG_6444.jpg" alt="Loaded adventure motorcycle at the top of the ridge with mountain ranges to the horizon" width={600} height={750} className="w-full h-[600px] object-cover" />
-          </div>
-          <div>
-            <Spacer size="md" />
-            <Body className="text-xl md:text-2xl leading-relaxed mb-6">Carpathian Ridge runs with a small group. The mountains set the limit, not the marketing.</Body>
-            <Body className="mb-6">This one has been postponed. There is no new date yet, and there will not be one until it can be ridden properly.</Body>
-            <Body className="mb-8">When it is set, it appears here first.</Body>
-            <WhatsAppCTA label="Tell me when it runs" source="carpathian_ridge_page" eventName="postponed_interest_click" href={whatsappLink('Salut,\nAm văzut că Carpathian Ridge a fost amânat.\nMă anunți te rog când se reprogramează?')} />
-          </div>
-        </div>
-
-        <div className="text-center mt-24 opacity-40">
-          <p className="font-sans text-sm tracking-widest text-trax-white">#CarpathianRidge · #OnTRAX</p>
-        </div>
-      </Container>
+      <StickyJoinBar name="Carpathian Ridge" date={`Postponed · ${when.date}`} href={JOIN_HREF} source={JOIN_SOURCE} eventName={JOIN_EVENT} />
     </div>
   );
 }

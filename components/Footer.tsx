@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAptabase } from '@aptabase/react';
 import { Container } from './ui/Container';
 import { buttonClasses, WhatsAppIcon } from './ui/Button';
+import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
 
 /**
  * Footer (docs/design-refresh-plan.md §7.7): ink band, no photo, one sentence,
@@ -11,7 +12,7 @@ import { buttonClasses, WhatsAppIcon } from './ui/Button';
  * Analytics event names and sources are unchanged.
  */
 
-const GROUP_URL = 'https://chat.whatsapp.com/IYnaKYKJsS2DgMljmyMRWD';
+const GROUP_URL = WHATSAPP_GROUP_URL;
 const PHONE_DISPLAY = '+40 721 766 484';
 const PHONE_TEL = '+40721766484';
 
