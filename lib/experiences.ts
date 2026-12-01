@@ -87,19 +87,20 @@ export function experienceCards(lang: Lang = 'en', today = todayInRomania()): Ex
     }));
 }
 
-/** The hero date and its tag for one experience page. */
+/**
+ * What an experience page header says under the name. Same rule as the cards
+ * (Alex, 1 Dec 2026): the date only when a dated edition is coming up,
+ * otherwise the length. No Postponed / Past edition tag.
+ */
 export function experienceDate(slug: string, lang: Lang = 'en', today = todayInRomania()) {
   const e = experiences.find((x) => x.slug === slug);
   if (!e) throw new Error(`Unknown experience: ${slug}`);
   const status = cardStatus(e, today);
+  const upcoming = status === 'open' && !!e.startDate;
   return {
     name: e.name,
-    date: lang === 'ro' ? e.ro.dateLabel : e.dateLabel,
+    date: upcoming ? (lang === 'ro' ? e.ro.dateLabel : e.dateLabel) : (lang === 'ro' ? e.ro.duration : capitalize(e.duration)),
     status,
-    tag:
-      status === 'past' ? (lang === 'ro' ? 'Ediție încheiată' : 'Past edition')
-      : status === 'postponed' ? (lang === 'ro' ? 'Amânat' : 'Postponed')
-      : undefined,
   };
 }
 

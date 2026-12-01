@@ -76,7 +76,6 @@ const en = {
       'This one has been postponed. There is no new date yet, and there will not be one until it can be ridden properly.',
       'When it is set, it appears here first.',
     ],
-    stickyPrefix: 'Postponed',
   },
 };
 
@@ -156,7 +155,6 @@ const ro: typeof en = {
       'Ediția asta a fost amânată. Nu avem încă o dată nouă și nu vom avea până nu se poate face cum trebuie.',
       'Când o stabilim, o anunțăm întâi aici.',
     ],
-    stickyPrefix: 'Amânat',
   },
 };
 

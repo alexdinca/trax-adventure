@@ -58,8 +58,6 @@ export default function DobrogeaCallingPage({ params }: { params: { lang: Lang }
         name="Dobrogea Calling"
         plain={t.hero.plain}
         date={when.date}
-        dateTag={when.tag}
-        dateTagSolid={when.status === 'postponed'}
         tagline={t.hero.tagline}
       />
 

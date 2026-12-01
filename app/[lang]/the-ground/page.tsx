@@ -46,8 +46,6 @@ export default function TheGroundPage({ params }: { params: { lang: Lang } }) {
         name="The Ground"
         plain={t.hero.plain}
         date={when.date}
-        dateTag={when.tag}
-        dateTagSolid={when.status === 'postponed'}
         tagline={t.hero.tagline}
       />
 

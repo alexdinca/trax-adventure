@@ -44,8 +44,6 @@ export default function LongWayInPage({ params }: { params: { lang: Lang } }) {
         name="The Long Way In"
         plain={t.hero.plain}
         date={when.date}
-        dateTag={when.tag}
-        dateTagSolid={when.status === 'postponed'}
         tagline={t.hero.tagline}
       />
 

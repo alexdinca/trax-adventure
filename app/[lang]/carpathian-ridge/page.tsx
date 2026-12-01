@@ -48,8 +48,6 @@ export default function CarpathianRidgePage({ params }: { params: { lang: Lang }
         name="Carpathian Ridge"
         plain={t.hero.plain}
         date={when.date}
-        dateTag={when.tag}
-        dateTagSolid={when.status === 'postponed'}
         tagline={t.hero.tagline}
       />
 
@@ -153,7 +151,7 @@ export default function CarpathianRidgePage({ params }: { params: { lang: Lang }
         intro={t.join.intro.map((p, i) => <Body key={i}>{p}</Body>)}
       />
 
-      <StickyJoinBar name="Carpathian Ridge" date={`${t.join.stickyPrefix} · ${when.date}`} href={JOIN_HREF} source={JOIN_SOURCE} eventName={JOIN_EVENT} />
+      <StickyJoinBar name="Carpathian Ridge" date={when.date} href={JOIN_HREF} source={JOIN_SOURCE} eventName={JOIN_EVENT} />
     </div>
   );
 }

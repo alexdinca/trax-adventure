@@ -48,8 +48,6 @@ export default function OutTherePage({ params }: { params: { lang: Lang } }) {
         name="Out There"
         plain={t.hero.plain}
         date={when.date}
-        dateTag={when.tag}
-        dateTagSolid={when.status === 'postponed'}
         tagline={t.hero.tagline}
       />
 
