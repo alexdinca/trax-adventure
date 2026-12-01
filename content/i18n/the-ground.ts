@@ -15,7 +15,7 @@ const en = {
     { label: 'When', value: '21 November 2026', note: 'Moved from 14 November, for the forecast' },
     { label: 'Where', value: 'TCS Racing Park', note: 'Gorgota, Romania' },
     { label: 'Length', value: 'One day', note: 'Free flow: come and leave when it suits you' },
-    { label: 'Level', value: 'All levels', note: 'Skill level is irrelevant. Attitude is not.' },
+    { label: 'Level', value: '', note: 'Skill level is irrelevant. Attitude is not.' },
   ],
   what: {
     label: 'The Experience',
@@ -86,7 +86,7 @@ const ro: typeof en = {
     { label: 'Când', value: '21 noiembrie 2026', note: 'Mutată de pe 14 noiembrie, după prognoza meteo, pentru condiții optime' },
     { label: 'Unde', value: 'TCS Racing Park', note: 'Gorgota, România' },
     { label: 'Durată', value: 'O zi', note: 'Vii și pleci când vrei' },
-    { label: 'Nivel', value: 'Orice nivel', note: 'Nivelul nu contează. Atitudinea, da.' },
+    { label: 'Nivel', value: '', note: 'Nivelul nu contează. Atitudinea, da.' },
   ],
   what: {
     label: 'Experiența',

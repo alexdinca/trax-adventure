@@ -19,6 +19,7 @@ const en = {
     { label: 'Length', value: '~738 km', note: 'Off-road exploration. About 254, 230 and 254 km a day' },
     { label: 'Points of interest', value: '38', note: 'Ancient landmarks' },
   ],
+  levelLabel: 'Level',
   what: {
     whyLabel: 'The Landscape',
     whyTitle: 'Why Dobrogea',
@@ -78,6 +79,7 @@ const ro: typeof en = {
     { label: 'Durată', value: '~738 km', note: 'Explorare off-road. Cam 254, 230 și 254 km pe zi' },
     { label: 'Puncte de interes', value: '38', note: 'Locuri vechi, cu istorie' },
   ],
+  levelLabel: 'Nivel',
   what: {
     whyLabel: 'Peisajul',
     whyTitle: 'De ce Dobrogea',

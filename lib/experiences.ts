@@ -9,6 +9,12 @@ import type { Lang } from './i18n';
 
 export type CardStatus = 'open' | 'postponed' | 'past';
 
+/**
+ * Cards describe the experience, not one edition (Alex, 1 Dec 2026: many run
+ * again, some have no edition set yet). So a card shows no Postponed or Past
+ * edition tag: it shows the date only when a dated edition is coming up, and
+ * otherwise the length. Experience pages still say where an edition stands.
+ */
 export interface ExperienceCardData {
   slug: string;
   name: string;
@@ -16,8 +22,8 @@ export interface ExperienceCardData {
   photo: string;
   photoAlt: string;
   photoPosition?: string;
-  dateLabel: string;
-  previousDateLabel?: string;
+  /** The coming edition's date, or the length when no edition is coming up. */
+  whenLabel: string;
   status: CardStatus;
   oneLine: string;
   difficulty?: Experience['difficulty'];
@@ -41,19 +47,27 @@ export function todayInRomania(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(now);
 }
 
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Order of the five on cards, easy to hard; ties keep the order on /about. */
+const ORDER = ['the-ground', 'dobrogea-calling', 'out-there', 'carpathian-ridge', 'long-way-in'];
+const DIFFICULTY_RANK = { easy: 0, medium: 1, hard: 2 } as const;
+
 /**
- * Upcoming first (dated ones by date, then undated, then postponed), past
- * editions after them, most recent first. Past editions are not hidden.
+ * A dated edition that is coming up goes first (soonest first); the rest
+ * follow from easy to hard. Nothing is hidden.
  */
 export function experienceCards(lang: Lang = 'en', today = todayInRomania()): ExperienceCardData[] {
-  const rank: Record<CardStatus, number> = { open: 0, postponed: 1, past: 2 };
+  const upcoming = (e: Experience) => !!e.startDate && cardStatus(e, today) === 'open';
   return experiences
     .map((e) => ({ e, status: cardStatus(e, today) }))
     .sort((a, b) => {
-      if (a.status !== b.status) return rank[a.status] - rank[b.status];
-      const da = a.e.startDate ?? '9999';
-      const db = b.e.startDate ?? '9999';
-      return a.status === 'past' ? db.localeCompare(da) : da.localeCompare(db);
+      const ua = upcoming(a.e), ub = upcoming(b.e);
+      if (ua !== ub) return ua ? -1 : 1;
+      if (ua && ub) return a.e.startDate!.localeCompare(b.e.startDate!);
+      const da = a.e.difficulty ? DIFFICULTY_RANK[a.e.difficulty] : 1;
+      const db = b.e.difficulty ? DIFFICULTY_RANK[b.e.difficulty] : 1;
+      return da - db || ORDER.indexOf(a.e.slug) - ORDER.indexOf(b.e.slug);
     })
     .map(({ e, status }) => ({
       slug: e.slug,
@@ -62,8 +76,10 @@ export function experienceCards(lang: Lang = 'en', today = todayInRomania()): Ex
       photo: e.photo,
       photoAlt: lang === 'ro' ? e.ro.photoAlt : e.photoAlt,
       photoPosition: e.photoPosition,
-      dateLabel: lang === 'ro' ? e.ro.dateLabel : e.dateLabel,
-      previousDateLabel: lang === 'ro' ? e.ro.previousDateLabel : e.previousDateLabel,
+      whenLabel:
+        status === 'open' && e.startDate
+          ? (lang === 'ro' ? e.ro.dateLabel : e.dateLabel)
+          : (lang === 'ro' ? e.ro.duration : capitalize(e.duration)),
       status,
       oneLine: lang === 'ro' ? e.ro.description : e.description,
       difficulty: e.difficulty,

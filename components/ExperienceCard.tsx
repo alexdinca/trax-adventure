@@ -18,14 +18,12 @@ interface Props {
   card: ExperienceCardData;
   /** Analytics source, unchanged from the old cards. */
   source: 'experiences_page' | 'experiences_preview';
-  /** Show the struck-through old date on postponed editions. */
-  showPreviousDate?: boolean;
   /** For the first cards on a page. */
   priority?: boolean;
   lang?: Lang;
 }
 
-export function ExperienceCard({ card, source, showPreviousDate = false, priority = false, lang = 'en' }: Props) {
+export function ExperienceCard({ card, source, priority = false, lang = 'en' }: Props) {
   const t = ui[lang].card;
   const { trackEvent } = useAptabase();
   const onClick = () =>
@@ -59,21 +57,9 @@ export function ExperienceCard({ card, source, showPreviousDate = false, priorit
       <div className="flex flex-col flex-1 p-5 md:p-6">
         <h3 className="font-sans text-[24px] md:text-[26px] font-semibold leading-tight">{card.name}</h3>
 
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3 font-sans text-lg text-trax-ink">
-          {card.status === 'postponed' && (
-            <span className="inline-block bg-trax-ochre text-trax-ink text-[15px] font-semibold px-2 py-0.5">{t.postponed}</span>
-          )}
-          {card.status === 'past' && (
-            <span className="inline-block border border-trax-ink/60 text-[15px] font-semibold px-2 py-0.5">{t.past}</span>
-          )}
-          {showPreviousDate && card.previousDateLabel && (
-            <span className="line-through text-trax-stone">
-              <span className="sr-only">{t.was}</span>
-              {card.previousDateLabel}
-            </span>
-          )}
-          <span>{card.dateLabel}</span>
-        </p>
+        {/* The experience, not one edition: no Postponed / Past edition tag
+            (Alex, 1 Dec 2026). A date only when an edition is coming up. */}
+        <p className="mt-3 font-sans text-lg text-trax-ink">{card.whenLabel}</p>
 
         <p className="font-body text-lg leading-[1.6] mt-3 text-trax-ink">{card.oneLine}</p>
 

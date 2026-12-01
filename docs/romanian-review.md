@@ -1,6 +1,6 @@
 # Romanian copy for review
 
-549 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
+550 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
 
 Nothing here is live until this PR is merged. Mark changes directly in the PR, or send them on WhatsApp with the row's key.
 
@@ -30,9 +30,6 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `footer.manifesto` | Manifesto | Manifest |
 | `footer.privacy` | Privacy | Confidențialitate |
 | `footer.tagline` | Real terrain. Shared effort. Earned stories. | Teren real. Efort împărțit. Povești trăite. |
-| `card.postponed` | Postponed | Amânat |
-| `card.past` | Past edition | Ediție încheiată |
-| `card.was` | Was  | Inițial  |
 | `card.seeDetails` | See details | Vezi detalii |
 | `level.easy` | Easy | Ușor |
 | `level.medium` | Medium | Mediu |
@@ -161,7 +158,6 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `facts[3].value` | One day | O zi |
 | `facts[3].note` | Free flow: come and leave when it suits you | Vii și pleci când vrei |
 | `facts[4].label` | Level | Nivel |
-| `facts[4].value` | All levels | Orice nivel |
 | `facts[4].note` | Skill level is irrelevant. Attitude is not. | Nivelul nu contează. Atitudinea, da. |
 | `what.label` | The Experience | Experiența |
 | `what.title` | What This Is | Ce este |
@@ -386,6 +382,7 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `facts[3].note` | Off-road exploration. About 254, 230 and 254 km a day | Explorare off-road. Cam 254, 230 și 254 km pe zi |
 | `facts[4].label` | Points of interest | Puncte de interes |
 | `facts[4].note` | Ancient landmarks | Locuri vechi, cu istorie |
+| `levelLabel` | Level | Nivel |
 | `what.whyLabel` | The Landscape | Peisajul |
 | `what.whyTitle` | Why Dobrogea | De ce Dobrogea |
 | `what.why[1]` | Dobrogea Calling is a **TRAX experience** built around open terrain, quiet effort and shared discovery. | Dobrogea Calling e o **experiență TRAX** construită pe teren deschis, efort liniștit și descoperire împreună. |
@@ -596,19 +593,23 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 
 | Experience | English | Română |
 |---|---|---|
-| Dobrogea Calling · date | 1–3 May 2026 | 1–3 mai 2026 |
+| Dobrogea Calling · length (on cards) | 3 days | 3 zile |
+| Dobrogea Calling · date (page header) | 1–3 May 2026 | 1–3 mai 2026 |
 | Dobrogea Calling · one line | 738 km across Dobrogea. Ancient terrain, quiet effort, shared discovery. No tour guides, no performance metrics. | 738 km prin Dobrogea. Teren vechi, efort liniștit, descoperire împreună. Fără ghizi, fără cronometru. |
 | Dobrogea Calling · photo description | Dobrogea landscape | Peisaj din Dobrogea |
-| Out There · date | 14–16 August 2026 | 14–16 august 2026 |
+| Out There · length (on cards) | 3 days | 3 zile |
+| Out There · date (page header) | 14–16 August 2026 | 14–16 august 2026 |
 | Out There · one line | Self-supported off-road riding and remote camping. Ride remote, camp without infrastructure, live intentionally off the bike. | Off-road pe cont propriu și nopți la cort, departe de tot. Mergi departe, dormi fără confort, trăiești cu ce ai pe motocicletă. |
 | Out There · photo description | Loaded adventure motorcycle on a remote Romanian trail | Motocicletă de adventure încărcată pe o potecă izolată din România |
-| Carpathian Ridge · date | To be rescheduled | Urmează o dată nouă |
-| Carpathian Ridge · old date | 28–30 August 2026 | 28–30 august 2026 |
+| Carpathian Ridge · length (on cards) | 3 days | 3 zile |
+| Carpathian Ridge · date (page header) | To be rescheduled | Urmează o dată nouă |
 | Carpathian Ridge · one line | Three days of sustained mountain riding in the Carpathians. Fatigue as design. Technical terrain. Honest mountains. | Trei zile de munte, fără pauză, în Carpați. Oboseala face parte din plan. Teren tehnic. Munți cinstiți. |
 | Carpathian Ridge · photo description | Adventure motorcycle on a Carpathian ridge trail | Motocicletă de adventure pe o creastă din Carpați |
-| The Ground · date | 21 November 2026 | 21 noiembrie 2026 |
+| The Ground · length (on cards) | 1 day | 1 zi |
+| The Ground · date (page header) | 21 November 2026 | 21 noiembrie 2026 |
 | The Ground · one line | One year since the first TRAX gathering. A return to where it began. Open training day at TCS Racing Park. | La un an de la prima întâlnire TRAX, ne întoarcem de unde am pornit. Zi de antrenament deschisă la TCS Racing Park. |
 | The Ground · photo description | Riders training at TCS Racing Park | Motocicliști la antrenament la TCS Racing Park |
-| The Long Way In · date | 5 days · dates to be announced | 5 zile · datele vor fi anunțate |
+| The Long Way In · length (on cards) | 5 days | 5 zile |
+| The Long Way In · date (page header) | 5 days · dates to be announced | 5 zile · datele vor fi anunțate |
 | The Long Way In · one line | 1370km across ACT Romania. Maramureș to Transfăgărășan. 45% off-road. Self-supported. No shortcuts. | 1370 km pe traseul ACT Romania, din Maramureș până pe Transfăgărășan. 45% off-road. Pe cont propriu. Fără scurtături. |
 | The Long Way In · photo description | Romanian mountain landscape | Peisaj montan din România |

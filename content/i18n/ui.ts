@@ -35,9 +35,6 @@ const en = {
     tagline: 'Real terrain. Shared effort. Earned stories.',
   },
   card: {
-    postponed: 'Postponed',
-    past: 'Past edition',
-    was: 'Was ',
     seeDetails: 'See details',
   },
   level: {
@@ -94,9 +91,6 @@ const ro: UiDict = {
     tagline: 'Teren real. Efort împărțit. Povești trăite.',
   },
   card: {
-    postponed: 'Amânat',
-    past: 'Ediție încheiată',
-    was: 'Inițial ',
     seeDetails: 'Vezi detalii',
   },
   level: {

@@ -62,7 +62,7 @@ export function NextRide({ ride, lang }: Props) {
           </div>
           <div className="p-6 md:p-10 flex flex-col">
             <h2 className="font-sans font-semibold text-[30px] md:text-[44px] leading-tight">{card.name}</h2>
-            <p className="font-sans text-xl md:text-2xl font-semibold mt-2">{card.dateLabel}</p>
+            <p className="font-sans text-xl md:text-2xl font-semibold mt-2">{card.whenLabel}</p>
             <Body className="mt-4">{card.oneLine}</Body>
             <FactGrid
               className="mt-8 !grid-cols-2"

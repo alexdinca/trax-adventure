@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { Band } from '@/components/ui/Band';
 import { FactGrid } from '@/components/ui/FactGrid';
 import { BulletList } from '@/components/ui/BulletList';
+import { LevelBadge } from '@/components/ui/LevelBadge';
 import { Headline, SubHeadline, Body, Label } from '@/components/ui/Typography';
 import { ExperienceHero } from '@/components/ExperienceHero';
 import { HowToJoin } from '@/components/HowToJoin';
@@ -66,7 +67,14 @@ export default function DobrogeaCallingPage({ params }: { params: { lang: Lang }
       <Band tone="paper">
         <Container>
           <h2 className="sr-only">{ui[lang].details}</h2>
-          <FactGrid items={t.facts} />
+          {/* Level: Easy (Alex, 1 Dec 2026). */}
+          <FactGrid
+            items={[
+              ...t.facts.slice(0, 3),
+              { label: t.levelLabel, value: <LevelBadge level="easy" lang={lang} className="!text-[22px] md:!text-[26px]" /> },
+              ...t.facts.slice(3),
+            ]}
+          />
         </Container>
       </Band>
 

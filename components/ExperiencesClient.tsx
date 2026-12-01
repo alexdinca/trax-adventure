@@ -34,7 +34,7 @@ export function ExperiencesClient({ cards, lang }: { cards: ExperienceCardData[]
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {cards.map((card, i) => (
               <li key={card.slug}>
-                <ExperienceCard card={card} source="experiences_page" showPreviousDate priority={i < 2} lang={lang} />
+                <ExperienceCard card={card} source="experiences_page" priority={i < 2} lang={lang} />
               </li>
             ))}
           </ul>
