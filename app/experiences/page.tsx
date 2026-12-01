@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { ExperiencesClient } from '@/components/ExperiencesClient';
 import { experiences } from '@/lib/experiences-data';
+import { experienceCards } from '@/lib/experiences';
+
+// Past and upcoming are decided by today's date, so rebuild daily.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'TRAX Experiences · A progression system, not a menu',
@@ -50,7 +54,7 @@ export default function ExperiencesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(experiencesSchema) }}
       />
-      <ExperiencesClient />
+      <ExperiencesClient cards={experienceCards()} />
     </>
   );
 }

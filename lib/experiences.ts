@@ -1,0 +1,71 @@
+import { experiences, type Experience } from './experiences-data';
+
+/**
+ * The card layer over the one experiences list (docs/design-refresh-plan.md §7.4).
+ * The home preview and /experiences both read from here, so a date or a distance
+ * is written once, in lib/experiences-data.ts.
+ */
+
+export type CardStatus = 'open' | 'postponed' | 'past';
+
+export interface ExperienceCardData {
+  slug: string;
+  name: string;
+  href: string;
+  photo: string;
+  photoAlt: string;
+  photoPosition?: string;
+  dateLabel: string;
+  previousDateLabel?: string;
+  status: CardStatus;
+  oneLine: string;
+  difficulty?: Experience['difficulty'];
+  analyticsId: string;
+}
+
+/** Last riding day as YYYY-MM-DD, or undefined when there is no firm date. */
+function lastDay(e: Experience) {
+  return e.endDate ?? e.startDate;
+}
+
+/** `today` is YYYY-MM-DD in Romanian time, so an edition counts as past the day after it ends. */
+export function cardStatus(e: Experience, today: string): CardStatus {
+  if (e.status === 'postponed') return 'postponed';
+  const last = lastDay(e);
+  if (last && last < today) return 'past';
+  return 'open';
+}
+
+export function todayInRomania(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(now);
+}
+
+/**
+ * Upcoming first (dated ones by date, then undated, then postponed), past
+ * editions after them, most recent first. Past editions are not hidden.
+ */
+export function experienceCards(today = todayInRomania()): ExperienceCardData[] {
+  const rank: Record<CardStatus, number> = { open: 0, postponed: 1, past: 2 };
+  return experiences
+    .map((e) => ({ e, status: cardStatus(e, today) }))
+    .sort((a, b) => {
+      if (a.status !== b.status) return rank[a.status] - rank[b.status];
+      const da = a.e.startDate ?? '9999';
+      const db = b.e.startDate ?? '9999';
+      return a.status === 'past' ? db.localeCompare(da) : da.localeCompare(db);
+    })
+    .map(({ e, status }) => ({
+      slug: e.slug,
+      name: e.name,
+      href: e.href,
+      photo: e.photo,
+      photoAlt: e.photoAlt,
+      photoPosition: e.photoPosition,
+      dateLabel: e.dateLabel,
+      previousDateLabel: e.previousDateLabel,
+      status,
+      oneLine: e.description,
+      difficulty: e.difficulty,
+      analyticsId: e.analyticsId,
+    }));
+}

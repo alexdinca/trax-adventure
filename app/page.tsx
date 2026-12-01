@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { Container, Spacer } from '@/components/ui/Container';
 import { Headline, SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
 import { ExperiencesPreviewClient } from '@/components/ExperiencesPreviewClient';
+import { experienceCards } from '@/lib/experiences';
+
+// The experience cards mark past editions by today's date, so rebuild daily.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'TRAX. Terrain Leads.',
@@ -37,8 +41,7 @@ export default function HomePage() {
       <Spacer size="xl" />
       <Collective />
       <Spacer size="xl" />
-      <ExperiencesPreviewClient />
-      <Spacer size="xl" />
+      <ExperiencesPreviewClient cards={experienceCards()} />
     </main>
   );
 }
