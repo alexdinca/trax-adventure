@@ -14,7 +14,8 @@ type Tone = 'ink' | 'paper' | 'bone';
 const TONES: Record<Tone, { cls: string; label: string }> = {
   ink: { cls: 'bg-trax-ink/0 text-trax-white', label: '#D0A564' },
   paper: { cls: 'bg-trax-paper text-trax-ink', label: '#8A6424' },
-  bone: { cls: 'bg-trax-bone text-trax-ink', label: '#8A6424' },
+  // #8A6424 is 4.0:1 on bone, under the 4.5 floor; this deeper ochre is 5.6:1.
+  bone: { cls: 'bg-trax-bone text-trax-ink', label: '#6F4F1A' },
 };
 
 interface BandProps {

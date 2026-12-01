@@ -40,6 +40,14 @@ export const Label: React.FC<TextProps> = ({ children, className = '' }) => (
   </span>
 );
 
+/**
+ * Emphasis inside body copy: semibold in the band's accent (ochre on dark, deep
+ * ochre on light), replacing the old ochre spans that failed contrast on paper.
+ */
+export const Em: React.FC<TextProps> = ({ children, className = '' }) => (
+  <span className={`font-semibold text-[color:var(--label-color)] ${className}`}>{children}</span>
+);
+
 /** Old name, kept so existing pages compile; it now renders as `Label`. */
 export const MonoLabel = Label;
 
