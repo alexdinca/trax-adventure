@@ -30,14 +30,14 @@ export function generateMetadata({ params }: { params: { lang: Lang } }): Metada
 export default function HomePage({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   return (
-    <main>
+    <>
       <Hero lang={lang} />
       <NextRide ride={nextRide(lang)} lang={lang} />
       <ExperiencesPreviewClient cards={experienceCards(lang)} lang={lang} />
       <Tiles lang={lang} />
       <WhyTrax lang={lang} />
       <Collective lang={lang} />
-    </main>
+    </>
   );
 }
 

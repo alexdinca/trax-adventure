@@ -30,7 +30,7 @@ export default function PrivacyPage({ params }: { params: { lang: Lang } }) {
           <Body>{rich(t.intro, lang)}</Body>
           {t.sections.map((s) => (
             <div key={s.title} className="border-t border-trax-ink/20 pt-10 mt-10">
-              <SubHeadline>{s.title}</SubHeadline>
+              <SubHeadline as="h2">{s.title}</SubHeadline>
               {s.paras.map((p, i) => (
                 <Body key={i} className={i < s.paras.length - 1 ? 'mb-5' : ''}>{rich(p, lang)}</Body>
               ))}
