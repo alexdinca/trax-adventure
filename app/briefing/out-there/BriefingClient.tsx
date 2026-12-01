@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { Container, Spacer } from '@/components/ui/Container';
-import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
+import { SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/legacy/Typography';
 import { ELEVATIONS, DAY_COLORS, DISTANCE_KM, ELEV_STATS } from './briefing-data';
 
 const OutThereRouteMap = dynamic(() => import('@/components/OutThereRouteMap'), { ssr: false });

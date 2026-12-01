@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Logo } from '@/components/ui/Logo';
 
 /** Surfaces that render without any marketing chrome. */
 const BARE = ['/briefing', '/app'];
@@ -13,16 +12,8 @@ export function PublicChrome() {
   const pathname = usePathname();
   if (isBare(pathname)) return null;
 
-  return (
-    <>
-      <div className="fixed top-8 left-6 md:left-12 z-50 mix-blend-difference">
-        <Logo />
-      </div>
-      <div className="relative z-50">
-        <Navigation />
-      </div>
-    </>
-  );
+  // One solid bar in the page flow (sticky), not a floating blend layer.
+  return <Navigation />;
 }
 
 export function PublicFooter() {

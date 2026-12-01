@@ -1,25 +1,53 @@
 'use client';
 import React from 'react';
 
+/**
+ * Buttons (docs/design-refresh-plan.md §6.5). Filled, literal, at least 56px tall
+ * (44px for the small header variant), full width on phones. Square corners.
+ * Focus shows the global 3px ochre ring (globals.css).
+ */
+
+type Variant = 'primary' | 'secondary' | 'secondary-dark';
+type Size = 'md' | 'sm';
+
+const BASE = 'inline-flex items-center justify-center gap-2.5 font-sans font-semibold text-center transition-colors duration-200 select-none';
+const SIZES: Record<Size, string> = {
+  md: 'min-h-[56px] px-7 text-lg w-full sm:w-auto',
+  sm: 'min-h-[44px] px-4 text-base',
+};
+const VARIANTS: Record<Variant, string> = {
+  primary: 'bg-trax-burgundy text-trax-bone hover:bg-trax-burgundy-hi',
+  // outline on dark (bone) or on paper (ink)
+  secondary: 'border-2 border-trax-bone text-trax-bone hover:bg-trax-bone hover:text-trax-ink',
+  'secondary-dark': 'border-2 border-trax-ink text-trax-ink hover:bg-trax-ink hover:text-trax-bone',
+};
+
+export function buttonClasses(variant: Variant = 'primary', size: Size = 'md') {
+  return `${BASE} ${SIZES[size]} ${VARIANTS[variant]}`;
+}
+
+/** Old constant, kept for existing callers; now the primary filled button. */
+export const BUTTON_CLASSES = buttonClasses('primary');
+
 interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   className?: string;
+  variant?: Variant;
+  size?: Size;
 }
 
-export const BUTTON_CLASSES = `
-  border border-trax-grey
-  text-trax-white
-  font-body
-  px-8 py-3
-  bg-transparent
-  transition-colors duration-300
-  hover:border-trax-red hover:text-trax-red
-  focus:outline-none
-`;
-
-export const Button: React.FC<ButtonProps> = ({ children, onClick, className = '' }) => (
-  <button onClick={onClick} className={`${BUTTON_CLASSES} ${className}`}>
+export const Button: React.FC<ButtonProps> = ({ children, onClick, className = '', variant = 'primary', size = 'md' }) => (
+  <button type="button" onClick={onClick} className={`${buttonClasses(variant, size)} ${className}`}>
     {children}
   </button>
 );
+
+/** The WhatsApp glyph, for buttons that open WhatsApp. */
+export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.42 9.42zm8.02-17.44A11.26 11.26 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.52 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.78 1.48h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01z" />
+    </svg>
+  );
+}

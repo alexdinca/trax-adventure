@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24">
+    <div className="min-h-screen pb-24">
       <Container>
         <Spacer size="lg" />
         <MonoLabel className="mb-6 block">About</MonoLabel>
         <Headline className="mb-8 max-w-3xl">
-          A collective, <span className="text-trax-red">not a tour operator.</span>
+          A collective, <span className="text-trax-ochre">not a tour operator.</span>
         </Headline>
 
         <Divider />
@@ -45,9 +45,9 @@ export default function AboutPage() {
               person.
             </Body>
             <Body>
-              TRAX runs two divisions. <span className="text-trax-red font-medium">TRAX ADV</span>{' '}
+              TRAX runs two divisions. <span className="text-trax-ochre font-medium">TRAX ADV</span>{' '}
               covers the curated multi-day off-road experiences.{' '}
-              <span className="text-trax-red font-medium">TRAX MX</span> covers competition-oriented
+              <span className="text-trax-ochre font-medium">TRAX MX</span> covers competition-oriented
               riding and skill development for riders who enjoy the competitive side without being
               full-time athletes.
             </Body>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             <Body>
               Objects issued at the end of an experience are earned, dated and serialised. They are
               never priced and never sold. Anyone can verify one at{' '}
-              <Link href="/app/m" className="text-trax-red hover:text-trax-white transition-colors">
+              <Link href="/app/m" className="text-trax-ochre hover:text-trax-white transition-colors">
                 the provenance lookup
               </Link>
               , which returns the object and never a person&apos;s name.
@@ -88,18 +88,18 @@ export default function AboutPage() {
           </Body>
           <Body className="max-w-3xl">
             Season dates are published on the{' '}
-            <Link href="/calendar" className="text-trax-red hover:text-trax-white transition-colors">
+            <Link href="/calendar" className="text-trax-ochre hover:text-trax-white transition-colors">
               calendar
             </Link>
             , and each experience has its own page under{' '}
             <Link
               href="/experiences"
-              className="text-trax-red hover:text-trax-white transition-colors"
+              className="text-trax-ochre hover:text-trax-white transition-colors"
             >
               experiences
             </Link>
             . To reach a human, see{' '}
-            <Link href="/contact" className="text-trax-red hover:text-trax-white transition-colors">
+            <Link href="/contact" className="text-trax-ochre hover:text-trax-white transition-colors">
               contact
             </Link>
             .

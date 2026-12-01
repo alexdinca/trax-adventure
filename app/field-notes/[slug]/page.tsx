@@ -37,22 +37,22 @@ export default async function FieldNotePage({ params }: Props) {
   if (!note) notFound();
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pt-12 md:pt-16 pb-24">
       <Container>
         <div className="max-w-2xl mx-auto">
           <Link
             href="/field-notes"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-trax-grey/50 hover:text-trax-white transition-colors duration-200 mb-12"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-trax-ash hover:text-trax-white transition-colors duration-200 mb-12"
           >
             ← Field Notes
           </Link>
 
           <div className="mb-10">
             <MonoLabel className="block mb-4">{note.date} · {note.location}</MonoLabel>
-            <h1 className="font-sans font-medium text-3xl md:text-4xl lg:text-5xl text-trax-white leading-tight tracking-trax-wide mb-6">
+            <h1 className="font-sans font-medium text-3xl md:text-4xl lg:text-5xl text-trax-white leading-tight tracking-normal mb-6">
               {note.title}
             </h1>
-            <p className="font-body text-trax-white/60 text-lg italic leading-relaxed">
+            <p className="font-body text-trax-bone text-lg italic leading-relaxed">
               {note.excerpt}
             </p>
           </div>
@@ -66,13 +66,13 @@ export default async function FieldNotePage({ params }: Props) {
                 alt={note.title}
                 width={1200}
                 height={800}
-                className="w-full object-cover trax-image"
+                className="w-full object-cover"
                 sizes="(max-width: 768px) 100vw, 672px"
               />
             </div>
           )}
 
-          <div className="font-body text-trax-white/80 text-lg leading-[1.85] space-y-6 whitespace-pre-line">
+          <div className="font-body text-trax-bone text-lg leading-[1.85] space-y-6 whitespace-pre-line">
             {note.content.trim()}
           </div>
         </div>

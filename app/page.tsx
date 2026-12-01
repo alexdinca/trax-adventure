@@ -52,18 +52,20 @@ function Hero() {
           alt="Snowy mountain terrain"
           fill
           priority
-          className="object-cover trax-image opacity-90"
+          className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-trax-black/50 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-trax-black/50 via-transparent to-trax-black" />
+        {/* Shade only where the text sits: a tint on phones (text runs full width),
+            a side gradient on desktop, and a short fade into the next section. */}
+        <div className="absolute inset-0 bg-trax-ink/55 md:bg-transparent md:bg-gradient-to-r md:from-trax-ink/85 md:via-trax-ink/45 md:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-trax-ink to-transparent" />
       </div>
 
       <Container className="relative z-10">
         <div className="mb-8">
-          <h1 className="font-sans text-trax-white text-4xl md:text-6xl lg:text-7xl font-semibold tracking-trax-wide leading-[1.1] max-w-4xl">
+          <h1 className="font-sans text-trax-white text-4xl md:text-6xl lg:text-7xl font-semibold tracking-normal leading-[1.1] max-w-4xl">
             Real adventure doesn't entertain <br />
-            <span className="text-trax-red opacity-90">It transforms</span>
+            <span className="text-trax-ochre">It transforms</span>
           </h1>
         </div>
 
@@ -85,7 +87,7 @@ function Manifesto() {
     <Container className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
       <div className="md:col-span-7 md:pl-12 pt-12 md:pt-0">
         <MonoLabel>The Purpose</MonoLabel>
-        <SubHeadline className="text-trax-red">Why TRAX Exists</SubHeadline>
+        <SubHeadline className="text-trax-ochre">Why TRAX Exists</SubHeadline>
         <Headline className="mb-12">We don't sell trips. We create conditions.</Headline>
         <div className="space-y-7">
           <Body>Conditions where comfort disappears, plans change and people have to pay attention.</Body>
@@ -101,7 +103,7 @@ function Manifesto() {
             alt="Rider looking at landscape"
             width={600}
             height={800}
-            className="w-full h-auto object-cover opacity-90 trax-image"
+            className="w-full h-auto object-cover"
           />
         </div>
       </div>
@@ -118,7 +120,7 @@ interface FeatureItemProps {
 function FeatureItem({ title, children, subtitle }: FeatureItemProps) {
   return (
     <div className="border-l border-trax-grey/30 pl-8 py-2">
-      <SubHeadline className="mb-4 text-trax-red">{title}</SubHeadline>
+      <SubHeadline className="mb-4 text-trax-ochre">{title}</SubHeadline>
       <Body className="mb-6">{children as string}</Body>
       {subtitle && <p className="font-sans text-trax-white italic opacity-80">{subtitle}</p>}
     </div>
@@ -133,14 +135,14 @@ function WhatWeCreate() {
           <div>
             <MonoLabel className="mb-8 block">Our Output</MonoLabel>
             <h2 className="font-sans text-4xl md:text-5xl text-trax-white mb-12">
-              What <span className="text-trax-red">We Create</span>
+              What <span className="text-trax-ochre">We Create</span>
             </h2>
             <Image
               src="/assets/experiences.jpg"
               alt="Climbing terrain"
               width={700}
               height={600}
-              className="w-full h-[600px] object-cover trax-image opacity-90"
+              className="w-full h-[600px] object-cover"
             />
           </div>
 
@@ -178,19 +180,19 @@ function Who() {
         <ul className="space-y-6">
           {forItems.map((item, idx) => (
             <li key={idx} className="flex items-start">
-              <span className="text-trax-red mr-4 font-mono text-sm mt-1">0{idx + 1}</span>
+              <span className="text-trax-ochre mr-4 font-mono text-sm mt-1">0{idx + 1}</span>
               <p className="font-body text-trax-white text-lg">{item}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-12 font-sans text-trax-grey italic">
+        <p className="mt-12 font-sans text-trax-ash italic">
           If you're looking for guarantees, itineraries or applause, this isn't it.
         </p>
       </div>
 
       <div className="relative group p-12 border border-trax-grey/20 bg-gradient-to-b from-trax-white/5 to-transparent transition-colors duration-500 hover:border-trax-red/40">
         <div className="absolute top-0 right-0 w-16 h-16 border-t border-r border-trax-red/20 group-hover:border-trax-red/60 transition-colors duration-500" />
-        <SubHeadline className="text-3xl mb-8 text-trax-white group-hover:text-trax-red transition-colors duration-300">Who We Are Not</SubHeadline>
+        <SubHeadline className="text-3xl mb-8 text-trax-white group-hover:text-trax-ochre transition-colors duration-300">Who We Are Not</SubHeadline>
         <div className="space-y-6 font-sans text-xl text-trax-white">
           {['We are not a tour operator', 'We are not a training school', 'We are not an influencer brand'].map((item, idx) => (
             <div key={idx} className={`flex items-center gap-4 opacity-80 group-hover:opacity-100 transition-opacity duration-300 ${idx === 1 ? 'delay-75' : idx === 2 ? 'delay-150' : ''}`}>
@@ -201,7 +203,7 @@ function Who() {
         </div>
         <div className="mt-12 pt-12 border-t border-trax-grey/20">
           <p className="font-body text-trax-white text-xl leading-relaxed">
-            TRAX is what's left when you <span className="text-trax-red font-medium">remove all three.</span>
+            TRAX is what's left when you <span className="text-trax-ochre font-medium">remove all three.</span>
           </p>
         </div>
       </div>
@@ -225,12 +227,12 @@ function Ethos() {
           {values.map((val, idx) => (
             <h3 key={idx} className="font-sans text-3xl md:text-5xl lg:text-6xl tracking-tight leading-snug cursor-default select-none transition-opacity duration-300 hover:opacity-100">
               <span className="text-trax-white font-medium">{val.first}</span>
-              <span className="text-trax-red px-3 md:px-5 font-normal">over</span>
-              <span className="text-trax-grey font-normal">{val.last}</span>
+              <span className="text-trax-ochre px-3 md:px-5 font-normal">over</span>
+              <span className="text-trax-ash font-normal">{val.last}</span>
             </h3>
           ))}
         </div>
-        <p className="mt-20 text-trax-grey font-mono text-xs md:text-sm uppercase tracking-widest opacity-50 text-center">
+        <p className="mt-20 text-trax-ash font-mono text-xs md:text-sm uppercase tracking-widest opacity-50 text-center">
           These are not slogans. They are filters.
         </p>
       </div>
@@ -258,7 +260,7 @@ function Collective() {
               alt="Portrait detail"
               width={64}
               height={64}
-              className="w-16 h-16 rounded-full opacity-80 object-cover"
+              className="w-16 h-16 rounded-full object-cover"
             />
             <div>
               <p className="font-sans text-trax-white">@AlexOnTRAX</p>
@@ -267,7 +269,7 @@ function Collective() {
           </div>
           <Body className="mb-6">Alex builds TRAX as a response to the dilution of adventure.</Body>
           <Body className="mb-6">An adventure rider, he designs environments where people are tested and connection forms naturally.</Body>
-          <p className="font-sans text-trax-grey italic">TRAX is not his image. It's his answer.</p>
+          <p className="font-sans text-trax-ash italic">TRAX is not his image. It's his answer.</p>
         </div>
       </div>
     </Container>

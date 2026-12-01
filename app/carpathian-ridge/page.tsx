@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function CarpathianRidgePage() {
   return (
-    <div className="min-h-screen animate-fade-in pb-24 relative">
+    <div className="min-h-screen pb-24 relative">
       {/* Hero */}
       <div className="relative w-full h-[70vh] flex flex-col justify-end pb-24">
         <div className="absolute inset-0 z-0">
@@ -31,22 +31,22 @@ export default function CarpathianRidgePage() {
             src="/assets/carpathian-ridge/IMG_6451.jpg"
             alt="Loaded KTM adventure motorcycle on a ridge above a mountain lake in the Carpathians"
             fill
-            className="object-cover object-bottom trax-image"
+            className="object-cover object-bottom"
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-trax-black via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-trax-ink via-trax-ink/75 to-transparent" />
         </div>
         <Container className="relative z-10">
           <div className="flex flex-wrap items-center gap-4 mb-4">
             <MonoLabel className="block">A TRAX Experience · Romania</MonoLabel>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-trax-red border border-trax-red/60 px-2 py-0.5">
+            <span className="inline-block font-mono text-[11px] uppercase tracking-widest text-trax-ochre border border-trax-red/60 px-2 py-0.5">
               Postponed
             </span>
           </div>
-          <h1 className="font-sans text-trax-white text-5xl md:text-7xl font-medium tracking-trax-wide leading-none mb-4">Carpathian Ridge</h1>
-          <p className="font-body text-trax-white/80 text-xl md:text-2xl font-light italic">An endurance, not an escape.</p>
-          <p className="font-mono text-xs text-trax-grey uppercase tracking-widest mt-4">To be rescheduled</p>
+          <h1 className="font-sans text-trax-white text-5xl md:text-7xl font-medium tracking-normal leading-none mb-4">Carpathian Ridge</h1>
+          <p className="font-body text-trax-bone text-xl md:text-2xl font-normal">An endurance, not an escape.</p>
+          <p className="font-mono text-xs text-trax-ash uppercase tracking-widest mt-4">To be rescheduled</p>
         </Container>
       </div>
 
@@ -58,14 +58,14 @@ export default function CarpathianRidgePage() {
           <div>
             <MonoLabel className="mb-6 block">The Character</MonoLabel>
             <SubHeadline>Why the Carpathians</SubHeadline>
-            <Image src="/assets/carpathian-ridge/IMG_6440.jpg" alt="Cockpit point of view riding a rocky ridgeline trail" width={600} height={750} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/carpathian-ridge/IMG_6440.jpg" alt="Cockpit point of view riding a rocky ridgeline trail" width={600} height={750} className="w-full h-[600px] object-cover" />
           </div>
           <div>
             <Spacer size="md" />
-            <Body className="mb-6">The Carpathians don&apos;t impress loudly. <span className="text-trax-red font-medium">They wear you down.</span></Body>
+            <Body className="mb-6">The Carpathians don&apos;t impress loudly. <span className="text-trax-ochre font-medium">They wear you down.</span></Body>
             <Body className="mb-6">Long forest climbs. Narrow ridgelines. Rocky descents that punish impatience. Weather that changes the rules mid-day.</Body>
-            <Body className="mb-6">These are the same trails that hosted the <span className="text-trax-red font-medium">KTM Europe Adventure Rally</span> in 2025. Not because they are friendly. Because they are honest.</Body>
-            <Body>Here, skill matters. <span className="text-trax-red font-medium">Judgment matters more.</span></Body>
+            <Body className="mb-6">These are the same trails that hosted the <span className="text-trax-ochre font-medium">KTM Europe Adventure Rally</span> in 2025. Not because they are friendly. Because they are honest.</Body>
+            <Body>Here, skill matters. <span className="text-trax-ochre font-medium">Judgment matters more.</span></Body>
           </div>
         </div>
 
@@ -82,8 +82,8 @@ export default function CarpathianRidgePage() {
               { title: 'Shared Responsibility', body: "The mountains don't allow shortcuts. We ride as a group, manage risk together, finish together. Strength here isn't loud. It's reliable." },
             ].map((pillar) => (
               <div key={pillar.title} className="bg-trax-white/5 p-6 md:p-8">
-                <h4 className="font-sans text-trax-red text-lg mb-3">{pillar.title}</h4>
-                <Body className="text-trax-white/80">{pillar.body}</Body>
+                <h4 className="font-sans text-trax-ochre text-lg mb-3">{pillar.title}</h4>
+                <Body className="text-trax-bone">{pillar.body}</Body>
               </div>
             ))}
           </div>
@@ -91,8 +91,8 @@ export default function CarpathianRidgePage() {
           <Spacer size="lg" />
 
           <div className="bg-trax-white/5 p-8 md:p-12 max-w-2xl">
-            <SubHeadline className="text-trax-red">What This Is Not</SubHeadline>
-            <ul className="space-y-4 font-sans text-trax-grey text-lg mt-8">
+            <SubHeadline className="text-trax-ochre">What This Is Not</SubHeadline>
+            <ul className="space-y-4 font-sans text-trax-ash text-lg mt-8">
               {['Not a race', 'Not a guided tour', 'Not a training camp', 'Not a place to learn the basics'].map((item) => (
                 <li key={item} className="flex items-center gap-3"><span className="w-1 h-1 bg-trax-red rounded-full"></span> {item}</li>
               ))}
@@ -108,7 +108,7 @@ export default function CarpathianRidgePage() {
           <SubHeadline>Three Days</SubHeadline>
           <Spacer size="lg" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-            <Image src="/assets/carpathian-ridge/IMG_6411.jpg" alt="Loaded adventure motorcycle on winding gravel through the hills" width={600} height={800} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/carpathian-ridge/IMG_6411.jpg" alt="Loaded adventure motorcycle on winding gravel through the hills" width={600} height={800} className="w-full h-[600px] object-cover" />
             <div className="flex flex-col gap-[1px] bg-trax-white/10">
               {[
                 { day: 1, title: 'Into the Forest', body: 'The group forms in the Sibiu area and the mountains start immediately. Forest roads first, then the terrain sharpens. The day ends back in Sibiu. A real bed, because tomorrow asks for everything.' },
@@ -117,10 +117,10 @@ export default function CarpathianRidgePage() {
               ].map(({ day, title, body }) => (
                 <div key={day} className="bg-trax-black p-6 md:p-8">
                   <div className="flex items-baseline justify-between mb-4 pb-3 border-b border-trax-white/10">
-                    <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-trax-red">Day {day}</span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-trax-ochre">Day {day}</span>
                     <span className="font-sans text-trax-white text-lg font-medium">{title}</span>
                   </div>
-                  <Body className="text-trax-white/70 text-sm md:text-base">{body}</Body>
+                  <Body className="text-trax-bone text-sm md:text-base">{body}</Body>
                 </div>
               ))}
             </div>
@@ -135,8 +135,8 @@ export default function CarpathianRidgePage() {
           <SubHeadline>Recovery Is Part of the Design</SubHeadline>
           <Spacer size="md" />
           <Body className="text-xl md:text-2xl leading-relaxed mb-6">Two nights, two roofs. Sibiu, then a cabana in Ranca.</Body>
-          <Body className="mb-6">This is not comfort. <span className="text-trax-red font-medium">It&apos;s arithmetic.</span> Three days of technical mountain riding require real recovery, and the terrain takes everything a camp would have asked of you.</Body>
-          <Body>Evenings are quiet. Stories are short. <span className="text-trax-red font-medium">Sleep is earned.</span></Body>
+          <Body className="mb-6">This is not comfort. <span className="text-trax-ochre font-medium">It&apos;s arithmetic.</span> Three days of technical mountain riding require real recovery, and the terrain takes everything a camp would have asked of you.</Body>
+          <Body>Evenings are quiet. Stories are short. <span className="text-trax-ochre font-medium">Sleep is earned.</span></Body>
         </div>
 
         <Spacer size="lg" />
@@ -147,14 +147,14 @@ export default function CarpathianRidgePage() {
           <SubHeadline>Who This Is For</SubHeadline>
           <Body className="mb-6">Carpathian Ridge is not a first TRAX experience.</Body>
           <Body className="mb-6">It requires experienced maxitrail and enduro riders who:</Body>
-          <ul className="space-y-4 font-body text-trax-white/80 mt-6 max-w-2xl">
+          <ul className="space-y-4 font-body text-trax-bone mt-6 max-w-2xl">
             {['are comfortable riding tired', 'can manage a heavy bike in technical terrain', 'respect mountain conditions and changing weather', 'understand group discipline'].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <span className="w-1 h-1 bg-trax-red rounded-full mt-2 flex-shrink-0"></span><span>{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-2xl text-trax-grey text-sm">There is no support crew, no chase vehicle, no luggage transfer. You, your bike, and your judgment. <span className="text-trax-red">Access is reviewed, not sold.</span></p>
+          <p className="mt-6 max-w-2xl text-trax-ash text-sm">There is no support crew, no chase vehicle, no luggage transfer. You, your bike, and your judgment. <span className="text-trax-ochre">Access is reviewed, not sold.</span></p>
         </div>
 
         <Spacer size="lg" />
@@ -171,9 +171,9 @@ export default function CarpathianRidgePage() {
               { label: 'Support', value: 'None', sub: 'You and your bike' },
             ].map((item) => (
               <div key={item.label} className="space-y-2">
-                <p className="font-sans text-trax-red text-sm tracking-widest uppercase">{item.label}</p>
+                <p className="font-sans text-trax-ochre text-sm tracking-widest uppercase">{item.label}</p>
                 <Body className="text-lg">{item.value}</Body>
-                <p className="font-sans text-trax-grey text-xs">{item.sub}</p>
+                <p className="font-sans text-trax-ash text-xs">{item.sub}</p>
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ export default function CarpathianRidgePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <div>
             <MonoLabel className="mb-6 block">The Invitation</MonoLabel>
-            <Image src="/assets/carpathian-ridge/IMG_6444.jpg" alt="Loaded adventure motorcycle at the top of the ridge with mountain ranges to the horizon" width={600} height={750} className="w-full h-[600px] object-cover trax-image opacity-90" />
+            <Image src="/assets/carpathian-ridge/IMG_6444.jpg" alt="Loaded adventure motorcycle at the top of the ridge with mountain ranges to the horizon" width={600} height={750} className="w-full h-[600px] object-cover" />
           </div>
           <div>
             <Spacer size="md" />

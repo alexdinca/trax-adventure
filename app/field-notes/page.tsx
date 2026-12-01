@@ -19,11 +19,11 @@ export default function FieldNotesPage() {
   const notes = getAllFieldNotes();
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pt-12 md:pt-16 pb-24">
       <Container>
         <MonoLabel className="mb-8 block">Field Notes</MonoLabel>
         <Headline className="mb-6 max-w-2xl">Dispatches from the Terrain</Headline>
-        <p className="font-body text-trax-white/70 text-lg max-w-xl mb-16 leading-relaxed">
+        <p className="font-body text-trax-bone text-lg max-w-xl mb-16 leading-relaxed">
           Not reports. Not recaps.<br />
           What stays after the ride.
         </p>
@@ -36,20 +36,20 @@ export default function FieldNotesPage() {
               className="group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-12 py-8 hover:bg-trax-white/[0.02] -mx-6 px-6 transition-colors duration-300"
             >
               <div className="flex-shrink-0 sm:w-36">
-                <span className="font-mono text-xs text-trax-grey/60 uppercase tracking-widest">
+                <span className="font-mono text-xs text-trax-ash uppercase tracking-widest">
                   {note.date}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <h2 className="font-sans text-xl md:text-2xl font-medium text-trax-white group-hover:text-trax-red transition-colors duration-200 leading-snug mb-2">
+                <h2 className="font-sans text-xl md:text-2xl font-medium text-trax-white group-hover:text-trax-ochre transition-colors duration-200 leading-snug mb-2">
                   {note.title}
-                  <span className="ml-3 text-trax-red font-mono text-sm opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                  <span className="ml-3 text-trax-ochre font-mono text-sm opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                 </h2>
-                <p className="font-body text-trax-white/50 text-sm leading-relaxed mb-2">
+                <p className="font-body text-trax-bone text-sm leading-relaxed mb-2">
                   {note.excerpt}
                 </p>
                 {note.location && (
-                  <span className="font-mono text-xs text-trax-grey/50 uppercase tracking-widest">
+                  <span className="font-mono text-xs text-trax-ash uppercase tracking-widest">
                     {note.location}
                   </span>
                 )}

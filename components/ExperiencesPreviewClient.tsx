@@ -50,7 +50,7 @@ export function ExperiencesPreviewClient() {
         <div className="mb-12">
           <MonoLabel className="mb-6 block">Open Conditions</MonoLabel>
           <Headline className="mb-6 max-w-2xl">
-            Terrain leads. <span className="text-trax-red">Riders adapt.</span>
+            Terrain leads. <span className="text-trax-ochre">Riders adapt.</span>
           </Headline>
           <Body className="max-w-2xl mb-12">
             Five experiences across Romania. A progression system, not a menu. Small groups, shared responsibility.
@@ -68,9 +68,9 @@ export function ExperiencesPreviewClient() {
                   <h3 className="font-sans text-lg text-trax-white">{exp.name}</h3>
                   <MonoLabel className="text-xs">{exp.location}</MonoLabel>
                 </div>
-                <p className="font-mono text-xs text-trax-grey mb-3 uppercase tracking-widest">{exp.date}</p>
-                <p className="font-body text-trax-grey text-sm mb-6">{exp.description}</p>
-                <span className="font-mono text-xs text-trax-grey uppercase tracking-widest">Loading details...</span>
+                <p className="font-mono text-xs text-trax-ash mb-3 uppercase tracking-widest">{exp.date}</p>
+                <p className="font-body text-trax-ash text-sm mb-6">{exp.description}</p>
+                <span className="font-mono text-xs text-trax-ash uppercase tracking-widest">Loading details...</span>
               </div>
             ) : (
               <Link
@@ -80,18 +80,18 @@ export function ExperiencesPreviewClient() {
                 className="group border border-trax-grey/20 p-6 transition-all duration-500 hover:border-trax-red hover:bg-trax-red/5"
               >
                 <div className="flex justify-between items-start mb-4">
-                  <h3 className="font-sans text-lg text-trax-white group-hover:text-trax-red transition-colors">{exp.name}</h3>
+                  <h3 className="font-sans text-lg text-trax-white group-hover:text-trax-ochre transition-colors">{exp.name}</h3>
                   <MonoLabel className="text-xs">{exp.location}</MonoLabel>
                 </div>
                 <p
                   className={`font-mono text-xs mb-3 uppercase tracking-widest ${
-                    exp.postponed ? 'text-trax-red' : 'text-trax-grey'
+                    exp.postponed ? 'text-trax-ochre' : 'text-trax-ash'
                   }`}
                 >
                   {exp.date}
                 </p>
-                <p className="font-body text-trax-grey group-hover:text-trax-white transition-colors text-sm">{exp.description}</p>
-                <span className="font-mono text-xs text-trax-red uppercase tracking-widest group-hover:text-trax-white transition-colors inline-block mt-4">
+                <p className="font-body text-trax-ash group-hover:text-trax-white transition-colors text-sm">{exp.description}</p>
+                <span className="font-mono text-xs text-trax-ochre uppercase tracking-widest group-hover:text-trax-white transition-colors inline-block mt-4">
                   Explore →
                 </span>
               </Link>
@@ -102,7 +102,7 @@ export function ExperiencesPreviewClient() {
         <Link
           href="/experiences"
           onClick={handleViewAllClick}
-          className="inline-flex items-center gap-2 font-mono text-sm text-trax-white border-b border-trax-white/30 hover:border-trax-red hover:text-trax-red transition-colors pb-1"
+          className="inline-flex items-center gap-2 font-mono text-sm text-trax-white border-b border-trax-white/30 hover:border-trax-red hover:text-trax-ochre transition-colors pb-1"
         >
           View all experiences
           <span>→</span>

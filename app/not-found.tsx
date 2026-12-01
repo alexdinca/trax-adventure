@@ -21,8 +21,8 @@ export default function NotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <Container className="text-center">
-        <MonoLabel className="mb-8 block text-trax-grey/50">404</MonoLabel>
-        <p className="font-sans text-2xl md:text-4xl text-trax-white mb-12 tracking-trax-wide">
+        <MonoLabel className="mb-8 block text-trax-ash">404</MonoLabel>
+        <p className="font-sans text-2xl md:text-4xl text-trax-white mb-12 tracking-normal">
           This trail doesn&apos;t exist. But others do.
         </p>
 
@@ -31,7 +31,7 @@ export default function NotFound() {
             <Link
               key={l.href}
               href={l.href}
-              className="font-mono text-sm uppercase tracking-widest text-trax-red hover:text-trax-white transition-colors duration-300 border-b border-trax-red/40 hover:border-trax-white pb-1"
+              className="font-mono text-sm uppercase tracking-widest text-trax-ochre hover:text-trax-white transition-colors duration-300 border-b border-trax-red/40 hover:border-trax-white pb-1"
             >
               {l.label} →
             </Link>
@@ -40,7 +40,7 @@ export default function NotFound() {
 
         {/* Machine-readable indexes, stated plainly so a crawler that lands
             here can recover without guessing at conventional paths. */}
-        <p className="font-mono text-[11px] uppercase tracking-widest text-trax-grey/50">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-trax-ash">
           <a href="/sitemap.xml" className="hover:text-trax-white transition-colors">
             sitemap.xml
           </a>
