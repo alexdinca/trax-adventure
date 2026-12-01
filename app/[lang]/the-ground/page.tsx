@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: { lang: Lang } }): Metada
 // The hero marks a past edition by today's date, so rebuild daily.
 export const revalidate = 86400;
 
-const JOIN_HREF = whatsappLink('Salut,\nVreau să particip la The Ground pe 21 noiembrie.\nÎmi dai te rog mai multe detalii?');
+const JOIN_HREF = whatsappLink('Salut,\nVreau să particip la următorul The Ground.\nÎmi dai te rog mai multe detalii?');
 const JOIN_SOURCE = 'the_ground_page';
 
 /**
@@ -52,11 +52,12 @@ export default function TheGroundPage({ params }: { params: { lang: Lang } }) {
       <Band tone="paper">
         <Container>
           <h2 className="sr-only">{ui[lang].details}</h2>
-          {/* Level: Easy (Alex, 1 Dec 2026). The value is the badge; the copy gives the note. */}
+          {/* Level: Easy (Alex, 1 Dec 2026). The value is the badge; the copy gives the note.
+              The When fact (index 0) only while a dated edition is coming up. */}
           <FactGrid
-            items={t.facts.map((f, i) =>
-              i === 3 ? { ...f, value: <LevelBadge level="easy" lang={lang} className="!text-[22px] md:!text-[26px]" /> } : f,
-            )}
+            items={t.facts
+              .map((f, i) => (i === 3 ? { ...f, value: <LevelBadge level="easy" lang={lang} className="!text-[22px] md:!text-[26px]" /> } : f))
+              .filter((_, i) => i !== 0 || when.upcoming)}
           />
         </Container>
       </Band>

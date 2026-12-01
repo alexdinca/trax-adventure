@@ -22,7 +22,7 @@ const en = {
     howTitle: 'How participation works',
     how: [
       'Entry to the collective is by mindset alignment rather than by payment or popularity. Standing is earned by participation and is recorded privately. Rank is never purchasable, and access is never sold.',
-      'The five experiences form an order rather than a menu. The Ground, Out There, Dobrogea Calling, Carpathian Ridge and The Long Way In each ask something different, and they are meant to be taken in sequence. A rider who has not reached a tier is not below it. That tier is simply later.',
+      'The five experiences form an order rather than a menu. The Ground, Dobrogea Calling, Out There, Carpathian Ridge and The Long Way In each ask something different, and they are meant to be taken in sequence. A rider who has not reached a tier is not below it. That tier is simply later.',
       "Objects issued at the end of an experience are earned, dated and serialised. They are never priced and never sold. Anyone can verify one at [the provenance lookup](/app/m), which returns the object and never a person's name.",
     ],
     whereTitle: 'Where we operate',
@@ -92,7 +92,7 @@ const ro: typeof en = {
     howTitle: 'Cum se participă',
     how: [
       'Intri în colectiv dacă ai mentalitatea potrivită, nu dacă plătești sau ești popular. Locul tău se câștigă prin participare și se ține în evidență privat. Rangul nu se cumpără, iar accesul nu se vinde.',
-      'Cele cinci experiențe sunt o ordine, nu un meniu. The Ground, Out There, Dobrogea Calling, Carpathian Ridge și The Long Way In cer fiecare altceva și sunt gândite să fie făcute pe rând. Un motociclist care n-a ajuns încă la un nivel nu e sub el. Nivelul ăla doar vine mai târziu.',
+      'Cele cinci experiențe sunt o ordine, nu un meniu. The Ground, Dobrogea Calling, Out There, Carpathian Ridge și The Long Way In cer fiecare altceva și sunt gândite să fie făcute pe rând. Un motociclist care n-a ajuns încă la un nivel nu e sub el. Nivelul ăla doar vine mai târziu.',
       'Obiectele primite la finalul unei experiențe sunt câștigate, datate și numerotate. Nu au preț și nu se vând. Oricine poate verifica unul în [căutarea după serie](/app/m), care arată obiectul și niciodată numele cuiva.',
     ],
     whereTitle: 'Unde mergem',

@@ -1,6 +1,6 @@
 # Romanian copy for review
 
-550 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
+548 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
 
 Nothing here is live until this PR is merged. Mark changes directly in the PR, or send them on WhatsApp with the row's key.
 
@@ -144,7 +144,7 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 
 | Key | English | Română |
 |---|---|---|
-| `meta.description` | TRAX's foundation experience. An open training day at TCS Racing Park. Fundamentals, shared practice, honest effort. Next session: 21 November 2026. | Prima experiență TRAX. O zi de antrenament deschisă la TCS Racing Park. Baze, exercițiu împreună, efort cinstit. Următoarea ediție: 21 noiembrie 2026. |
+| `meta.description` | TRAX's foundation experience. An open training day at TCS Racing Park. Fundamentals, shared practice, honest effort. | Prima experiență TRAX. O zi de antrenament deschisă la TCS Racing Park. Baze, exercițiu împreună, efort cinstit. |
 | `hero.photoAlt` | Rider cornering a motorcycle in golden light at TCS Racing Park | Motociclist în viraj, în lumina aurie de la TCS Racing Park |
 | `hero.kicker` | A TRAX Experience · TCS Racing Park | O experiență TRAX · TCS Racing Park |
 | `hero.plain` | An open training day at TCS Racing Park. | O zi de antrenament deschisă la TCS Racing Park. |
@@ -175,8 +175,8 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `what.why[4]` | Every TRAX experience assumes what gets built here. **This is where the progression starts.** | Orice experiență TRAX pornește de la ce se construiește aici. **De aici începe progresia.** |
 | `what.trackAlt` | Foggy training track lined with tire barriers | Pistă de antrenament în ceață, mărginită de anvelope |
 | `what.returnLabel` | The Return | Întoarcerea |
-| `what.returnTitle` | One Year On | La un an |
-| `what.return[1]` | The next Ground falls on **21 November 2026.** One year since the first TRAX gathering, back on the terrain where the idea stopped being a thought and became movement. | Următorul Ground e pe **21 noiembrie 2026.** La un an de la prima întâlnire TRAX, înapoi pe terenul unde ideea a încetat să fie doar un gând și a pornit la drum. |
+| `what.returnTitle` | Back Where It Began | Înapoi de unde am pornit |
+| `what.return[1]` | The first TRAX gathering happened here, in 2025, on the terrain where the idea stopped being a thought and became movement. **We keep coming back.** | Aici a avut loc prima întâlnire TRAX, în 2025, pe terenul unde ideea a încetat să fie doar un gând și a pornit la drum. **Ne tot întoarcem aici.** |
 | `what.return[2]` | We don't go back to celebrate. **We go back to practice.** | Nu ne întoarcem să sărbătorim. **Ne întoarcem să exersăm.** |
 | `who.label` | The Filter | Filtrul |
 | `who.title` | Who This Is For | Pentru cine e |
@@ -199,7 +199,7 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `photos.a` | Muddy rider after a training session at TCS Racing Park | Motociclist plin de noroi după antrenament la TCS Racing Park |
 | `photos.b` | Rider cornering a motorcycle in golden light at TCS Racing Park | Motociclist în viraj, în lumina aurie de la TCS Racing Park |
 | `join.label` | Show Up | Vin și eu |
-| `join.intro[1]` | This is not an anniversary party. It's a return. | Nu e o petrecere aniversară. E o întoarcere. |
+| `join.intro[1]` | Every Ground is a return to where TRAX began. | Fiecare Ground e o întoarcere acolo unde a început TRAX. |
 | `join.intro[2]` | No funnel. No promises. Only an invitation. If this resonates, you'll know. | Fără trucuri de vânzare. Fără promisiuni. Doar o invitație. Dacă simți că e pentru tine, o să știi. |
 
 ## Out There
@@ -213,7 +213,8 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `hero.tagline` | Carry what matters. Leave the rest behind. | Iei ce contează. Restul rămâne acasă. |
 | `facts.when.label` | When | Când |
 | `facts.when.value` | 14–16 August 2026 | 14–16 august 2026 |
-| `facts.when.note` | 3 days / 2 nights | 3 zile / 2 nopți |
+| `facts.length.label` | Length | Durată |
+| `facts.length.value` | 3 days / 2 nights | 3 zile / 2 nopți |
 | `facts.where.label` | Where | Unde |
 | `facts.where.value` | Bucharest & back | București și înapoi |
 | `facts.where.note` | Self-supported, loaded | Pe cont propriu, cu bagajul pe motocicletă |
@@ -284,14 +285,12 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 
 | Key | English | Română |
 |---|---|---|
-| `meta.description` | Postponed, to be rescheduled. Three days of sustained mountain riding in the Romanian Carpathians. Technical terrain, no support, experienced riders only. An endurance, not an escape. | Amânat, urmează o dată nouă. Trei zile de munte, fără pauză, în Carpații României. Teren tehnic, fără asistență, doar pentru motocicliști cu experiență. O probă de anduranță, nu o evadare. |
+| `meta.description` | Three days of sustained mountain riding in the Romanian Carpathians. Technical terrain, no support, experienced riders only. An endurance, not an escape. | Trei zile de munte, fără pauză, în Carpații României. Teren tehnic, fără asistență, doar pentru motocicliști cu experiență. O probă de anduranță, nu o evadare. |
 | `hero.photoAlt` | Loaded KTM adventure motorcycle on a ridge above a mountain lake in the Carpathians | Motocicletă KTM de adventure încărcată, pe o creastă deasupra unui lac de munte din Carpați |
 | `hero.kicker` | A TRAX Experience · Romania | O experiență TRAX · România |
 | `hero.plain` | Three days of sustained mountain riding in the Romanian Carpathians. | Trei zile de munte, fără pauză, în Carpații României. |
 | `hero.tagline` | An endurance, not an escape. | O probă de anduranță, nu o evadare. |
 | `facts.when.label` | When | Când |
-| `facts.when.value` | Postponed | Amânat |
-| `facts.when.note` | To be rescheduled | Urmează o dată nouă |
 | `facts.where.label` | Where | Unde |
 | `facts.where.value` | Sibiu → Ranca | Sibiu → Rânca |
 | `facts.where.note` | Cabana nights, mountain days | Nopțile la cabană, zilele pe munte |
@@ -357,9 +356,8 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `photos.b` | Loaded adventure motorcycle at the top of the ridge with mountain ranges to the horizon | Motocicletă de adventure încărcată, sus pe creastă, cu munții până la orizont |
 | `join.label` | Tell me when it runs | Anunță-mă când se ține |
 | `join.intro[1]` | Carpathian Ridge runs with a small group. The mountains set the limit, not the marketing. | Carpathian Ridge se face cu un grup mic. Limita o pune muntele, nu marketingul. |
-| `join.intro[2]` | This one has been postponed. There is no new date yet, and there will not be one until it can be ridden properly. | Ediția asta a fost amânată. Nu avem încă o dată nouă și nu vom avea până nu se poate face cum trebuie. |
+| `join.intro[2]` | The next edition has no date yet. There will not be one until it can be ridden properly. | Următoarea ediție nu are încă o dată. Nu va avea până nu se poate face cum trebuie. |
 | `join.intro[3]` | When it is set, it appears here first. | Când o stabilim, o anunțăm întâi aici. |
-| `join.stickyPrefix` | Postponed | Amânat |
 
 ## Dobrogea Calling
 
@@ -508,7 +506,7 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `about.what[3]` | TRAX runs two divisions. **TRAX ADV** covers the curated multi-day off-road experiences. **TRAX MX** covers competition-oriented riding and skill development for riders who enjoy the competitive side without being full-time athletes. | TRAX are două direcții. **TRAX ADV** înseamnă experiențele off-road de mai multe zile. **TRAX MX** înseamnă mers orientat spre competiție și dezvoltarea tehnicii, pentru motocicliștii cărora le place partea de concurs fără să fie sportivi profesioniști. |
 | `about.howTitle` | How participation works | Cum se participă |
 | `about.how[1]` | Entry to the collective is by mindset alignment rather than by payment or popularity. Standing is earned by participation and is recorded privately. Rank is never purchasable, and access is never sold. | Intri în colectiv dacă ai mentalitatea potrivită, nu dacă plătești sau ești popular. Locul tău se câștigă prin participare și se ține în evidență privat. Rangul nu se cumpără, iar accesul nu se vinde. |
-| `about.how[2]` | The five experiences form an order rather than a menu. The Ground, Out There, Dobrogea Calling, Carpathian Ridge and The Long Way In each ask something different, and they are meant to be taken in sequence. A rider who has not reached a tier is not below it. That tier is simply later. | Cele cinci experiențe sunt o ordine, nu un meniu. The Ground, Out There, Dobrogea Calling, Carpathian Ridge și The Long Way In cer fiecare altceva și sunt gândite să fie făcute pe rând. Un motociclist care n-a ajuns încă la un nivel nu e sub el. Nivelul ăla doar vine mai târziu. |
+| `about.how[2]` | The five experiences form an order rather than a menu. The Ground, Dobrogea Calling, Out There, Carpathian Ridge and The Long Way In each ask something different, and they are meant to be taken in sequence. A rider who has not reached a tier is not below it. That tier is simply later. | Cele cinci experiențe sunt o ordine, nu un meniu. The Ground, Dobrogea Calling, Out There, Carpathian Ridge și The Long Way In cer fiecare altceva și sunt gândite să fie făcute pe rând. Un motociclist care n-a ajuns încă la un nivel nu e sub el. Nivelul ăla doar vine mai târziu. |
 | `about.how[3]` | Objects issued at the end of an experience are earned, dated and serialised. They are never priced and never sold. Anyone can verify one at [the provenance lookup](/app/m), which returns the object and never a person's name. | Obiectele primite la finalul unei experiențe sunt câștigate, datate și numerotate. Nu au preț și nu se vând. Oricine poate verifica unul în [căutarea după serie](/app/m), care arată obiectul și niciodată numele cuiva. |
 | `about.whereTitle` | Where we operate | Unde mergem |
 | `about.where[1]` | All experiences run in Romania. The collective is based in Bucharest, and routes run east to the Danube delta and Dobrogea, north and west into the Carpathians, and along the ACT Romania route from Maramureș to the Transfăgărășan. | Toate experiențele se țin în România. Colectivul e în București, iar traseele merg spre est, până în Delta Dunării și în Dobrogea, spre nord și vest, în Carpați, și pe traseul ACT Romania, din Maramureș până pe Transfăgărășan. |
@@ -593,6 +591,10 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 
 | Experience | English | Română |
 |---|---|---|
+| The Ground · length (on cards) | 1 day | 1 zi |
+| The Ground · date (page header) | 21 November 2026 | 21 noiembrie 2026 |
+| The Ground · one line | Where TRAX began. An open training day at TCS Racing Park, and the place we keep coming back to. | De aici a pornit TRAX. O zi de antrenament deschisă la TCS Racing Park, locul la care ne tot întoarcem. |
+| The Ground · photo description | Riders training at TCS Racing Park | Motocicliști la antrenament la TCS Racing Park |
 | Dobrogea Calling · length (on cards) | 3 days | 3 zile |
 | Dobrogea Calling · date (page header) | 1–3 May 2026 | 1–3 mai 2026 |
 | Dobrogea Calling · one line | 738 km across Dobrogea. Ancient terrain, quiet effort, shared discovery. No tour guides, no performance metrics. | 738 km prin Dobrogea. Teren vechi, efort liniștit, descoperire împreună. Fără ghizi, fără cronometru. |
@@ -605,10 +607,6 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | Carpathian Ridge · date (page header) | To be rescheduled | Urmează o dată nouă |
 | Carpathian Ridge · one line | Three days of sustained mountain riding in the Carpathians. Fatigue as design. Technical terrain. Honest mountains. | Trei zile de munte, fără pauză, în Carpați. Oboseala face parte din plan. Teren tehnic. Munți cinstiți. |
 | Carpathian Ridge · photo description | Adventure motorcycle on a Carpathian ridge trail | Motocicletă de adventure pe o creastă din Carpați |
-| The Ground · length (on cards) | 1 day | 1 zi |
-| The Ground · date (page header) | 21 November 2026 | 21 noiembrie 2026 |
-| The Ground · one line | One year since the first TRAX gathering. A return to where it began. Open training day at TCS Racing Park. | La un an de la prima întâlnire TRAX, ne întoarcem de unde am pornit. Zi de antrenament deschisă la TCS Racing Park. |
-| The Ground · photo description | Riders training at TCS Racing Park | Motocicliști la antrenament la TCS Racing Park |
 | The Long Way In · length (on cards) | 5 days | 5 zile |
 | The Long Way In · date (page header) | 5 days · dates to be announced | 5 zile · datele vor fi anunțate |
 | The Long Way In · one line | 1370km across ACT Romania. Maramureș to Transfăgărășan. 45% off-road. Self-supported. No shortcuts. | 1370 km pe traseul ACT Romania, din Maramureș până pe Transfăgărășan. 45% off-road. Pe cont propriu. Fără scurtături. |

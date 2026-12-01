@@ -48,6 +48,30 @@ export const POSTPONED_LABEL = 'Postponed';
 export const POSTPONED_NOTE = 'To be rescheduled';
 
 export const experiences: Experience[] = [
+  // The order of the five (Alex, 1 Dec 2026). Cards, the API and the agent
+  // pages all follow it.
+  {
+    slug: 'the-ground',
+    name: 'The Ground',
+    location: 'TCS Racing Park, Bucharest',
+    country: 'RO',
+    dates: '21st November 2026',
+    startDate: '2026-11-21',
+    description: 'Where TRAX began. An open training day at TCS Racing Park, and the place we keep coming back to.',
+    longDescription: 'The Ground is where the TRAX collective started, a training day at TCS Racing Park in Bucharest. Not a competition. Not a race. A shared day of learning, technical practice, and connection with the same people who show up when the terrain gets difficult.',
+    image: '/assets/the-ground/IMG_3217.jpg',
+    href: '/the-ground',
+    duration: '1 day',
+    level: 'intro',
+    status: 'active',
+    photo: '/assets/the-ground/IMG_3217.jpg',
+    photoAlt: 'Riders training at TCS Racing Park',
+    dateLabel: '21 November 2026',
+    // Alex, 1 Dec 2026: The Ground is easy.
+    difficulty: 'easy',
+    analyticsId: 'the_ground',
+    ro: { dateLabel: '21 noiembrie 2026', description: 'De aici a pornit TRAX. O zi de antrenament deschisă la TCS Racing Park, locul la care ne tot întoarcem.', photoAlt: 'Motocicliști la antrenament la TCS Racing Park', duration: '1 zi' },
+  },
   {
     slug: 'dobrogea-calling',
     name: 'Dobrogea Calling',
@@ -122,28 +146,6 @@ export const experiences: Experience[] = [
     difficulty: 'hard',
     analyticsId: 'carpathian_ridge',
     ro: { dateLabel: 'Urmează o dată nouă', previousDateLabel: '28–30 august 2026', description: 'Trei zile de munte, fără pauză, în Carpați. Oboseala face parte din plan. Teren tehnic. Munți cinstiți.', photoAlt: 'Motocicletă de adventure pe o creastă din Carpați', duration: '3 zile' },
-  },
-  {
-    slug: 'the-ground',
-    name: 'The Ground',
-    location: 'TCS Racing Park, Bucharest',
-    country: 'RO',
-    dates: '21st November 2026',
-    startDate: '2026-11-21',
-    description: 'One year since the first TRAX gathering. A return to where it began. Open training day at TCS Racing Park.',
-    longDescription: 'The Ground is where the TRAX collective started, a training day at TCS Racing Park in Bucharest. Not a competition. Not a race. A shared day of learning, technical practice, and connection with the same people who show up when the terrain gets difficult.',
-    image: '/assets/the-ground/IMG_3217.jpg',
-    href: '/the-ground',
-    duration: '1 day',
-    level: 'intro',
-    status: 'active',
-    photo: '/assets/the-ground/IMG_3217.jpg',
-    photoAlt: 'Riders training at TCS Racing Park',
-    dateLabel: '21 November 2026',
-    // Alex, 1 Dec 2026: The Ground is easy.
-    difficulty: 'easy',
-    analyticsId: 'the_ground',
-    ro: { dateLabel: '21 noiembrie 2026', description: 'La un an de la prima întâlnire TRAX, ne întoarcem de unde am pornit. Zi de antrenament deschisă la TCS Racing Park.', photoAlt: 'Motocicliști la antrenament la TCS Racing Park', duration: '1 zi' },
   },
   {
     slug: 'long-way-in',

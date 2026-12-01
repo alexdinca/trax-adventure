@@ -3,7 +3,7 @@
 const en = {
   meta: {
     title: 'Carpathian Ridge · TRAX',
-    description: 'Postponed, to be rescheduled. Three days of sustained mountain riding in the Romanian Carpathians. Technical terrain, no support, experienced riders only. An endurance, not an escape.',
+    description: 'Three days of sustained mountain riding in the Romanian Carpathians. Technical terrain, no support, experienced riders only. An endurance, not an escape.',
   },
   hero: {
     photoAlt: 'Loaded KTM adventure motorcycle on a ridge above a mountain lake in the Carpathians',
@@ -12,7 +12,8 @@ const en = {
     tagline: 'An endurance, not an escape.',
   },
   facts: {
-    when: { label: 'When', value: 'Postponed', note: 'To be rescheduled' },
+    // Shown only while a dated edition is coming up; the value is that date.
+    when: { label: 'When' },
     where: { label: 'Where', value: 'Sibiu → Ranca', note: 'Cabana nights, mountain days' },
     length: { label: 'Length', value: '3 days / 2 nights' },
     level: { label: 'Level', note: 'Technical, sustained' },
@@ -73,7 +74,7 @@ const en = {
     label: 'Tell me when it runs',
     intro: [
       'Carpathian Ridge runs with a small group. The mountains set the limit, not the marketing.',
-      'This one has been postponed. There is no new date yet, and there will not be one until it can be ridden properly.',
+      'The next edition has no date yet. There will not be one until it can be ridden properly.',
       'When it is set, it appears here first.',
     ],
   },
@@ -82,7 +83,7 @@ const en = {
 const ro: typeof en = {
   meta: {
     title: 'Carpathian Ridge · TRAX',
-    description: 'Amânat, urmează o dată nouă. Trei zile de munte, fără pauză, în Carpații României. Teren tehnic, fără asistență, doar pentru motocicliști cu experiență. O probă de anduranță, nu o evadare.',
+    description: 'Trei zile de munte, fără pauză, în Carpații României. Teren tehnic, fără asistență, doar pentru motocicliști cu experiență. O probă de anduranță, nu o evadare.',
   },
   hero: {
     photoAlt: 'Motocicletă KTM de adventure încărcată, pe o creastă deasupra unui lac de munte din Carpați',
@@ -91,7 +92,7 @@ const ro: typeof en = {
     tagline: 'O probă de anduranță, nu o evadare.',
   },
   facts: {
-    when: { label: 'Când', value: 'Amânat', note: 'Urmează o dată nouă' },
+    when: { label: 'Când' },
     where: { label: 'Unde', value: 'Sibiu → Rânca', note: 'Nopțile la cabană, zilele pe munte' },
     length: { label: 'Durată', value: '3 zile / 2 nopți' },
     level: { label: 'Nivel', note: 'Tehnic, fără pauză' },
@@ -152,7 +153,7 @@ const ro: typeof en = {
     label: 'Anunță-mă când se ține',
     intro: [
       'Carpathian Ridge se face cu un grup mic. Limita o pune muntele, nu marketingul.',
-      'Ediția asta a fost amânată. Nu avem încă o dată nouă și nu vom avea până nu se poate face cum trebuie.',
+      'Următoarea ediție nu are încă o dată. Nu va avea până nu se poate face cum trebuie.',
       'Când o stabilim, o anunțăm întâi aici.',
     ],
   },

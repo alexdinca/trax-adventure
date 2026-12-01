@@ -56,8 +56,10 @@ export default function OutTherePage({ params }: { params: { lang: Lang } }) {
           <h2 className="sr-only">{ui[lang].details}</h2>
           <FactGrid
             items={[
-              f.when,
+              // The When fact only while a dated edition is coming up.
+              ...(when.upcoming ? [f.when] : []),
               f.where,
+              f.length,
               { label: f.level.label, value: <LevelBadge level="medium" lang={lang} className="!text-[22px] md:!text-[26px]" />, note: f.level.note },
               f.sleeping,
               f.terrain,

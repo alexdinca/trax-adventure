@@ -12,7 +12,8 @@ const en = {
     tagline: 'Carry what matters. Leave the rest behind.',
   },
   facts: {
-    when: { label: 'When', value: '14–16 August 2026', note: '3 days / 2 nights' },
+    when: { label: 'When', value: '14–16 August 2026' },
+    length: { label: 'Length', value: '3 days / 2 nights' },
     where: { label: 'Where', value: 'Bucharest & back', note: 'Self-supported, loaded' },
     level: { label: 'Level', note: 'Medium technical, loaded' },
     sleeping: { label: 'Sleeping', value: 'Cabana, then wild camp', note: 'Two nights' },
@@ -89,7 +90,8 @@ const ro: typeof en = {
     tagline: 'Iei ce contează. Restul rămâne acasă.',
   },
   facts: {
-    when: { label: 'Când', value: '14–16 august 2026', note: '3 zile / 2 nopți' },
+    when: { label: 'Când', value: '14–16 august 2026' },
+    length: { label: 'Durată', value: '3 zile / 2 nopți' },
     where: { label: 'Unde', value: 'București și înapoi', note: 'Pe cont propriu, cu bagajul pe motocicletă' },
     level: { label: 'Nivel', note: 'Tehnic mediu, cu motocicleta încărcată' },
     sleeping: { label: 'Cazare', value: 'Cabană, apoi cort în sălbăticie', note: 'Două nopți' },

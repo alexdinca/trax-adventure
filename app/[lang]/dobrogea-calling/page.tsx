@@ -68,7 +68,8 @@ export default function DobrogeaCallingPage({ params }: { params: { lang: Lang }
           {/* Level: Easy (Alex, 1 Dec 2026). */}
           <FactGrid
             items={[
-              ...t.facts.slice(0, 3),
+              // The When fact (index 0) only while a dated edition is coming up.
+              ...t.facts.slice(0, 3).filter((_, i) => i !== 0 || when.upcoming),
               { label: t.levelLabel, value: <LevelBadge level="easy" lang={lang} className="!text-[22px] md:!text-[26px]" /> },
               ...t.facts.slice(3),
             ]}

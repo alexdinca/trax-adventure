@@ -3,7 +3,7 @@
 const en = {
   meta: {
     title: 'The Ground · TRAX',
-    description: "TRAX's foundation experience. An open training day at TCS Racing Park. Fundamentals, shared practice, honest effort. Next session: 21 November 2026.",
+    description: "TRAX's foundation experience. An open training day at TCS Racing Park. Fundamentals, shared practice, honest effort.",
   },
   hero: {
     photoAlt: 'Rider cornering a motorcycle in golden light at TCS Racing Park',
@@ -35,9 +35,9 @@ const en = {
     ],
     trackAlt: 'Foggy training track lined with tire barriers',
     returnLabel: 'The Return',
-    returnTitle: 'One Year On',
+    returnTitle: 'Back Where It Began',
     return: [
-      'The next Ground falls on **21 November 2026.** One year since the first TRAX gathering, back on the terrain where the idea stopped being a thought and became movement.',
+      'The first TRAX gathering happened here, in 2025, on the terrain where the idea stopped being a thought and became movement. **We keep coming back.**',
       "We don't go back to celebrate. **We go back to practice.**",
     ],
   },
@@ -67,14 +67,14 @@ const en = {
   },
   join: {
     label: 'Show Up',
-    intro: ["This is not an anniversary party. It's a return.", "No funnel. No promises. Only an invitation. If this resonates, you'll know."],
+    intro: ['Every Ground is a return to where TRAX began.', "No funnel. No promises. Only an invitation. If this resonates, you'll know."],
   },
 };
 
 const ro: typeof en = {
   meta: {
     title: 'The Ground · TRAX',
-    description: 'Prima experiență TRAX. O zi de antrenament deschisă la TCS Racing Park. Baze, exercițiu împreună, efort cinstit. Următoarea ediție: 21 noiembrie 2026.',
+    description: 'Prima experiență TRAX. O zi de antrenament deschisă la TCS Racing Park. Baze, exercițiu împreună, efort cinstit.',
   },
   hero: {
     photoAlt: 'Motociclist în viraj, în lumina aurie de la TCS Racing Park',
@@ -106,9 +106,9 @@ const ro: typeof en = {
     ],
     trackAlt: 'Pistă de antrenament în ceață, mărginită de anvelope',
     returnLabel: 'Întoarcerea',
-    returnTitle: 'La un an',
+    returnTitle: 'Înapoi de unde am pornit',
     return: [
-      'Următorul Ground e pe **21 noiembrie 2026.** La un an de la prima întâlnire TRAX, înapoi pe terenul unde ideea a încetat să fie doar un gând și a pornit la drum.',
+      'Aici a avut loc prima întâlnire TRAX, în 2025, pe terenul unde ideea a încetat să fie doar un gând și a pornit la drum. **Ne tot întoarcem aici.**',
       'Nu ne întoarcem să sărbătorim. **Ne întoarcem să exersăm.**',
     ],
   },
@@ -138,7 +138,7 @@ const ro: typeof en = {
   },
   join: {
     label: 'Vin și eu',
-    intro: ['Nu e o petrecere aniversară. E o întoarcere.', 'Fără trucuri de vânzare. Fără promisiuni. Doar o invitație. Dacă simți că e pentru tine, o să știi.'],
+    intro: ['Fiecare Ground e o întoarcere acolo unde a început TRAX.', 'Fără trucuri de vânzare. Fără promisiuni. Doar o invitație. Dacă simți că e pentru tine, o să știi.'],
   },
 };
 

@@ -49,26 +49,10 @@ export function todayInRomania(now = new Date()) {
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Order of the five on cards, easy to hard; ties keep the order on /about. */
-const ORDER = ['the-ground', 'dobrogea-calling', 'out-there', 'carpathian-ridge', 'long-way-in'];
-const DIFFICULTY_RANK = { easy: 0, medium: 1, hard: 2 } as const;
-
-/**
- * A dated edition that is coming up goes first (soonest first); the rest
- * follow from easy to hard. Nothing is hidden.
- */
+/** Cards follow the order of the five, as listed in lib/experiences-data.ts (Alex, 1 Dec 2026). */
 export function experienceCards(lang: Lang = 'en', today = todayInRomania()): ExperienceCardData[] {
-  const upcoming = (e: Experience) => !!e.startDate && cardStatus(e, today) === 'open';
   return experiences
     .map((e) => ({ e, status: cardStatus(e, today) }))
-    .sort((a, b) => {
-      const ua = upcoming(a.e), ub = upcoming(b.e);
-      if (ua !== ub) return ua ? -1 : 1;
-      if (ua && ub) return a.e.startDate!.localeCompare(b.e.startDate!);
-      const da = a.e.difficulty ? DIFFICULTY_RANK[a.e.difficulty] : 1;
-      const db = b.e.difficulty ? DIFFICULTY_RANK[b.e.difficulty] : 1;
-      return da - db || ORDER.indexOf(a.e.slug) - ORDER.indexOf(b.e.slug);
-    })
     .map(({ e, status }) => ({
       slug: e.slug,
       name: e.name,
@@ -101,6 +85,8 @@ export function experienceDate(slug: string, lang: Lang = 'en', today = todayInR
     name: e.name,
     date: upcoming ? (lang === 'ro' ? e.ro.dateLabel : e.dateLabel) : (lang === 'ro' ? e.ro.duration : capitalize(e.duration)),
     status,
+    /** A dated edition is coming up: pages show their When fact only then. */
+    upcoming,
   };
 }
 

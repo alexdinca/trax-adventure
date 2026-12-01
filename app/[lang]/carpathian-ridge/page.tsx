@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: { lang: Lang } }): Metada
 
 export const revalidate = 86400;
 
-const JOIN_HREF = whatsappLink('Salut,\nAm văzut că Carpathian Ridge a fost amânat.\nMă anunți te rog când se reprogramează?');
+const JOIN_HREF = whatsappLink('Salut,\nMă anunți te rog când se ține următorul Carpathian Ridge?');
 const JOIN_SOURCE = 'carpathian_ridge_page';
 const JOIN_EVENT = 'postponed_interest_click';
 /** Approximate per-day distances from public/assets/gpx/trax-carpathian-ridge-day{1,2,3}.gpx. */
@@ -56,7 +56,8 @@ export default function CarpathianRidgePage({ params }: { params: { lang: Lang }
           <h2 className="sr-only">{ui[lang].details}</h2>
           <FactGrid
             items={[
-              f.when,
+              // The When fact only while a dated edition is coming up.
+              ...(when.upcoming ? [{ label: f.when.label, value: when.date }] : []),
               f.where,
               f.length,
               { label: f.level.label, value: <LevelBadge level="hard" lang={lang} className="!text-[22px] md:!text-[26px]" />, note: f.level.note },
