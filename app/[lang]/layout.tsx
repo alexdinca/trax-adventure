@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   description: 'A culture of intentional progression, built around terrain, presence and earned stories. Romania.',
   openGraph: {
     type: 'website',
-    locale: 'ro_RO',
+    locale: 'en_GB',
     url: 'https://ridetrax.eu',
     siteName: 'TRAX',
     images: [{ url: '/android-chrome-512x512.png', width: 512, height: 512 }],

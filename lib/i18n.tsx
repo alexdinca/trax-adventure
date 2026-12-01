@@ -4,14 +4,21 @@ import Link from 'next/link';
 import { Em } from '@/components/ui/Typography';
 
 /**
- * Languages (docs/design-refresh-plan.md §9): Romanian is the default and lives
- * at the existing URLs; English lives under /en. /app, /briefing and /calendar
- * are English-only and are never prefixed.
+ * Languages. English is the default and lives at the existing URLs; Romanian
+ * lives under /ro. /app, /briefing and /calendar are English-only and are never
+ * prefixed.
+ *
+ * Alex, 1 Dec 2026: English stays the default (TRAX is for all riders, and
+ * ridetrax.eu is European on purpose). The Romanian copy is not ready, so it is
+ * built but hidden: no language switch, no hreflang, not in the sitemap, and
+ * noindex. Set ROMANIAN_PUBLIC to true to publish it.
  */
+export { ROMANIAN_PUBLIC } from './locale-config';
+import { ROMANIAN_PUBLIC } from './locale-config';
 
-export const LANGS = ['ro', 'en'] as const;
+export const LANGS = ['en', 'ro'] as const;
 export type Lang = (typeof LANGS)[number];
-export const DEFAULT_LANG: Lang = 'ro';
+export const DEFAULT_LANG: Lang = 'en';
 export const BASE_URL = 'https://ridetrax.eu';
 
 export function isLang(v: string): v is Lang {
@@ -24,20 +31,20 @@ export function isUnlocalized(path: string) {
   return UNLOCALIZED.some((p) => path === p || path.startsWith(`${p}/`));
 }
 
-/** A site path in the given language: "/the-ground" → "/en/the-ground" for English. */
+/** A site path in the given language: "/the-ground" → "/ro/the-ground" for Romanian. */
 export function lp(lang: Lang, path: string) {
   if (lang === DEFAULT_LANG || isUnlocalized(path)) return path;
-  return path === '/' ? '/en' : `/en${path}`;
+  return path === '/' ? '/ro' : `/ro${path}`;
 }
 
-/** Strip a leading /en from a browser path. */
+/** Strip a leading /ro from a browser path. */
 export function basePath(pathname: string) {
-  if (pathname === '/en') return '/';
-  return pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
+  if (pathname === '/ro') return '/';
+  return pathname.startsWith('/ro/') ? pathname.slice(3) : pathname;
 }
 
 export function langOfPath(pathname: string): Lang {
-  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ro';
+  return pathname === '/ro' || pathname.startsWith('/ro/') ? 'ro' : 'en';
 }
 
 /** Text links on paper: underlined, burgundy, body size (plan §6.5). */
@@ -65,13 +72,13 @@ export function rich(text: string, lang?: Lang): React.ReactNode {
   });
 }
 
-/** Canonical and hreflang alternates for a localized page. */
+/** Canonical, plus hreflang alternates once Romanian is public. */
 export function alternates(lang: Lang, path: string): Metadata['alternates'] {
-  const ro = `${BASE_URL}${path === '/' ? '' : path}`;
-  const en = `${BASE_URL}${lp('en', path)}`;
+  const en = `${BASE_URL}${path === '/' ? '' : path}`;
+  const ro = `${BASE_URL}${lp('ro', path)}`;
   return {
-    canonical: lang === 'ro' ? ro : en,
-    languages: { ro, en, 'x-default': ro },
+    canonical: lang === 'en' ? en : ro,
+    ...(ROMANIAN_PUBLIC ? { languages: { en, ro, 'x-default': en } } : {}),
   };
 }
 
@@ -96,6 +103,8 @@ export function pageMetadata(
       images: [{ url: m.image ?? '/android-chrome-512x512.png' }],
     },
     ...(m.image ? { twitter: { card: 'summary_large_image', images: [m.image] } } : {}),
+    // Hidden Romanian drafts stay out of search results.
+    ...(lang === 'ro' && !ROMANIAN_PUBLIC ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

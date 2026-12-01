@@ -39,11 +39,8 @@ export default function ContactPage({ params }: { params: { lang: Lang } }) {
             <div>
               <Headline className="mb-6">{t.waTitle}</Headline>
               <Body className="mb-5">{t.wa}</Body>
-              <p className="mb-5">
-                <a href="tel:+40721766484" className="inline-flex items-center min-h-[48px] font-sans text-[24px] font-semibold text-trax-ink underline underline-offset-4">
-                  +40 721 766 484
-                </a>
-              </p>
+              {/* The WhatsApp number, as text: no call link (Alex, 1 Dec 2026). */}
+              <p className="mb-5 font-sans text-[24px] font-semibold">+40 721 766 484</p>
               <Body className="mb-8">{t.waNote}</Body>
               <WhatsAppCTA
                 label={t.waButton}

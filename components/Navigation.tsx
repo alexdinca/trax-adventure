@@ -6,7 +6,7 @@ import { useAptabase } from '@aptabase/react';
 import { Logo } from '@/components/ui/Logo';
 import { buttonClasses, WhatsAppIcon } from '@/components/ui/Button';
 import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
-import { basePath, isUnlocalized, lp, type Lang } from '@/lib/i18n';
+import { basePath, isUnlocalized, lp, ROMANIAN_PUBLIC, type Lang } from '@/lib/i18n';
 import { ui } from '@/content/i18n/ui';
 
 /**
@@ -36,9 +36,10 @@ export const Navigation: React.FC<{ lang: Lang }> = ({ lang }) => {
 
   const isActive = (path: string) => here.startsWith(path);
 
-  // The same page in the other language. English-only pages have no switch.
+  // The same page in the other language. Hidden while Romanian is not public
+  // (lib/locale-config.ts), and on English-only pages.
   const other: Lang = lang === 'ro' ? 'en' : 'ro';
-  const switchHref = isUnlocalized(here) ? null : lp(other, here);
+  const switchHref = !ROMANIAN_PUBLIC || isUnlocalized(here) ? null : lp(other, here);
 
   // Same event name as the old "Join" item, so the analytics series continues.
   const onWhatsApp = () => {

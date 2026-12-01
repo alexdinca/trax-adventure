@@ -8,13 +8,11 @@ import { ui } from '@/content/i18n/ui';
 
 /**
  * How to join (docs/design-refresh-plan.md §7.6): three plain steps on a bone
- * band, the page's own WhatsApp button, and the number for people who prefer to
- * call. Steps 2 and 3 paraphrase /contact; nothing beyond it is promised.
+ * band and the page's own WhatsApp button. No phone call to action (Alex,
+ * 1 Dec 2026). Steps 2 and 3 paraphrase /contact; nothing beyond it is promised.
  * `id="how-to-join"` is what the phone join bar watches to hide itself.
  */
 
-const PHONE_DISPLAY = '+40 721 766 484';
-const PHONE_TEL = '+40721766484';
 
 
 interface Props {
@@ -52,12 +50,6 @@ export function HowToJoin({ label, source, href, eventName, showSteps = true, in
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
           <WhatsAppCTA label={label} source={source} href={href} eventName={eventName} />
-          <a
-            href={`tel:${PHONE_TEL}`}
-            className="inline-flex items-center min-h-[48px] font-sans text-lg font-semibold text-trax-burgundy underline underline-offset-4"
-          >
-            {t.orCall} {PHONE_DISPLAY}
-          </a>
         </div>
       </Container>
     </Band>

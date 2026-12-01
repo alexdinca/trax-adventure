@@ -15,8 +15,6 @@ import { ui } from '@/content/i18n/ui';
  */
 
 const GROUP_URL = WHATSAPP_GROUP_URL;
-const PHONE_DISPLAY = '+40 721 766 484';
-const PHONE_TEL = '+40721766484';
 
 const SOCIAL = [
   {
@@ -78,9 +76,6 @@ export const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
             <a href={GROUP_URL} target="_blank" rel="noopener noreferrer" onClick={handleJoinClick} className={buttonClasses('primary')}>
               <WhatsAppIcon className="w-6 h-6" />
               <span>{t.join}</span>
-            </a>
-            <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center min-h-[48px] font-sans text-lg text-trax-ochre underline underline-offset-4">
-              {t.call} {PHONE_DISPLAY}
             </a>
           </div>
         </div>

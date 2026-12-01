@@ -6,7 +6,7 @@ import { getFieldNote, getAllFieldNoteSlugs } from '@/lib/field-notes';
 import { Container } from '@/components/ui/Container';
 import { Band } from '@/components/ui/Band';
 import { Label } from '@/components/ui/Typography';
-import { alternates, formatDate, lp, type Lang } from '@/lib/i18n';
+import { alternates, formatDate, lp, ROMANIAN_PUBLIC, type Lang } from '@/lib/i18n';
 import { fieldNotesCopy } from '@/content/i18n/field-notes';
 
 interface Props {
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${note.title} · TRAX Field Notes`,
     description: note.excerpt,
     alternates: alt,
+    ...(lang === 'ro' && !ROMANIAN_PUBLIC ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: note.title,
       description: note.excerpt,

@@ -1,8 +1,8 @@
 # Romanian copy for review
 
-548 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
+543 strings. Generated from `content/i18n/*.ts` and the `ro` fields in `lib/experiences-data.ts`. Each row is one string: English (live today) on the left, the Romanian draft on the right. **Words in double asterisks** are shown with emphasis; [words](/path) are links. Experience names stay in English.
 
-Nothing here is live until this PR is merged. Mark changes directly in the PR, or send them on WhatsApp with the row's key.
+English is the site's default. The Romanian is built but hidden: it can be read at ridetrax.eu/ro/… for review, has no language switch, is not in the sitemap and is marked noindex. It goes public when `ROMANIAN_PUBLIC` in `lib/locale-config.ts` is set to true. Send changes with the row's key.
 
 ## Header, footer, cards, join block
 
@@ -20,16 +20,13 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `nav.joinGroup` | Join the WhatsApp group | Intră în grupul de WhatsApp |
 | `nav.switchTo` | Română | English |
 | `nav.switchToAria` | Citește în română | Read in English |
-| `footer.title` | Ride with the collective. | Hai la o tură cu noi. |
-| `footer.body` | Join the TRAX group on WhatsApp to hear about the next rides, or call us. | Intră în grupul TRAX de pe WhatsApp ca să afli de următoarele ture, sau sună-ne. |
+| `footer.body` | Join the TRAX group on WhatsApp to hear about the next ride. | Intră în grupul TRAX de pe WhatsApp ca să afli de următoarele ture. |
 | `footer.join` | Join the WhatsApp group | Intră în grupul de WhatsApp |
-| `footer.call` | Call | Sună la |
 | `footer.socialAria` | TRAX on social media | TRAX pe rețelele sociale |
 | `footer.footerAria` | Footer | Subsol |
 | `footer.about` | About | Despre |
 | `footer.manifesto` | Manifesto | Manifest |
 | `footer.privacy` | Privacy | Confidențialitate |
-| `footer.tagline` | Real terrain. Shared effort. Earned stories. | Teren real. Efort împărțit. Povești trăite. |
 | `card.seeDetails` | See details | Vezi detalii |
 | `level.easy` | Easy | Ușor |
 | `level.medium` | Medium | Mediu |
@@ -40,7 +37,6 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 | `join.steps[1]` | Write to us on WhatsApp. | Ne scrii pe WhatsApp. |
 | `join.steps[2]` | We reply in a day or two and ask what you ride. | Îți răspundem în una-două zile și te întrebăm ce motocicletă ai. |
 | `join.steps[3]` | You get the details and confirm your place. | Primești detaliile și îți confirmi locul. |
-| `join.orCall` | Or call | Sau sună la |
 | `copyLink.idle` | Copy link | Copiază linkul |
 | `copyLink.done` | Link copied | Link copiat |
 | `photos` | Photos | Fotografii |
@@ -50,9 +46,8 @@ Nothing here is live until this PR is merged. Mark changes directly in the PR, o
 
 | Key | English | Română |
 |---|---|---|
-| `meta.title` | TRAX. Terrain Leads. | TRAX. Terenul conduce. |
 | `meta.description` | A culture of intentional progression, built around terrain, presence and earned stories. Romania. | Ture de adventure și off-road pe motocicletă în România, în grupuri mici. Teren real, efort împărțit, povești trăite. |
-| `hero.title` | Real adventure doesn't entertain | Aventura adevărată nu te distrează |
+| `hero.title` | Real adventure doesn't entertain | Aventura adevărată nu e spectacol |
 | `hero.titleAccent` | It transforms | Te schimbă |
 | `hero.plain` | Adventure and off-road motorcycle rides in Romania, in small groups. | Ture de adventure și off-road pe motocicletă, prin România, în grupuri mici. |
 | `hero.seeRides` | See the rides | Vezi turele |

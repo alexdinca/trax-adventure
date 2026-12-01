@@ -1,14 +1,16 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { negotiate } from './lib/agents/accept';
+import { ROMANIAN_PUBLIC } from './lib/locale-config';
 
 /**
  * Two jobs, in this order.
  *
- * 1. Languages (docs/design-refresh-plan.md §9). Pages live under app/[lang].
- *    Romanian is the default and keeps every existing URL: "/the-ground" is
- *    served from /ro/the-ground. English is "/en/…". /app, /briefing and
- *    /calendar are English-only and keep their unprefixed URLs. "/ro/…" and
- *    "/en/app…" are redirected to their one public address.
+ * 1. Languages. Pages live under app/[lang]. English is the default and keeps
+ *    every existing URL: "/the-ground" is served from /en/the-ground. Romanian
+ *    is "/ro/…" (built, hidden for now: see ROMANIAN_PUBLIC in lib/i18n.tsx,
+ *    and served with X-Robots-Tag: noindex). /app, /briefing and /calendar are
+ *    English-only and keep their unprefixed URLs. "/en/…" and "/ro/app…" are
+ *    redirected to their one public address.
  *
  * 2. Content negotiation for agents (acceptmarkdown.com). An agent asking for
  *    `text/markdown` gets markdown at the same URL the HTML lives at.
@@ -54,13 +56,13 @@ export function middleware(request: NextRequest) {
   // One public address per page.
   const hasRo = pathname === '/ro' || pathname.startsWith('/ro/');
   const hasEn = pathname === '/en' || pathname.startsWith('/en/');
-  if (hasRo || (hasEn && isUnlocalized(stripPrefix(pathname, '/en')))) {
+  if (hasEn || (hasRo && isUnlocalized(stripPrefix(pathname, '/ro')))) {
     const url = request.nextUrl.clone();
-    url.pathname = stripPrefix(pathname, hasRo ? '/ro' : '/en');
+    url.pathname = stripPrefix(pathname, hasEn ? '/en' : '/ro');
     return NextResponse.redirect(url, 308);
   }
 
-  const sitePath = hasEn ? stripPrefix(pathname, '/en') : pathname;
+  const sitePath = hasRo ? stripPrefix(pathname, '/ro') : pathname;
 
   if (!isRiderProduct(sitePath)) {
     const wanted = negotiate(request.headers.get('accept'));
@@ -87,7 +89,7 @@ export function middleware(request: NextRequest) {
       // middleware — it read them as absent and answered every unknown path with
       // the home page at 200, which is precisely the "every path exists" failure
       // this whole change exists to remove. Headers survive the rewrite.
-      // The markdown is English; /en/x and /x describe the same page.
+      // The markdown is English; /ro/x and /x describe the same page.
       const headers = new Headers(request.headers);
       headers.set(MD_PATH_HEADER, sitePath);
 
@@ -97,15 +99,13 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Serve from the language folder. English-only surfaces render as English.
+  // Serve from the language folder: /ro/… as is, everything else as English.
   const url = request.nextUrl.clone();
-  if (hasEn) {
-    url.pathname = pathname; // already /en/…
-  } else {
-    url.pathname = `/${isUnlocalized(pathname) ? 'en' : 'ro'}${pathname === '/' ? '' : pathname}`;
-  }
+  url.pathname = hasRo ? pathname : `/en${pathname === '/' ? '' : pathname}`;
   const res = NextResponse.rewrite(url);
   res.headers.append('Vary', 'Accept');
+  // Romanian is not public yet (lib/i18n.tsx ROMANIAN_PUBLIC): keep it out of search.
+  if (hasRo && !ROMANIAN_PUBLIC) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return res;
 }
 

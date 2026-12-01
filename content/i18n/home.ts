@@ -93,11 +93,13 @@ const en = {
 
 const ro: typeof en = {
   meta: {
-    title: 'TRAX. Terenul conduce.',
+    // Alex, 1 Dec 2026: stays in English.
+    title: 'TRAX. Terrain Leads.',
     description: 'Ture de adventure și off-road pe motocicletă în România, în grupuri mici. Teren real, efort împărțit, povești trăite.',
   },
   hero: {
-    title: 'Aventura adevărată nu te distrează',
+    // "nu te distrează" read as "isn't fun" (Alex). The idea: not a show.
+    title: 'Aventura adevărată nu e spectacol',
     titleAccent: 'Te schimbă',
     plain: 'Ture de adventure și off-road pe motocicletă, prin România, în grupuri mici.',
     seeRides: 'Vezi turele',
