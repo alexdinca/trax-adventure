@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useAptabase } from '@aptabase/react';
 import { LevelBadge } from './ui/LevelBadge';
 import type { ExperienceCardData } from '@/lib/experiences';
+import { lp, type Lang } from '@/lib/i18n';
+import { ui } from '@/content/i18n/ui';
 
 /**
  * One experience as a card (docs/design-refresh-plan.md §7.4). The whole card is
@@ -16,13 +18,13 @@ interface Props {
   card: ExperienceCardData;
   /** Analytics source, unchanged from the old cards. */
   source: 'experiences_page' | 'experiences_preview';
-  /** Show the struck-through old date on postponed editions. */
-  showPreviousDate?: boolean;
   /** For the first cards on a page. */
   priority?: boolean;
+  lang?: Lang;
 }
 
-export function ExperienceCard({ card, source, showPreviousDate = false, priority = false }: Props) {
+export function ExperienceCard({ card, source, priority = false, lang = 'en' }: Props) {
+  const t = ui[lang].card;
   const { trackEvent } = useAptabase();
   const onClick = () =>
     trackEvent('experience_card_click', {
@@ -36,7 +38,7 @@ export function ExperienceCard({ card, source, showPreviousDate = false, priorit
 
   return (
     <Link
-      href={card.href}
+      href={lp(lang, card.href)}
       onClick={onClick}
       className="group flex flex-col h-full bg-trax-paper text-trax-ink border border-trax-ink/15 hover:border-trax-ink/60 transition-colors"
     >
@@ -55,29 +57,17 @@ export function ExperienceCard({ card, source, showPreviousDate = false, priorit
       <div className="flex flex-col flex-1 p-5 md:p-6">
         <h3 className="font-sans text-[24px] md:text-[26px] font-semibold leading-tight">{card.name}</h3>
 
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3 font-sans text-lg text-trax-ink">
-          {card.status === 'postponed' && (
-            <span className="inline-block bg-trax-ochre text-trax-ink text-[15px] font-semibold px-2 py-0.5">Postponed</span>
-          )}
-          {card.status === 'past' && (
-            <span className="inline-block border border-trax-ink/60 text-[15px] font-semibold px-2 py-0.5">Past edition</span>
-          )}
-          {showPreviousDate && card.previousDateLabel && (
-            <span className="line-through text-trax-stone">
-              <span className="sr-only">Was </span>
-              {card.previousDateLabel}
-            </span>
-          )}
-          <span>{card.dateLabel}</span>
-        </p>
+        {/* The experience, not one edition: no Postponed / Past edition tag
+            (Alex, 1 Dec 2026). A date only when an edition is coming up. */}
+        <p className="mt-3 font-sans text-lg text-trax-ink">{card.whenLabel}</p>
 
         <p className="font-body text-lg leading-[1.6] mt-3 text-trax-ink">{card.oneLine}</p>
 
-        {card.difficulty && <LevelBadge level={card.difficulty} className="mt-4" />}
+        {card.difficulty && <LevelBadge level={card.difficulty} lang={lang} className="mt-4" />}
 
         <span className="mt-auto pt-5">
           <span className="flex items-center justify-between min-h-[48px] border-t border-trax-ink/15 pt-1 font-sans text-lg font-semibold text-trax-burgundy group-hover:underline underline-offset-4">
-            See details
+            {t.seeDetails}
             <span aria-hidden="true">→</span>
           </span>
         </span>

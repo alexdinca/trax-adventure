@@ -9,6 +9,9 @@ import { LevelBadge } from '../ui/LevelBadge';
 import { Headline, Body, Label } from '../ui/Typography';
 import { buttonClasses } from '../ui/Button';
 import type { ExperienceCardData } from '@/lib/experiences';
+import type { Lang } from '@/lib/i18n';
+import { lp } from '@/lib/i18n';
+import { homeCopy } from '@/content/i18n/home';
 
 /**
  * Home "Next ride" band (docs/design-refresh-plan.md §8.2): the nearest dated
@@ -18,24 +21,26 @@ import type { ExperienceCardData } from '@/lib/experiences';
 
 interface Props {
   ride?: { card: ExperienceCardData; location: string; length: string };
+  lang: Lang;
 }
 
-export function NextRide({ ride }: Props) {
+export function NextRide({ ride, lang }: Props) {
+  const t = homeCopy[lang].next;
   const { trackEvent } = useAptabase();
 
   if (!ride) {
     return (
       <Band tone="paper" className="!pb-0">
         <Container>
-          <Label className="mb-4 block">Next ride</Label>
-          <Headline className="mb-4">No date is set yet for the next ride.</Headline>
-          <Body className="mb-8">The calendar shows the adventure and off-road events we are following in Romania.</Body>
+          <Label className="mb-4 block">{t.label}</Label>
+          <Headline className="mb-4">{t.noneTitle}</Headline>
+          <Body className="mb-8">{t.noneBody}</Body>
           <Link
             href="/calendar"
             onClick={() => trackEvent('calendar_link_click', { source: 'home_next_ride', timestamp: new Date().toISOString() })}
             className={buttonClasses('secondary-dark')}
           >
-            See the calendar
+            {t.seeCalendar}
           </Link>
         </Container>
       </Band>
@@ -46,9 +51,9 @@ export function NextRide({ ride }: Props) {
   return (
     <Band tone="paper" className="!pb-0">
       <Container>
-        <Label className="mb-4 block">Next ride</Label>
+        <Label className="mb-4 block">{t.label}</Label>
         <Link
-          href={card.href}
+          href={lp(lang, card.href)}
           onClick={() => trackEvent('experience_card_click', { experience: card.analyticsId, source: 'home_next_ride', timestamp: new Date().toISOString() })}
           className="group grid grid-cols-1 lg:grid-cols-2 bg-trax-paper border border-trax-ink/15 hover:border-trax-ink/60 transition-colors"
         >
@@ -57,18 +62,18 @@ export function NextRide({ ride }: Props) {
           </div>
           <div className="p-6 md:p-10 flex flex-col">
             <h2 className="font-sans font-semibold text-[30px] md:text-[44px] leading-tight">{card.name}</h2>
-            <p className="font-sans text-xl md:text-2xl font-semibold mt-2">{card.dateLabel}</p>
+            <p className="font-sans text-xl md:text-2xl font-semibold mt-2">{card.whenLabel}</p>
             <Body className="mt-4">{card.oneLine}</Body>
             <FactGrid
               className="mt-8 !grid-cols-2"
               items={[
-                { label: 'Where', value: location },
-                { label: 'Length', value: length },
-                ...(card.difficulty ? [{ label: 'Level', value: <LevelBadge level={card.difficulty} className="!text-[22px]" /> }] : []),
+                { label: t.where, value: location },
+                { label: t.length, value: length },
+                ...(card.difficulty ? [{ label: t.level, value: <LevelBadge level={card.difficulty} lang={lang} className="!text-[22px]" /> }] : []),
               ]}
             />
             <span className="mt-8 flex items-center justify-between min-h-[48px] border-t border-trax-ink/15 pt-1 font-sans text-lg font-semibold text-trax-burgundy group-hover:underline underline-offset-4">
-              See details <span aria-hidden="true">→</span>
+              {lang === 'ro' ? 'Vezi detalii' : 'See details'} <span aria-hidden="true">→</span>
             </span>
           </div>
         </Link>

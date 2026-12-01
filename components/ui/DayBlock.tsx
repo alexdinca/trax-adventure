@@ -1,6 +1,8 @@
 import React from 'react';
 import { Label } from './Typography';
 import { LevelBadge, type Difficulty } from './LevelBadge';
+import type { Lang } from '@/lib/i18n';
+import { ui } from '@/content/i18n/ui';
 
 /**
  * Day by day for multi-day experiences (docs/design-refresh-plan.md §7.5): a
@@ -19,7 +21,7 @@ export interface Day {
   body: React.ReactNode;
 }
 
-export function DayBlock({ days }: { days: Day[] }) {
+export function DayBlock({ days, lang = 'en' }: { days: Day[]; lang?: Lang }) {
   return (
     <ol>
       {days.map((d, i) => (
@@ -31,13 +33,13 @@ export function DayBlock({ days }: { days: Day[] }) {
             {i + 1}
           </span>
           <div className="min-w-0">
-            <Label>Day {i + 1}</Label>
+            <Label>{ui[lang].day} {i + 1}</Label>
             <p className="font-sans font-semibold text-[22px] md:text-[26px] leading-snug mt-1">{d.title}</p>
             {(d.route || d.km || d.level) && (
               <p className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 font-sans text-lg">
                 {d.route && <span>{d.route}</span>}
                 {d.km && <span>~{d.km} km</span>}
-                {d.level && <LevelBadge level={d.level} />}
+                {d.level && <LevelBadge level={d.level} lang={lang} />}
               </p>
             )}
             <div className="font-body text-lg md:text-xl leading-[1.65] max-w-[62ch] mt-3">{d.body}</div>
