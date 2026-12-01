@@ -31,6 +31,7 @@ export function ExperiencesClient({ cards, lang }: { cards: ExperienceCardData[]
 
       <Band tone="paper">
         <Container>
+          <h2 className="sr-only">{t.listHeading}</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {cards.map((card, i) => (
               <li key={card.slug}>

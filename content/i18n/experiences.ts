@@ -10,6 +10,7 @@ const en = {
     label: 'The Index',
     title: 'TRAX designs experiences, not itineraries.',
     subtitle: 'Five levels. Each with a role. Each earned.',
+    listHeading: 'All experiences',
   },
   preview: {
     label: 'Open Conditions',
@@ -30,6 +31,7 @@ const ro: typeof en = {
     label: 'Experiențele',
     title: 'TRAX construiește experiențe, nu itinerarii.',
     subtitle: 'Cinci niveluri. Fiecare cu rostul lui. Fiecare câștigat pe teren.',
+    listHeading: 'Toate experiențele',
   },
   preview: {
     label: 'Condiții deschise',

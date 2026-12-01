@@ -126,15 +126,24 @@ export default function RootLayout({ children, params }: { children: React.React
           {/* Global background watermark (suppressed inside /app) */}
           <BackgroundMark />
 
+          {/* Lets keyboard users jump past the header; visible only when focused. */}
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-5 focus:bg-trax-bone focus:text-trax-ink focus:font-sans focus:font-semibold focus:text-lg"
+          >
+            {lang === 'ro' ? 'Sari la conținut' : 'Skip to content'}
+          </a>
+
           <PublicChrome lang={lang} />
 
           {/* Analytics — fires page_visit on every route change */}
           <Analytics />
 
           {/* Main content */}
-          <div className="relative z-10">
+          {/* The one main landmark for every page (pages do not add their own). */}
+          <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
             {children}
-          </div>
+          </main>
 
           <PublicFooter lang={lang} />
           <SpeedInsights />

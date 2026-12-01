@@ -18,10 +18,11 @@ export const Headline: React.FC<TextProps> = ({ children, className = '' }) => (
   </h2>
 );
 
-export const SubHeadline: React.FC<TextProps> = ({ children, className = '' }) => (
-  <h3 className={`font-sans font-semibold text-[22px] md:text-[26px] leading-snug tracking-normal mb-5 ${className}`}>
+/** h3 by default; pass as="h2" where it sits directly under the page's h1. */
+export const SubHeadline: React.FC<TextProps & { as?: 'h2' | 'h3' }> = ({ children, className = '', as: Tag = 'h3' }) => (
+  <Tag className={`font-sans font-semibold text-[22px] md:text-[26px] leading-snug tracking-normal mb-5 ${className}`}>
     {children}
-  </h3>
+  </Tag>
 );
 
 export const Body: React.FC<TextProps> = ({ children, className = '' }) => (
