@@ -5,6 +5,8 @@ import { useAptabase } from '@aptabase/react';
 import { Container } from './ui/Container';
 import { buttonClasses, WhatsAppIcon } from './ui/Button';
 import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
+import { lp, type Lang } from '@/lib/i18n';
+import { ui } from '@/content/i18n/ui';
 
 /**
  * Footer (docs/design-refresh-plan.md §7.7): ink band, no photo, one sentence,
@@ -35,15 +37,15 @@ const SOCIAL = [
   },
 ];
 
-const LINKS = [
-  { label: 'About', href: '/about' },
-  { label: 'Manifesto', href: '/manifesto' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Privacy', href: '/privacy' },
-  { label: 'Calendar', href: '/calendar' },
-];
-
-export const Footer: React.FC = () => {
+export const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
+  const t = ui[lang].footer;
+  const LINKS = [
+    { label: t.about, href: lp(lang, '/about') },
+    { label: t.manifesto, href: lp(lang, '/manifesto') },
+    { label: t.contact, href: lp(lang, '/contact') },
+    { label: t.privacy, href: lp(lang, '/privacy') },
+    { label: t.calendar, href: '/calendar' },
+  ];
   const { trackEvent } = useAptabase();
 
   const handleJoinClick = () => {
@@ -67,23 +69,23 @@ export const Footer: React.FC = () => {
       <Container>
         <div className="max-w-[62ch]">
           <p className="font-sans text-[26px] md:text-[32px] font-semibold leading-snug mb-4">
-            Ride with the collective.
+            {t.title}
           </p>
           <p className="font-body text-lg md:text-xl leading-[1.65] text-trax-ash mb-8">
-            Join the TRAX group on WhatsApp to hear about the next rides, or call us.
+            {t.body}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
             <a href={GROUP_URL} target="_blank" rel="noopener noreferrer" onClick={handleJoinClick} className={buttonClasses('primary')}>
               <WhatsAppIcon className="w-6 h-6" />
-              <span>Join the WhatsApp group</span>
+              <span>{t.join}</span>
             </a>
             <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center min-h-[48px] font-sans text-lg text-trax-ochre underline underline-offset-4">
-              Call {PHONE_DISPLAY}
+              {t.call} {PHONE_DISPLAY}
             </a>
           </div>
         </div>
 
-        <ul className="flex flex-wrap gap-x-6 gap-y-4 mt-14" aria-label="TRAX on social media">
+        <ul className="flex flex-wrap gap-x-6 gap-y-4 mt-14" aria-label={t.socialAria}>
           {SOCIAL.map((s) => (
             <li key={s.id}>
               <a
@@ -103,7 +105,7 @@ export const Footer: React.FC = () => {
         </ul>
 
         <div className="mt-14 pt-8 border-t border-trax-bone/15 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <nav aria-label="Footer">
+          <nav aria-label={t.footerAria}>
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {LINKS.map((l) => (
                 <li key={l.href}>
@@ -115,7 +117,7 @@ export const Footer: React.FC = () => {
             </ul>
           </nav>
           <div className="md:text-right">
-            <p className="font-sans text-base text-trax-bone">Real terrain. Shared effort. Earned stories. <span className="text-trax-ochre">#OnTRAX</span></p>
+            <p className="font-sans text-base text-trax-bone">{t.tagline} <span className="text-trax-ochre">#OnTRAX</span></p>
             <p className="font-sans text-[15px] text-trax-ash mt-1">© 2025–{new Date().getFullYear()} TRAX</p>
           </div>
         </div>

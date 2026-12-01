@@ -1,4 +1,5 @@
 import { experiences, type Experience } from './experiences-data';
+import type { Lang } from './i18n';
 
 /**
  * The card layer over the one experiences list (docs/design-refresh-plan.md §7.4).
@@ -44,7 +45,7 @@ export function todayInRomania(now = new Date()) {
  * Upcoming first (dated ones by date, then undated, then postponed), past
  * editions after them, most recent first. Past editions are not hidden.
  */
-export function experienceCards(today = todayInRomania()): ExperienceCardData[] {
+export function experienceCards(lang: Lang = 'en', today = todayInRomania()): ExperienceCardData[] {
   const rank: Record<CardStatus, number> = { open: 0, postponed: 1, past: 2 };
   return experiences
     .map((e) => ({ e, status: cardStatus(e, today) }))
@@ -59,27 +60,30 @@ export function experienceCards(today = todayInRomania()): ExperienceCardData[] 
       name: e.name,
       href: e.href,
       photo: e.photo,
-      photoAlt: e.photoAlt,
+      photoAlt: lang === 'ro' ? e.ro.photoAlt : e.photoAlt,
       photoPosition: e.photoPosition,
-      dateLabel: e.dateLabel,
-      previousDateLabel: e.previousDateLabel,
+      dateLabel: lang === 'ro' ? e.ro.dateLabel : e.dateLabel,
+      previousDateLabel: lang === 'ro' ? e.ro.previousDateLabel : e.previousDateLabel,
       status,
-      oneLine: e.description,
+      oneLine: lang === 'ro' ? e.ro.description : e.description,
       difficulty: e.difficulty,
       analyticsId: e.analyticsId,
     }));
 }
 
 /** The hero date and its tag for one experience page. */
-export function experienceDate(slug: string, today = todayInRomania()) {
+export function experienceDate(slug: string, lang: Lang = 'en', today = todayInRomania()) {
   const e = experiences.find((x) => x.slug === slug);
   if (!e) throw new Error(`Unknown experience: ${slug}`);
   const status = cardStatus(e, today);
   return {
     name: e.name,
-    date: e.dateLabel,
+    date: lang === 'ro' ? e.ro.dateLabel : e.dateLabel,
     status,
-    tag: status === 'past' ? 'Past edition' : status === 'postponed' ? 'Postponed' : undefined,
+    tag:
+      status === 'past' ? (lang === 'ro' ? 'Ediție încheiată' : 'Past edition')
+      : status === 'postponed' ? (lang === 'ro' ? 'Amânat' : 'Postponed')
+      : undefined,
   };
 }
 
@@ -88,12 +92,12 @@ export function experienceDate(slug: string, today = todayInRomania()) {
  * home page "Next ride" band (plan §8.2). Undated and postponed ones do not
  * count. Undefined when nothing is dated, and the home page shows the calendar.
  */
-export function nextRide(today = todayInRomania()) {
+export function nextRide(lang: Lang = 'en', today = todayInRomania()) {
   const next = experiences
     .filter((e) => e.startDate && cardStatus(e, today) === 'open')
     .sort((a, b) => a.startDate!.localeCompare(b.startDate!))[0];
   if (!next) return undefined;
-  const card = experienceCards(today).find((c) => c.slug === next.slug)!;
+  const card = experienceCards(lang, today).find((c) => c.slug === next.slug)!;
   const length = [next.duration, next.distanceKm ? `~${next.distanceKm} km` : null].filter(Boolean).join(' · ');
   return { card, location: next.location, length };
 }

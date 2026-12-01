@@ -1,4 +1,6 @@
 import React from 'react';
+import type { Lang } from '@/lib/i18n';
+import { ui } from '@/content/i18n/ui';
 
 /**
  * Plain three-step difficulty marker (docs/design-refresh-plan.md §7.3): three
@@ -8,14 +10,12 @@ import React from 'react';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
-const STEPS: Record<Difficulty, { filled: number; word: string }> = {
-  easy: { filled: 1, word: 'Easy' },
-  medium: { filled: 2, word: 'Medium' },
-  hard: { filled: 3, word: 'Hard' },
-};
+const FILLED: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 
-export function LevelBadge({ level, className = '' }: { level: Difficulty; className?: string }) {
-  const { filled, word } = STEPS[level];
+export function LevelBadge({ level, lang = 'en', className = '' }: { level: Difficulty; lang?: Lang; className?: string }) {
+  const t = ui[lang].level;
+  const filled = FILLED[level];
+  const word = t[level];
   return (
     <span className={`inline-flex items-center gap-2.5 font-sans text-[15px] font-semibold ${className}`}>
       <span aria-hidden="true" className="flex items-end gap-[3px]">
@@ -28,7 +28,7 @@ export function LevelBadge({ level, className = '' }: { level: Difficulty; class
         ))}
       </span>
       <span>
-        <span className="sr-only">Difficulty: </span>
+        <span className="sr-only">{t.srPrefix}</span>
         {word}
       </span>
     </span>

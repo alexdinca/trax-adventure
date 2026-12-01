@@ -36,6 +36,11 @@ export interface Experience {
   difficulty?: 'easy' | 'medium' | 'hard';
   /** Analytics id for experience_card_click. Unchanged from the old cards. */
   analyticsId: string;
+  /**
+   * Romanian card text (docs/design-refresh-plan.md §9). Draft for Alex's
+   * review. The API and the agent markdown stay English.
+   */
+  ro: { dateLabel: string; previousDateLabel?: string; description: string; photoAlt: string };
 }
 
 /** One phrasing, used on every surface that has to say it. */
@@ -64,6 +69,7 @@ export const experiences: Experience[] = [
     photoAlt: 'Dobrogea landscape',
     dateLabel: '1–3 May 2026',
     analyticsId: 'dobrogea_calling',
+    ro: { dateLabel: '1–3 mai 2026', description: '738 km prin Dobrogea. Teren vechi, efort liniștit, descoperire împreună. Fără ghizi, fără cronometru.', photoAlt: 'Peisaj din Dobrogea' },
   },
   {
     slug: 'out-there',
@@ -86,6 +92,7 @@ export const experiences: Experience[] = [
     // /out-there: "Medium technical, loaded"
     difficulty: 'medium',
     analyticsId: 'out_there',
+    ro: { dateLabel: '14–16 august 2026', description: 'Off-road pe cont propriu și nopți la cort, departe de tot. Mergi departe, dormi fără confort, trăiești cu ce ai pe motocicletă.', photoAlt: 'Motocicletă de adventure încărcată pe o potecă izolată din România' },
   },
   {
     slug: 'carpathian-ridge',
@@ -112,6 +119,7 @@ export const experiences: Experience[] = [
     // /carpathian-ridge: "Technical, sustained"
     difficulty: 'hard',
     analyticsId: 'carpathian_ridge',
+    ro: { dateLabel: 'Urmează o dată nouă', previousDateLabel: '28–30 august 2026', description: 'Trei zile de munte, fără pauză, în Carpați. Oboseala face parte din plan. Teren tehnic. Munți cinstiți.', photoAlt: 'Motocicletă de adventure pe o creastă din Carpați' },
   },
   {
     slug: 'the-ground',
@@ -132,6 +140,7 @@ export const experiences: Experience[] = [
     dateLabel: '21 November 2026',
     // No difficulty: the page says experience level is irrelevant here.
     analyticsId: 'the_ground',
+    ro: { dateLabel: '21 noiembrie 2026', description: 'La un an de la prima întâlnire TRAX, ne întoarcem de unde am pornit. Zi de antrenament deschisă la TCS Racing Park.', photoAlt: 'Motocicliști la antrenament la TCS Racing Park' },
   },
   {
     slug: 'long-way-in',
@@ -154,6 +163,7 @@ export const experiences: Experience[] = [
     // /long-way-in: "Level: Advanced"
     difficulty: 'hard',
     analyticsId: 'long_way_in',
+    ro: { dateLabel: '5 zile · datele vor fi anunțate', description: '1370 km pe traseul ACT Romania, din Maramureș până pe Transfăgărășan. 45% off-road. Pe cont propriu. Fără scurtături.', photoAlt: 'Peisaj montan din România' },
   },
 ];
 

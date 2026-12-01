@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import type { Map as LeafletMapInstance } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { LatLng, RouteWaypoint } from '@/app/briefing/carpathian-ridge/briefing-data';
+import type { LatLng, RouteWaypoint } from '@/app/[lang]/briefing/carpathian-ridge/briefing-data';
 
 const EMBER = '#C04A30';
 

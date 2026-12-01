@@ -10,7 +10,7 @@ import {
   WAYPOINTS,
   DAY_COLORS,
   type LatLng,
-} from '@/app/briefing/out-there/briefing-data';
+} from '@/app/[lang]/briefing/out-there/briefing-data';
 
 const ROUTES: Record<number, LatLng[]> = { 1: ROUTE_DAY1, 2: ROUTE_DAY2, 3: ROUTE_DAY3 };
 

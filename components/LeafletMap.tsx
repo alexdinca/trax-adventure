@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import type { Map as LeafletMap, Polyline } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { DAY1, DAY2, DAY3, DAY_COLORS } from '@/app/briefing/dobrogea-calling/briefing-data';
+import { DAY1, DAY2, DAY3, DAY_COLORS } from '@/app/[lang]/briefing/dobrogea-calling/briefing-data';
 
 interface Props {
   activeDay: number;

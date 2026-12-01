@@ -3,26 +3,27 @@
 import { usePathname } from 'next/navigation';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { basePath, type Lang } from '@/lib/i18n';
 
 /** Surfaces that render without any marketing chrome. */
 const BARE = ['/briefing', '/app'];
-const isBare = (pathname: string) => BARE.some((p) => pathname.startsWith(p));
+const isBare = (pathname: string) => BARE.some((p) => basePath(pathname).startsWith(p));
 
-export function PublicChrome() {
+export function PublicChrome({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   if (isBare(pathname)) return null;
 
   // One solid bar in the page flow (sticky), not a floating blend layer.
-  return <Navigation />;
+  return <Navigation lang={lang} />;
 }
 
-export function PublicFooter() {
+export function PublicFooter({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   if (isBare(pathname)) return null;
 
   return (
     <div className="relative z-10">
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }
