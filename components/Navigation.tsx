@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 import { useAptabase } from '@aptabase/react';
 import { Logo } from '@/components/ui/Logo';
 import { buttonClasses, WhatsAppIcon } from '@/components/ui/Button';
-import { whatsappLink } from '@/lib/whatsapp';
+import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
 
 /**
  * The public header (docs/design-refresh-plan.md §7.1): one solid ink bar in the
  * page flow, sticky. Logo left, plain links, and the one action that is always
- * visible: write to TRAX on WhatsApp.
+ * visible: join the TRAX WhatsApp group.
  */
 
 const LINKS = [
@@ -20,7 +20,8 @@ const LINKS = [
   { label: 'About', path: '/about' },
 ];
 
-const WHATSAPP_HREF = whatsappLink('Salut,\nAș vrea să aflu mai multe despre TRAX.');
+// Alex, 1 Dec 2026: the header button opens the group invite, not a personal chat.
+const WHATSAPP_HREF = WHATSAPP_GROUP_URL;
 
 export const Navigation: React.FC = () => {
   const { trackEvent } = useAptabase();
@@ -159,7 +160,7 @@ export const Navigation: React.FC = () => {
               className={`${buttonClasses('primary')} mt-8`}
             >
               <WhatsAppIcon className="w-6 h-6" />
-              <span>Write to us on WhatsApp</span>
+              <span>Join the WhatsApp group</span>
             </a>
           </nav>
         </div>
