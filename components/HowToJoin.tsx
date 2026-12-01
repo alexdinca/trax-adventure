@@ -25,17 +25,22 @@ interface Props {
   label: string;
   source: string;
   href: string;
+  /** The page's existing analytics event name (defaults to join_button_click). */
+  eventName?: string;
+  /** Leave the three steps out, e.g. on a postponed edition where there is no place to confirm. */
+  showSteps?: boolean;
   /** The page's own invitation copy, shown above the steps. */
   intro?: React.ReactNode;
 }
 
-export function HowToJoin({ label, source, href, intro }: Props) {
+export function HowToJoin({ label, source, href, eventName, showSteps = true, intro }: Props) {
   return (
     <Band tone="bone" id="how-to-join">
       <Container>
         <Headline className="mb-6">How to join</Headline>
         {intro && <div className="mb-10 space-y-4">{intro}</div>}
 
+        {showSteps && (
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-10">
           {STEPS.map((s, i) => (
             <li key={s} className="flex md:flex-col gap-4 border-t-2 border-trax-ink pt-4">
@@ -44,9 +49,10 @@ export function HowToJoin({ label, source, href, intro }: Props) {
             </li>
           ))}
         </ol>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-          <WhatsAppCTA label={label} source={source} href={href} />
+          <WhatsAppCTA label={label} source={source} href={href} eventName={eventName} />
           <a
             href={`tel:${PHONE_TEL}`}
             className="inline-flex items-center min-h-[48px] font-sans text-lg font-semibold text-trax-burgundy underline underline-offset-4"

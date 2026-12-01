@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
-import { Container, Spacer } from '@/components/ui/Container';
-import { Headline, SubHeadline, Body, MonoLabel, Divider } from '@/components/ui/Typography';
-import { WhatsAppCTA } from '@/components/WhatsAppCTA';
+import { Container } from '@/components/ui/Container';
+import { Band } from '@/components/ui/Band';
+import { FactGrid } from '@/components/ui/FactGrid';
+import { LevelBadge } from '@/components/ui/LevelBadge';
+import { BulletList } from '@/components/ui/BulletList';
+import { Headline, SubHeadline, Body, Label } from '@/components/ui/Typography';
+import { ExperienceHero } from '@/components/ExperienceHero';
+import { HowToJoin } from '@/components/HowToJoin';
+import { StickyJoinBar } from '@/components/StickyJoinBar';
 import { whatsappLink } from '@/lib/whatsapp';
+import { experienceDate } from '@/lib/experiences';
 
 export const metadata: Metadata = {
   title: 'The Long Way In · TRAX Adventure',
@@ -16,225 +23,133 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 86400;
+
+const JOIN_HREF = whatsappLink('Salut,\nVreau să mă alătur experienței The Long Way In.\nÎmi dai te rog mai multe detalii?');
+const JOIN_SOURCE = 'the_long_way_in_page';
+
+/**
+ * Experience template (docs/design-refresh-plan.md §8.1). Copy unchanged,
+ * reordered. No day-by-day block: the page has no per-day facts and there is no
+ * GPX for this route yet. The two grey "Route map" placeholders are removed.
+ */
 export default function LongWayInPage() {
+  const when = experienceDate('long-way-in');
+
   return (
-    <div className="min-h-screen pb-24 relative">
-      {/* Hero */}
-      <div className="pt-12 md:pt-16 pb-20 md:pb-32">
+    <div className="relative">
+      <ExperienceHero
+        photo="/assets/trax landscape.png"
+        photoAlt="Romanian mountain landscape"
+        kicker="Five days. One country."
+        name="The Long Way In"
+        plain="A five-day TRAX experience across ACT Romania"
+        date={when.date}
+        dateTag={when.tag}
+        dateTagSolid={when.status === 'postponed'}
+        tagline="Five days. One country. No shortcuts."
+      />
+
+      {/* Facts */}
+      <Band tone="paper">
         <Container>
-          <div className="flex flex-col gap-6">
-            <MonoLabel className="text-trax-ochre">FIVE DAYS. ONE COUNTRY.</MonoLabel>
-            <Headline className="text-5xl md:text-6xl leading-tight">The Long Way In</Headline>
-            <SubHeadline className="text-2xl md:text-3xl text-trax-ash max-w-3xl">A five-day TRAX experience across ACT Romania</SubHeadline>
-            <Body className="text-lg text-trax-ash max-w-2xl mt-4">Five days. One country. No shortcuts.</Body>
-            <div className="flex flex-col sm:flex-row gap-4 mt-8">
-              <WhatsAppCTA label="Request Access" source="the_long_way_in_page" href={whatsappLink('Salut,\nVreau să mă alătur experienței The Long Way In.\nÎmi dai te rog mai multe detalii?')} />
+          <h2 className="sr-only">The details</h2>
+          <FactGrid
+            items={[
+              { label: 'Where', wide: true, value: 'Maramureș → Transfăgărășan', note: 'Start in the Maramureș area, finish at Bâlea' },
+              { label: 'Length', value: '5 days', note: '~1370 km, ~45% off-road (conditions dependent)' },
+              { label: 'Level', value: <LevelBadge level="hard" className="!text-[22px] md:!text-[26px]" />, note: 'Advanced' },
+              { label: 'Sleeping', wide: true, value: 'Small hotels & guesthouses', note: 'Camping optional' },
+              { label: 'Bike', value: 'Adventure / dual-sport', note: 'Properly equipped' },
+              { label: 'Group size', value: 'Limited', note: 'Group size is intentionally limited' },
+              { label: 'Support', value: 'Self-supported', note: 'With TRAX coordination' },
+              { label: 'Language', value: 'Romanian / English' },
+            ]}
+          />
+        </Container>
+      </Band>
+
+      {/* What it is */}
+      <Band tone="paper" className="!pt-0">
+        <Container>
+          <Label className="mb-4 block">The Purpose</Label>
+          <Headline className="mb-6">This Is Not About Crossing Romania</Headline>
+          <Body className="mb-5">ACT Romania already maps the land. TRAX maps the experience.</Body>
+          <Body className="mb-5">The Long Way In is a deliberate five-day traversal of Romania&apos;s backbone, from Maramureș to the high ridges of the Southern Carpathians. It is designed to slow you down, stretch your endurance, and let the country work on you.</Body>
+          <Body>No shortcuts. No rush. No performance.</Body>
+
+          <div className="mt-16 md:mt-24">
+            <Headline className="mb-6">From the North, Into the Spine</Headline>
+            <Body className="mb-5">This experience follows the official ACT Romania track, newly scouted and refined to preserve its spirit.</Body>
+            <Body className="mb-5">Wooden churches in Maramureș. Painted monasteries in Bucovina. Transylvania&apos;s farmland and citadels. The quiet ridges of the Apuseni. The route ends high, on Transalpina and Transfăgărășan.</Body>
+            <Body className="mb-8"><span className="font-semibold">Terrain:</span> tarmac, gravel, forest roads, rocks, mud.</Body>
+            <div className="border-l-4 border-trax-ink pl-5 max-w-[62ch]">
+              <Label className="block">Note</Label>
+              <Body className="mt-1">Riders must respect all local regulations and border areas. No off-track riding.</Body>
+            </div>
+          </div>
+
+          <div className="mt-16 md:mt-24">
+            <Headline className="mb-8">How the Days Flow</Headline>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { label: 'Morning', text: 'Quiet starts. Route context. Weather and terrain notes. Coffee before noise.' },
+                { label: 'Riding', text: 'Ride your rhythm. Regroup naturally. No racing, no pressure, no hierarchy.' },
+                { label: 'Evening', text: 'Food, stories, rest. Phones down when it matters. Some moments stay undocumented.' },
+              ].map((item) => (
+                <div key={item.label} className="border-t-2 border-trax-ink pt-5">
+                  <SubHeadline className="!mb-3">{item.label}</SubHeadline>
+                  <Body>{item.text}</Body>
+                </div>
+              ))}
             </div>
           </div>
         </Container>
-      </div>
+      </Band>
 
-      <Spacer size="lg" />
-
-      {/* Purpose */}
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start mb-20">
-          <div className="md:col-span-7">
-            <SubHeadline className="text-trax-ochre mb-6">The Purpose</SubHeadline>
-            <Headline className="mb-8">This Is Not About Crossing Romania</Headline>
-            <Body className="text-lg space-y-6">
-              <p>ACT Romania already maps the land. TRAX maps the experience.</p>
-              <p>The Long Way In is a deliberate five-day traversal of Romania's backbone, from Maramureș to the high ridges of the Southern Carpathians. It is designed to slow you down, stretch your endurance, and let the country work on you.</p>
-              <p>No shortcuts. No rush. No performance.</p>
-            </Body>
-          </div>
-          <div className="md:col-span-5 flex items-center">
-            <div className="w-full aspect-square bg-trax-grey/10 rounded-lg flex items-center justify-center">
-              <div className="text-center text-trax-ash">
-                <div className="text-sm">Route Visualization</div>
-              </div>
+      {/* Who it is for / what it is not */}
+      <Band tone="ink">
+        <Container>
+          <Headline className="mb-10">This Experience Has a Filter</Headline>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+            <div>
+              <SubHeadline>This Is For</SubHeadline>
+              <BulletList items={['Experienced adventure riders', 'People comfortable with discomfort', 'Riders who value depth over highlights', 'Those ready for five demanding days']} />
+            </div>
+            <div>
+              <SubHeadline>This Is Not For</SubHeadline>
+              <BulletList items={['First-time off-road riders', 'Content-first mindsets', 'Those in a hurry', 'Riders looking for hand-holding']} />
             </div>
           </div>
-        </div>
-      </Container>
 
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Journey Overview */}
-      <Container>
-        <Headline className="mb-12">From the North, Into the Spine</Headline>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="flex items-center justify-center">
-            <div className="w-full aspect-[1/2] bg-trax-grey/10 rounded-lg flex items-center justify-center">
-              <div className="text-center text-trax-ash">
-                <div className="text-sm">Route Map</div>
-                <div className="text-xs mt-2">North → South</div>
-              </div>
-            </div>
+          <div className="mt-16 md:mt-20">
+            <Headline className="mb-6">How We Ride Together</Headline>
+            <Body className="mb-5">Group size is intentionally limited.</Body>
+            <Body className="mb-5">Everyone rides their own bike. Everyone carries their own responsibility. Once the helmet is on, everyone is equal.</Body>
+            <Body>Ego stays behind. Presence comes first.</Body>
           </div>
-          <div className="space-y-6">
-            {[
-              { label: 'Duration', value: '5 days' },
-              { label: 'Distance', value: '~1370 km' },
-              { label: 'Terrain', value: 'Tarmac, gravel, forest roads, rocks, mud' },
-              { label: 'Off-Road', value: '~45% (conditions dependent)' },
-              { label: 'Level', value: 'Advanced' },
-              { label: 'Accommodation', value: 'Small hotels & guesthouses (camping optional)' },
-            ].map((item) => (
-              <div key={item.label}>
-                <MonoLabel className="text-trax-ochre">{item.label}</MonoLabel>
-                <Body className="text-xl mt-2">{item.value}</Body>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
 
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Daily Rhythm */}
-      <Container>
-        <Headline className="mb-12">How the Days Flow</Headline>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { label: 'Morning', text: 'Quiet starts. Route context. Weather and terrain notes. Coffee before noise.' },
-            { label: 'Riding', text: 'Ride your rhythm. Regroup naturally. No racing, no pressure, no hierarchy.' },
-            { label: 'Evening', text: 'Food, stories, rest. Phones down when it matters. Some moments stay undocumented.' },
-          ].map((item) => (
-            <div key={item.label}>
-              <SubHeadline className="text-trax-ochre mb-4">{item.label}</SubHeadline>
-              <Body className="text-lg leading-relaxed">{item.text}</Body>
-            </div>
-          ))}
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* ACT Romania */}
-      <Container>
-        <div className="max-w-3xl">
-          <Headline className="mb-8">ACT Romania, Interpreted by TRAX</Headline>
-          <Body className="text-lg space-y-6 mb-8">
-            <p>This experience follows the official ACT Romania track, newly scouted and refined to preserve its spirit.</p>
-            <p>Wooden churches in Maramureș. Painted monasteries in Bucovina. Transylvania's farmland and citadels. The quiet ridges of the Apuseni. The route ends high, on Transalpina and Transfăgărășan.</p>
-          </Body>
-          <div className="border-l-2 border-trax-red pl-6 py-4">
-            <MonoLabel className="text-sm text-trax-ash">Note</MonoLabel>
-            <Body className="text-sm text-trax-ash mt-2">Riders must respect all local regulations and border areas. No off-track riding.</Body>
-          </div>
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Filter */}
-      <Container>
-        <Headline className="mb-12">This Experience Has a Filter</Headline>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <SubHeadline className="text-trax-ash mb-6">This Is Not For</SubHeadline>
-            <ul className="space-y-4">
-              {['First-time off-road riders', 'Content-first mindsets', 'Those in a hurry', 'Riders looking for hand-holding'].map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="text-trax-ochre mt-1">•</span>
-                  <Body className="text-lg">{item}</Body>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SubHeadline className="text-trax-ochre mb-6">This Is For</SubHeadline>
-            <ul className="space-y-4">
-              {['Experienced adventure riders', 'People comfortable with discomfort', 'Riders who value depth over highlights', 'Those ready for five demanding days'].map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="text-trax-ochre mt-1">•</span>
-                  <Body className="text-lg">{item}</Body>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Group Culture */}
-      <Container>
-        <div className="max-w-3xl">
-          <Headline className="mb-8">How We Ride Together</Headline>
-          <Body className="text-lg space-y-6">
-            <p>Group size is intentionally limited.</p>
-            <p>Everyone rides their own bike. Everyone carries their own responsibility. Once the helmet is on, everyone is equal.</p>
-            <p>Ego stays behind. Presence comes first.</p>
-          </Body>
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Logistics */}
-      <Container>
-        <div className="max-w-3xl">
-          <Headline className="mb-8">Good to Know</Headline>
-          <ul className="space-y-4">
-            {[
-              { label: 'Start', value: 'Northern Romania (Maramureș area)' },
-              { label: 'Finish', value: 'Transfăgărășan (Bâlea area)' },
-              { label: 'Bikes', value: 'Adventure / dual-sport, properly equipped' },
-              { label: 'Language', value: 'Romanian / English' },
-              { label: 'Support', value: 'Self-supported riding with TRAX coordination' },
-            ].map((item) => (
-              <li key={item.label} className="flex flex-col sm:flex-row sm:gap-6">
-                <MonoLabel className="text-trax-ochre flex-shrink-0">{item.label}</MonoLabel>
-                <Body className="text-lg">{item.value}</Body>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-      <Spacer size="lg" />
-
-      {/* Access */}
-      <Container>
-        <div className="max-w-3xl">
-          <Headline className="mb-8">Request Access</Headline>
-          <Body className="text-lg space-y-6 mb-8">
-            <p>The Long Way In is not a mass experience.</p>
-            <p>Participation is limited to preserve pace, safety, and group dynamic. Access is granted based on experience and alignment, not speed or status.</p>
-          </Body>
-          <WhatsAppCTA label="Request Access" source="the_long_way_in_page" href={whatsappLink('Salut,\nVreau să mă alătur experienței The Long Way In.\nÎmi dai te rog mai multe detalii?')} />
-        </div>
-      </Container>
-
-      <Spacer size="lg" />
-      <Divider />
-
-      <Container>
-        <div className="text-center py-20">
-          <Body className="text-lg text-trax-ash italic max-w-2xl mx-auto">
-            You won't remember every kilometer.
+          <p className="mt-16 md:mt-20 font-sans text-[22px] md:text-[26px] font-semibold leading-snug max-w-[40ch]">
+            You won&apos;t remember every kilometer.
             <br />
-            You'll remember the ones that nearly stopped you.
-          </Body>
-          <MonoLabel className="text-trax-ochre mt-6">#OnTRAX</MonoLabel>
-        </div>
-      </Container>
+            You&apos;ll remember the ones that nearly stopped you.
+          </p>
+        </Container>
+      </Band>
+
+      <HowToJoin
+        label="Request Access"
+        source={JOIN_SOURCE}
+        href={JOIN_HREF}
+        intro={
+          <>
+            <Body>The Long Way In is not a mass experience.</Body>
+            <Body>Participation is limited to preserve pace, safety, and group dynamic. Access is granted based on experience and alignment, not speed or status.</Body>
+          </>
+        }
+      />
+
+      <StickyJoinBar name="The Long Way In" date={when.date} href={JOIN_HREF} source={JOIN_SOURCE} />
     </div>
   );
 }

@@ -12,17 +12,19 @@ export interface Fact {
   label: string;
   value: React.ReactNode;
   note?: React.ReactNode;
+  /** Take the full row on phones, for a value too long for half the width. */
+  wide?: boolean;
 }
 
 export function FactGrid({ items, className = '' }: { items: Fact[]; className?: string }) {
   return (
     <dl className={`grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 md:gap-y-10 ${className}`}>
       {items.map((f) => (
-        <div key={f.label} className="border-t-2 pt-4 min-w-0" style={{ borderColor: 'var(--label-color)' }}>
+        <div key={f.label} className={`border-t-2 pt-4 min-w-0 ${f.wide ? 'col-span-2 lg:col-span-1' : ''}`} style={{ borderColor: 'var(--label-color)' }}>
           <dt>
             <Label>{f.label}</Label>
           </dt>
-          <dd className="mt-2 font-sans font-semibold text-[22px] md:text-[26px] leading-tight break-words">{f.value}</dd>
+          <dd className="mt-2 font-sans font-semibold text-[22px] md:text-[26px] leading-tight">{f.value}</dd>
           {f.note && <dd className="mt-2 font-body text-base leading-snug text-trax-stone">{f.note}</dd>}
         </div>
       ))}

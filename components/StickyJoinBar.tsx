@@ -16,9 +16,10 @@ interface Props {
   date: string;
   href: string;
   source: string;
+  eventName?: string;
 }
 
-export function StickyJoinBar({ name, date, href, source }: Props) {
+export function StickyJoinBar({ name, date, href, source, eventName = 'join_button_click' }: Props) {
   const { trackEvent } = useAptabase();
   const [show, setShow] = useState(false);
 
@@ -40,7 +41,7 @@ export function StickyJoinBar({ name, date, href, source }: Props) {
     };
   }, []);
 
-  const onClick = () => trackEvent('join_button_click', { source, url: href, timestamp: new Date().toISOString() });
+  const onClick = () => trackEvent(eventName, { source, url: href, timestamp: new Date().toISOString() });
 
   return (
     <div
