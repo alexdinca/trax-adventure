@@ -51,7 +51,6 @@ const en = {
       'You get the details and confirm your place.',
     ],
   },
-  copyLink: { idle: 'Copy link', done: 'Link copied' },
   photos: 'Photos',
   details: 'The details',
 };
@@ -106,7 +105,6 @@ const ro: UiDict = {
       'Primești detaliile și îți confirmi locul.',
     ],
   },
-  copyLink: { idle: 'Copiază linkul', done: 'Link copiat' },
   photos: 'Fotografii',
   details: 'Detalii',
 };
