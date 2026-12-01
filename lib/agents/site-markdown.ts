@@ -1,5 +1,7 @@
 import { experiences } from '../experiences-data';
-import { calendar } from '../calendar-data';
+import {
+  CATEGORY_LABELS, CURRENT_SEASON, STATUS_LABELS, TRAX_LABELS, displayDate, getEvents, groupByMonth,
+} from '../calendar';
 
 /**
  * The markdown representation of a marketing route.
@@ -33,7 +35,7 @@ export const RECOVERY = `## Where to look next
 - [llms.txt](${BASE}/llms.txt) — what TRAX is, when to use it, and the machine-readable endpoints
 - [Sitemap](${BASE}/sitemap.xml) — every public URL
 - [Experiences](${BASE}/experiences) — the five tiers
-- [Calendar](${BASE}/calendar) — the 2026 season
+- [Calendar](${BASE}/calendar) — adventure and off-road events in Romania, ${CURRENT_SEASON} season
 - [Contact](${BASE}/contact) — how to reach a human
 
 ### JSON endpoints
@@ -80,7 +82,7 @@ interest. It is not a tour operator, a travel agency, or a booking platform.
 ## Sections
 
 - [Experiences](${BASE}/experiences) — the five tiers
-- [Calendar](${BASE}/calendar) — the 2026 season
+- [Calendar](${BASE}/calendar) — adventure and off-road events in Romania, ${CURRENT_SEASON} season
 - [Manifesto](${BASE}/manifesto) — the beliefs the collective is built on
 - [Field Notes](${BASE}/field-notes) — riders' own accounts
 - [About](${BASE}/about) · [Contact](${BASE}/contact) · [Privacy](${BASE}/privacy)
@@ -154,17 +156,20 @@ seat count. A request is made over WhatsApp and answered by a person.
 }
 
 function calendarDoc(): MarkdownDoc {
-  const months = calendar
+  const months = groupByMonth(getEvents(CURRENT_SEASON))
     .map((group) => {
       const events = group.events
         .map((ev) => {
+          const struck = ev.status === 'postponed' || ev.status === 'cancelled';
           const bits = [
-            ev.postponed ? '~~' + ev.date + '~~ **Postponed**' : `**${ev.date}**`,
+            struck ? `~~${displayDate(ev)}~~ **${STATUS_LABELS[ev.status]}**` : `**${displayDate(ev)}**`,
             ev.name,
           ];
           if (ev.location) bits.push(`_${ev.location}_`);
-          bits.push(`(${ev.type})`);
-          if (ev.note) bits.push(`— ${ev.note}`);
+          bits.push(CATEGORY_LABELS[ev.category]);
+          if (ev.trax) bits.push(TRAX_LABELS[ev.trax]);
+          if (ev.status === 'tentative' || ev.status === 'sold-out') bits.push(STATUS_LABELS[ev.status]);
+          if (ev.note) bits.push(ev.note);
           return `- ${bits.join(' · ')}`;
         })
         .join('\n');
@@ -174,22 +179,21 @@ function calendarDoc(): MarkdownDoc {
 
   return {
     status: 200,
-    body: `# TRAX Calendar 2026
+    body: `# Calendar ${CURRENT_SEASON}: adventure and off-road events in Romania
 
-Every TRAX experience, plus the Romanian off-road events the collective tracks.
-
-**Event types**
-
-- \`trax\` — designed and led by TRAX
-- \`collective\` — organised by others, attended by TRAX riders as a group
-- \`radar\` — worth tracking, not officially attended
+Adventure rallies, roadbook events, challenges, camps, training days and races in Romania, curated by TRAX.
+Events marked "TRAX Experience" are designed and led by TRAX; "TRAX Will Join" are run by others and ridden by
+the collective together; everything else is listed so riders know it is on. "Date TBC" means the month is
+expected from last year's edition and the organiser has not announced the days yet.
 
 ${months}
 
 ## Machine-readable
 
-\`GET ${BASE}/api/calendar\` — filterable with \`?type=trax|collective|radar\`
-and \`?from=YYYY-MM-DD\`.
+- \`GET ${BASE}/api/calendar\` — \`?season=YYYY\`, \`?category=adventure,roadbook,…\`, \`?region=Transilvania\`,
+  \`?trax=1\`, \`?from=YYYY-MM-DD\` (the old \`?type=trax|collective|radar\` still works)
+- \`webcal://ridetrax.eu/calendar.ics\` — subscribable iCalendar feed, same filters
+- Past seasons: ${BASE}/calendar/2026
 
 ${RECOVERY}`,
   };
