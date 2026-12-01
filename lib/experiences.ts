@@ -69,3 +69,16 @@ export function experienceCards(today = todayInRomania()): ExperienceCardData[] 
       analyticsId: e.analyticsId,
     }));
 }
+
+/** The hero date and its tag for one experience page. */
+export function experienceDate(slug: string, today = todayInRomania()) {
+  const e = experiences.find((x) => x.slug === slug);
+  if (!e) throw new Error(`Unknown experience: ${slug}`);
+  const status = cardStatus(e, today);
+  return {
+    name: e.name,
+    date: e.dateLabel,
+    status,
+    tag: status === 'past' ? 'Past edition' : status === 'postponed' ? 'Postponed' : undefined,
+  };
+}
