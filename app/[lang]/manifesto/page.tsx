@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/ui/Container';
 import { Band } from '@/components/ui/Band';
 import { Label } from '@/components/ui/Typography';
-import { CopyLinkButton } from '@/components/CopyLinkButton';
 import { pageMetadata, type Lang } from '@/lib/i18n';
 import { readingCopy } from '@/content/i18n/reading';
 
@@ -55,10 +54,7 @@ export default function ManifestoPage({ params }: { params: { lang: Lang } }) {
             <p className="font-semibold"><Lines lines={t.closing} /></p>
           </div>
 
-          <div className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
-            <Label>{t.signature}</Label>
-            <CopyLinkButton lang={lang} />
-          </div>
+          <Label className="mt-14 md:mt-20 block">{t.signature}</Label>
         </Container>
       </Band>
     </>
