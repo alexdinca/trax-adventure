@@ -25,7 +25,7 @@ function labelIcon(L: typeof import('leaflet'), label: string, color: string) {
   const html = `
     <div style="display:flex;align-items:center;gap:6px;transform:translate(-4px,-4px);">
       <span style="width:8px;height:8px;border-radius:50%;background:${color};border:1.5px solid #fff;display:block;flex-shrink:0;"></span>
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#F4F3EF;background:rgba(14,15,17,0.8);padding:2px 6px;white-space:nowrap;">${label}</span>
+      <span style="font-family:var(--font-plex-sans),sans-serif;font-size:13px;font-weight:600;color:#E8E0CC;background:rgba(14,15,17,0.9);padding:3px 7px;white-space:nowrap;">${label}</span>
     </div>
   `;
   return L.divIcon({ html, className: '', iconSize: [0, 0] });
