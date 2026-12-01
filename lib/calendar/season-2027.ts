@@ -41,7 +41,6 @@ export const season2027: Season = {
       source: 'https://expomoto.ro/', lastVerified: '2026-12-01',
     },
     expected({ id: 'adventure-riders-challenge', month: 5, name: 'Adventure Riders Challenge', category: 'challenge', location: 'TCS Racing Park, Bucharest', region: 'Muntenia', href: 'https://tcsracingpark.ro/calendar/' }),
-    expected({ id: 'trails-adventure-camp', month: 5, name: 'Trails Adventure Camp', category: 'camp', location: 'Vatra Dornei', region: 'Bucovina' }),
     expected({ id: 'roadbook-experience', month: 6, name: 'Roadbook Experience', category: 'roadbook' }),
     {
       id: 'roadbook-adventure-challenge', name: 'Roadbook Adventure Challenge', startDate: '2027-06-02', endDate: '2027-06-06',
