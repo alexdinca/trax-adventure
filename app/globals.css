@@ -178,7 +178,8 @@ body {
   --cal-text: 244 243 239;
   --cal-muted: 150 153 158;
   --cal-line: 142 145 150;
-  --cal-accent: 224 48 48;     /* the site red on dark */
+  /* #E03030 was 3.2:1 on ink as text; this lighter red is 6.4:1. */
+  --cal-accent: 240 110 100;
   --cal-ochre: 208 165 100;    /* #D0A564 */
   background-color: rgb(var(--cal-bg));
   color: rgb(var(--cal-text));
@@ -191,7 +192,7 @@ body {
   --cal-muted: 92 88 80;
   --cal-line: 60 56 48;
   --cal-accent: 140 29 24;     /* burgundy #8C1D18 */
-  --cal-ochre: 138 100 36;     /* ochre, darkened for text on paper */
+  --cal-ochre: 111 79 26;      /* deep ochre: 5.6:1 on bone, 6.6:1 on paper */
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
@@ -202,7 +203,7 @@ body {
     --cal-muted: 92 88 80;
     --cal-line: 60 56 48;
     --cal-accent: 140 29 24;
-    --cal-ochre: 138 100 36;
+    --cal-ochre: 111 79 26;
     color-scheme: light;
   }
 }

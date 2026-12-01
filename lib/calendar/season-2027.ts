@@ -41,7 +41,6 @@ export const season2027: Season = {
       source: 'https://expomoto.ro/', lastVerified: '2026-12-01',
     },
     expected({ id: 'adventure-riders-challenge', month: 5, name: 'Adventure Riders Challenge', category: 'challenge', location: 'TCS Racing Park, Bucharest', region: 'Muntenia', href: 'https://tcsracingpark.ro/calendar/' }),
-    expected({ id: 'trails-adventure-camp', month: 5, name: 'Trails Adventure Camp', category: 'camp', location: 'Vatra Dornei', region: 'Bucovina' }),
     expected({ id: 'roadbook-experience', month: 6, name: 'Roadbook Experience', category: 'roadbook' }),
     {
       id: 'roadbook-adventure-challenge', name: 'Roadbook Adventure Challenge', startDate: '2027-06-02', endDate: '2027-06-06',
@@ -59,7 +58,7 @@ export const season2027: Season = {
       source: 'Save-the-date post on Facebook, late November 2026', lastVerified: '2026-12-01',
     },
     expected({ id: 'rorallymarathon', month: 7, name: 'RoRallyMarathon', category: 'race', location: 'Râmnicu Sărat', region: 'Muntenia', href: 'https://www.facebook.com/RoRallyMarathon' }),
-    expected({ id: 'touratech-rally-romania', month: 7, name: 'Touratech Rally Romania', category: 'adventure', location: 'Cheile Grădiștei', region: 'Transilvania', organizer: 'Touratech Romania' }),
+    expected({ id: 'touratech-rally-romania', month: 7, name: 'Touratech Rally Romania', category: 'adventure', organizer: 'Touratech Romania' }),
     {
       id: 'red-bull-romaniacs', name: 'Red Bull Romaniacs', startDate: '2027-07-27', endDate: '2027-07-31',
       category: 'race', status: 'confirmed', location: 'Sibiu', region: 'Transilvania',

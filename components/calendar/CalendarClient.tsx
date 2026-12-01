@@ -11,6 +11,14 @@ import {
 import { buildICS } from '@/lib/calendar/ics';
 import { filterFromParams, paramsFromFilter } from '@/lib/calendar/query';
 import { whatsappLink } from '@/lib/whatsapp';
+import { buttonClasses } from '@/components/ui/Button';
+
+/**
+ * Type follows the public site (docs/design-refresh-plan.md §5): Plex Sans, no
+ * mono, body text 16px and up, labels 14–15px uppercase with light tracking,
+ * no faded text, every control at least 44px tall.
+ */
+const LABEL = 'font-sans font-semibold text-[14px] md:text-[15px] uppercase tracking-[0.06em]';
 
 /** Category dots: mid tones that read on both the paper and the ink background. */
 const CATEGORY_COLOR: Record<Category, string> = {
@@ -87,7 +95,7 @@ function useOutsideClose(open: boolean, close: () => void) {
   return ref;
 }
 
-const menuItem = 'block w-full text-left px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-cal-text/75 hover:text-cal-text hover:bg-cal-text/5 transition-colors';
+const menuItem = 'flex items-center w-full text-left px-4 min-h-[48px] font-sans text-base text-cal-text hover:bg-cal-text/10';
 const menuBox = 'absolute right-0 top-full mt-1 z-50 bg-cal-bg border border-cal-line/25 min-w-[200px] py-1 shadow-lg';
 
 function SaveEvent({ event }: { event: CalendarEvent }) {
@@ -95,19 +103,19 @@ function SaveEvent({ event }: { event: CalendarEvent }) {
   const ref = useOutsideClose(open, () => setOpen(false));
   const { trackEvent } = useAptabase();
   return (
-    <div ref={ref} className="relative flex-shrink-0">
+    <div ref={ref} className="absolute right-0 top-4 sm:relative sm:top-auto flex-shrink-0">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-cal-muted hover:text-cal-text transition-colors px-2 py-1"
-        title="Add to calendar"
+        aria-label={`Add ${event.name} to your calendar`}
+        className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 border border-cal-line/40 font-sans text-base font-semibold text-cal-text hover:bg-cal-text/10"
       >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <rect x="1" y="2" width="12" height="11" rx="1" stroke="currentColor" strokeWidth="1.2" />
           <path d="M1 5h12" stroke="currentColor" strokeWidth="1.2" />
           <path d="M4 1v2M10 1v2M7 8v3M5.5 9.5h3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
-        <span className="hidden sm:inline">Save</span>
+        <span className="hidden sm:inline" aria-hidden="true">Save</span>
       </button>
       {open && (
         <div className={menuBox}>
@@ -140,7 +148,7 @@ function Subscribe({ query }: { query: string }) {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="font-mono text-xs uppercase tracking-widest bg-cal-accent text-[#F4F3EF] px-4 py-2.5 hover:opacity-90 transition-opacity"
+        className={`${buttonClasses('primary', 'sm')} min-h-[48px]`}
       >
         Subscribe{query ? ' to this view' : ''}
       </button>
@@ -159,7 +167,7 @@ function Subscribe({ query }: { query: string }) {
           }}>
             {copied ? 'Link copied' : 'Copy feed link'}
           </button>
-          <p className="px-4 pt-2 pb-2 font-body text-xs text-cal-muted leading-relaxed border-t border-cal-line/15 mt-1">
+          <p className="px-4 pt-3 pb-3 font-body text-base text-cal-muted leading-snug border-t border-cal-line/25 mt-1">
             Every event lands in your calendar, and date changes follow on their own.
           </p>
         </div>
@@ -173,11 +181,11 @@ function Subscribe({ query }: { query: string }) {
 function ThemeToggle({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
   const opts: Theme[] = ['auto', 'light', 'dark'];
   return (
-    <div role="radiogroup" aria-label="Colour theme" className="inline-flex border border-cal-line/25">
+    <div role="radiogroup" aria-label="Colour theme" className="inline-flex border border-cal-line/40">
       {opts.map((t) => (
         <button key={t} role="radio" aria-checked={theme === t} onClick={() => setTheme(t)}
-          className={`font-mono text-[11px] uppercase tracking-widest px-3 py-2 transition-colors ${
-            theme === t ? 'bg-cal-text text-cal-bg' : 'text-cal-muted hover:text-cal-text'}`}>
+          className={`min-h-[44px] px-4 font-sans text-[15px] font-semibold capitalize ${
+            theme === t ? 'bg-cal-text text-cal-bg' : 'text-cal-text hover:bg-cal-text/10'}`}>
           {t}
         </button>
       ))}
@@ -189,12 +197,12 @@ function ThemeToggle({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) =
 
 function Badge({ children, tone }: { children: React.ReactNode; tone: 'accent' | 'text' | 'muted' | 'ochre' }) {
   const cls = {
-    accent: 'text-cal-accent border-cal-accent/60',
-    text: 'text-cal-text border-cal-text/50',
-    muted: 'text-cal-muted border-cal-muted/50',
-    ochre: 'text-cal-ochre border-cal-ochre/60',
+    accent: 'text-cal-accent border-cal-accent',
+    text: 'text-cal-text border-cal-text',
+    muted: 'text-cal-muted border-cal-muted',
+    ochre: 'text-cal-ochre border-cal-ochre',
   }[tone];
-  return <span className={`inline-block font-mono text-[11px] uppercase tracking-widest border px-2 py-0.5 whitespace-nowrap ${cls}`}>{children}</span>;
+  return <span className={`inline-block ${LABEL} border-2 px-2 py-0.5 whitespace-nowrap ${cls}`}>{children}</span>;
 }
 
 function EventRow({ event, past }: { event: CalendarEvent; past: boolean }) {
@@ -206,27 +214,28 @@ function EventRow({ event, past }: { event: CalendarEvent; past: boolean }) {
   const onClick = () => trackEvent('calendar_event_click', { name: event.name, category: event.category, date: event.startDate });
 
   const title = (
-    <span className={`font-sans text-lg md:text-xl font-medium leading-snug transition-colors ${
-      isTrax ? 'group-hover:text-cal-accent' : 'group-hover:text-cal-ochre'}`}>
+    <span className={`font-sans text-xl md:text-[22px] font-semibold leading-snug ${href ? 'underline decoration-2 underline-offset-4 decoration-cal-line/50 group-hover:decoration-cal-text' : ''}`}>
       {event.name}
-      {href && <span className="ml-2 text-cal-accent font-mono text-xs opacity-60 group-hover:opacity-100 transition-opacity">→</span>}
+      {href && <span aria-hidden="true" className="ml-2">→</span>}
     </span>
   );
 
   return (
-    <li className={`group relative flex gap-3 sm:gap-6 py-5 border-b border-cal-line/15 border-l-2 pl-4 sm:pl-6 transition-colors ${
-      isTrax ? 'border-l-cal-accent bg-cal-accent/[0.04]' : event.trax === 'joining' ? 'border-l-cal-text/50' : 'border-l-transparent'
-    } ${past ? 'opacity-55' : ''}`}>
-      <div className="flex-shrink-0 w-24 sm:w-36 pt-1">
-        <span className={`font-mono text-sm uppercase tracking-widest ${struck ? 'line-through text-cal-muted' : tbc ? 'text-cal-muted' : 'text-cal-text/85'}`}>
+    <li className={`group relative flex flex-col sm:flex-row gap-2 sm:gap-6 py-5 border-b border-cal-line/15 border-l-2 pl-4 sm:pl-6 ${
+      isTrax ? 'border-l-cal-accent bg-cal-accent/[0.06]' : event.trax === 'joining' ? 'border-l-cal-text' : 'border-l-transparent'
+    }`}>
+      <div className="flex-shrink-0 sm:w-36 pt-1 pr-14 sm:pr-0">
+        {/* Past events keep full contrast (no fading); they say "Past" instead. */}
+        <span className={`font-sans text-base md:text-lg font-semibold ${struck ? 'line-through text-cal-muted' : tbc || past ? 'text-cal-muted' : 'text-cal-text'}`}>
           {tbc ? 'Date TBC' : displayDate(event)}
         </span>
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-cal-muted">
-            <span className="w-2 h-2 rounded-full" style={{ background: CATEGORY_COLOR[event.category] }} aria-hidden="true" />
+          {past && <Badge tone="muted">Past</Badge>}
+          <span className={`inline-flex items-center gap-2 ${LABEL} text-cal-muted`}>
+            <span className="w-2.5 h-2.5" style={{ background: CATEGORY_COLOR[event.category] }} aria-hidden="true" />
             {CATEGORY_LABELS[event.category]}
           </span>
           {event.trax && <Badge tone={isTrax ? 'accent' : 'text'}>{TRAX_LABELS[event.trax]}</Badge>}
@@ -238,21 +247,20 @@ function EventRow({ event, past }: { event: CalendarEvent; past: boolean }) {
         </div>
         {href ? (
           href.startsWith('http')
-            ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} className="block">{title}</a>
-            : <Link href={href} onClick={onClick} className="block">{title}</Link>
+            ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} className="flex items-center min-h-[44px]">{title}</a>
+            : <Link href={href} onClick={onClick} className="flex items-center min-h-[44px]">{title}</Link>
         ) : <span className="block">{title}</span>}
-        {(event.location || event.region) && (
-          <p className="font-mono text-xs uppercase tracking-widest text-cal-muted mt-1">
-            {[event.location, event.region && event.location?.includes(event.region) ? null : event.region].filter(Boolean).join(' · ')}
-          </p>
+        {/* The place only: no " · region" suffix (Alex, 1 Dec 2026). The region filter stays. */}
+        {event.location && (
+          <p className="font-sans text-base md:text-lg text-cal-muted mt-1">{event.location}</p>
         )}
         {(event.note || event.organizer) && (
-          <p className="font-body text-sm text-cal-muted mt-1">
+          <p className="font-body text-base md:text-lg leading-snug text-cal-muted mt-1">
             {[event.note, event.organizer && !event.note?.includes(event.organizer) ? `By ${event.organizer}` : null].filter(Boolean).join('. ')}
           </p>
         )}
         {verifiedLabel(event.lastVerified) && !tbc && (
-          <p className="font-mono text-[10px] uppercase tracking-widest text-cal-muted/70 mt-2">{verifiedLabel(event.lastVerified)}</p>
+          <p className="font-sans text-[15px] text-cal-muted mt-2">{verifiedLabel(event.lastVerified)}</p>
         )}
       </div>
 
@@ -276,13 +284,13 @@ function NextUp({ events, today }: { events: CalendarEvent[]; today: string }) {
   };
   return (
     <section aria-label="Next up" className="mb-14">
-      <p className="font-mono text-xs uppercase tracking-widest text-cal-muted mb-4">Next up</p>
+      <h2 className={`${LABEL} text-cal-muted mb-4`}>Next up</h2>
       <ol className="grid gap-3 sm:grid-cols-3">
         {next.map((e) => (
           <li key={e.id} className={`p-5 bg-cal-surface border-t-2 ${e.trax === 'experience' ? 'border-cal-accent' : 'border-cal-ochre'}`}>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-cal-ochre mb-2">{when(e)}</p>
-            <p className="font-sans text-lg font-medium leading-snug">{e.name}</p>
-            <p className="font-mono text-xs uppercase tracking-widest text-cal-muted mt-2">
+            <p className={`${LABEL} text-cal-ochre mb-2`}>{when(e)}</p>
+            <p className="font-sans text-xl font-semibold leading-snug">{e.name}</p>
+            <p className="font-sans text-base text-cal-muted mt-2">
               {displayDate(e)}{e.location ? ` · ${e.location}` : ''}
             </p>
           </li>
@@ -297,9 +305,9 @@ function NextUp({ events, today }: { events: CalendarEvent[]; today: string }) {
 function Chip({ on, onClick, children, color }: { on: boolean; onClick: () => void; children: React.ReactNode; color?: string }) {
   return (
     <button onClick={onClick} aria-pressed={on}
-      className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest px-3 py-2 border transition-colors ${
-        on ? 'bg-cal-text text-cal-bg border-cal-text' : 'border-cal-line/25 text-cal-muted hover:text-cal-text hover:border-cal-line/50'}`}>
-      {color && <span className="w-2 h-2 rounded-full" style={{ background: color }} aria-hidden="true" />}
+      className={`inline-flex items-center gap-2 min-h-[44px] px-4 font-sans text-base font-semibold border ${
+        on ? 'bg-cal-text text-cal-bg border-cal-text' : 'border-cal-line/40 text-cal-text hover:border-cal-text'}`}>
+      {color && <span className="w-2.5 h-2.5" style={{ background: color }} aria-hidden="true" />}
       {children}
     </button>
   );
@@ -331,16 +339,6 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
     setFilter(filterFromParams(new URLSearchParams(window.location.search)));
     setToday(todayISO());
   }, []);
-
-  // The site nav is white-on-dark; tell globals.css when the calendar is light.
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const apply = () => document.documentElement.toggleAttribute(
-      'data-cal-light', theme === 'light' || (theme === 'auto' && mq.matches));
-    apply();
-    mq.addEventListener('change', apply);
-    return () => { mq.removeEventListener('change', apply); document.documentElement.removeAttribute('data-cal-light'); };
-  }, [theme]);
 
   const setTheme = (t: Theme) => {
     setThemeState(t);
@@ -375,18 +373,18 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
   const suggest = whatsappLink('Hi, I would like to add an event to the TRAX calendar:\n\nName:\nDates:\nPlace:\nLink:\n');
 
   return (
-    <div className="cal min-h-screen pt-32 pb-24 transition-colors" data-cal-theme={theme}>
+    <div className="cal min-h-screen pt-12 md:pt-16 pb-24" data-cal-theme={theme}>
       <Container>
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-6 mb-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs md:text-sm uppercase tracking-widest text-cal-muted mb-6">
+            <p className={`${LABEL} text-cal-ochre mb-4`}>
               {year} season{!isCurrent && ' · archive'}
             </p>
-            <h1 className="font-sans font-medium text-3xl md:text-4xl lg:text-5xl tracking-trax-wide leading-tight mb-6">
+            <h1 className="font-sans font-semibold text-[34px] md:text-[52px] leading-[1.1] tracking-normal mb-5">
               {isCurrent ? 'Adventure and off-road events in Romania' : `The ${year} season`}
             </h1>
-            <p className="font-body text-cal-text/75 text-lg leading-relaxed">
+            <p className="font-body text-cal-text text-lg md:text-xl leading-[1.65] max-w-[62ch]">
               {isCurrent
                 ? 'Rallies, roadbook events, challenges, camps, training days and the big races, in one place and kept current. Subscribe once and every date lands in your phone calendar.'
                 : `Every event on the ${year} calendar, kept as it was.`}
@@ -400,7 +398,7 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
             <Subscribe query={query} />
             <a href={suggest} target="_blank" rel="noopener noreferrer"
               onClick={() => trackEvent('calendar_suggest_click')}
-              className="font-mono text-xs uppercase tracking-widest text-cal-muted hover:text-cal-text underline underline-offset-4 decoration-cal-line/40">
+              className="inline-flex items-center min-h-[48px] font-sans text-lg font-semibold text-cal-text underline underline-offset-4">
               Suggest an event
             </a>
           </div>
@@ -427,7 +425,7 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
                 <select
                   value={filter.region ?? ''}
                   onChange={(ev) => updateFilter({ ...filter, region: (ev.target.value || undefined) as Region | undefined })}
-                  className="font-mono text-[11px] uppercase tracking-widest px-3 py-2 bg-cal-bg border border-cal-line/25 text-cal-text"
+                  className="min-h-[44px] px-3 font-sans text-base font-semibold bg-cal-bg border border-cal-line/40 text-cal-text"
                 >
                   <option value="">All regions</option>
                   {regions.map((r) => <option key={r} value={r}>{r}</option>)}
@@ -436,29 +434,29 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
             )}
             {active && (
               <button onClick={() => updateFilter({})}
-                className="font-mono text-[11px] uppercase tracking-widest px-3 py-2 text-cal-muted hover:text-cal-text">
-                Clear
+                className="min-h-[44px] px-3 font-sans text-base font-semibold text-cal-text underline underline-offset-4">
+                Clear filters
               </button>
             )}
           </div>
         </section>
 
-        <p className="font-body text-sm text-cal-muted mb-10 max-w-3xl">
-          <span className="text-cal-accent">TRAX Experience</span>: designed and led by TRAX.{' '}
-          <span className="text-cal-text">TRAX Will Join</span>: organised by others, the collective rides it together.
+        <p className="font-body text-base md:text-lg leading-[1.6] text-cal-muted mb-10 max-w-3xl">
+          <span className="font-semibold text-cal-accent">TRAX Experience</span>: designed and led by TRAX.{' '}
+          <span className="font-semibold text-cal-text">TRAX Will Join</span>: organised by others, the collective rides it together.
           Everything else is listed so you know it is on.
         </p>
 
         {/* List */}
         {groups.length === 0 ? (
-          <p className="font-body text-cal-muted py-16">Nothing matches these filters.</p>
+          <p className="font-body text-lg text-cal-text py-16">Nothing matches these filters.</p>
         ) : (
           <div className="space-y-14">
             {groups.map((g) => (
               <section key={g.month} aria-label={g.month}>
                 <div className="flex items-center gap-6 mb-1">
-                  <h2 className="font-sans text-2xl md:text-3xl font-medium text-cal-text/45 select-none flex-shrink-0">{g.month}</h2>
-                  <div className="flex-1 h-px bg-cal-line/20" />
+                  <h2 className="font-sans text-[26px] md:text-[32px] font-semibold text-cal-text flex-shrink-0">{g.month}</h2>
+                  <div className="flex-1 h-px bg-cal-line/30" />
                 </div>
                 <ul>
                   {g.events.map((e) => (
@@ -472,30 +470,30 @@ export function CalendarClient({ year, isCurrent, events, seasons, currentSeason
 
         {hidePast && pastCount > 0 && (
           <button onClick={() => setShowPast(true)}
-            className="mt-10 font-mono text-xs uppercase tracking-widest text-cal-muted hover:text-cal-text underline underline-offset-4">
+            className="mt-10 inline-flex items-center min-h-[48px] font-sans text-lg font-semibold text-cal-text underline underline-offset-4">
             Show {pastCount} past event{pastCount === 1 ? '' : 's'}
           </button>
         )}
 
         {/* Footer */}
         <div className="border-t border-cal-line/20 pt-10 mt-20 space-y-4">
-          <p className="font-body text-sm text-cal-muted max-w-2xl leading-relaxed">
+          <p className="font-body text-base md:text-lg text-cal-muted max-w-[62ch] leading-[1.6]">
             Events not marked TRAX are run by their organisers; check details and registration with them.
             Dates marked TBC are expected from last year&apos;s edition and are confirmed here once announced.
             Know an event that is missing, or a date that changed?{' '}
-            <a href={suggest} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cal-text">Tell us</a>.
+            <a href={suggest} target="_blank" rel="noopener noreferrer" className="font-semibold text-cal-text underline underline-offset-4">Tell us</a>.
           </p>
-          <p className="font-mono text-xs uppercase tracking-widest text-cal-muted">
+          <p className="font-sans text-base text-cal-muted">
             Seasons:{' '}
             {seasons.map((y, i) => (
               <React.Fragment key={y}>
                 {i > 0 && ' · '}
-                {y === year ? <span className="text-cal-text">{y}</span>
-                  : <Link href={y === currentSeason ? '/calendar' : `/calendar/${y}`} className="hover:text-cal-text underline underline-offset-4">{y}</Link>}
+                {y === year ? <span className="font-semibold text-cal-text">{y}</span>
+                  : <Link href={y === currentSeason ? '/calendar' : `/calendar/${y}`} className="inline-flex items-center min-h-[44px] font-semibold text-cal-text underline underline-offset-4">{y}</Link>}
               </React.Fragment>
             ))}
             {' · '}
-            <a href="/api/calendar" className="hover:text-cal-text underline underline-offset-4">JSON</a>
+            <a href="/api/calendar" className="inline-flex items-center min-h-[44px] font-semibold text-cal-text underline underline-offset-4">JSON</a>
           </p>
         </div>
       </Container>
