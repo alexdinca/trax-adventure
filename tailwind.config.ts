@@ -15,6 +15,16 @@ const config: Config = {
           red:   '#E03030',
           grey:  '#8E9196',
         },
+        // The calendar's own theme (light + dark), set by .cal in globals.css.
+        cal: {
+          bg:      'rgb(var(--cal-bg) / <alpha-value>)',
+          surface: 'rgb(var(--cal-surface) / <alpha-value>)',
+          text:    'rgb(var(--cal-text) / <alpha-value>)',
+          muted:   'rgb(var(--cal-muted) / <alpha-value>)',
+          line:    'rgb(var(--cal-line) / <alpha-value>)',
+          accent:  'rgb(var(--cal-accent) / <alpha-value>)',
+          ochre:   'rgb(var(--cal-ochre) / <alpha-value>)',
+        },
       },
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'sans-serif'],

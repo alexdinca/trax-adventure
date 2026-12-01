@@ -143,3 +143,52 @@ body {
     transition: none !important;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   /calendar — its own light and dark theme. Scoped to the calendar on purpose:
+   the rest of the site stays dark. Values are RGB triplets for Tailwind's
+   `bg-cal-*` / `text-cal-*` (with alpha). data-cal-theme: auto | light | dark.
+   ────────────────────────────────────────────────────────────────────────── */
+.cal {
+  --cal-bg: 14 15 17;          /* ink #0E0F11 */
+  --cal-surface: 24 25 28;
+  --cal-text: 244 243 239;
+  --cal-muted: 150 153 158;
+  --cal-line: 142 145 150;
+  --cal-accent: 224 48 48;     /* the site red on dark */
+  --cal-ochre: 208 165 100;    /* #D0A564 */
+  background-color: rgb(var(--cal-bg));
+  color: rgb(var(--cal-text));
+  color-scheme: dark;
+}
+.cal[data-cal-theme='light'] {
+  --cal-bg: 244 241 232;       /* paper, a lighter bone */
+  --cal-surface: 232 224 204;  /* bone #E8E0CC */
+  --cal-text: 14 15 17;
+  --cal-muted: 92 88 80;
+  --cal-line: 60 56 48;
+  --cal-accent: 140 29 24;     /* burgundy #8C1D18 */
+  --cal-ochre: 138 100 36;     /* ochre, darkened for text on paper */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  .cal[data-cal-theme='auto'] {
+    --cal-bg: 244 241 232;
+    --cal-surface: 232 224 204;
+    --cal-text: 14 15 17;
+    --cal-muted: 92 88 80;
+    --cal-line: 60 56 48;
+    --cal-accent: 140 29 24;
+    --cal-ochre: 138 100 36;
+    color-scheme: light;
+  }
+}
+.cal ::selection { background: rgb(var(--cal-accent)); color: #F4F3EF; }
+
+/* The site nav is white text in a blend layer that only works on dark pages.
+   When the calendar is light, CalendarClient sets data-cal-light on <html>. */
+html[data-cal-light] nav ul,
+html[data-cal-light] nav .md\:hidden > button { mix-blend-mode: normal; }
+html[data-cal-light] nav > ul .text-trax-white { color: #0E0F11; }
+html[data-cal-light] nav > ul .text-trax-white:hover { color: #8C1D18; }
+html[data-cal-light] nav .md\:hidden > button span { background-color: #0E0F11; }
