@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { MonoLabel } from '@/components/ui/Typography';
+import { Band } from '@/components/ui/Band';
+import { Label } from '@/components/ui/Typography';
 
 /**
  * Returned with a real HTTP 404 by Next.
@@ -19,37 +20,38 @@ const ELSEWHERE = [
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Container className="text-center">
-        <MonoLabel className="mb-8 block text-trax-ash">404</MonoLabel>
-        <p className="font-sans text-2xl md:text-4xl text-trax-white mb-12 tracking-normal">
+    <Band tone="ink" className="min-h-[70vh]">
+      <Container>
+        <Label className="mb-4 block">404</Label>
+        <h1 className="font-sans font-semibold text-[32px] md:text-[48px] leading-tight mb-10 max-w-3xl">
           This trail doesn&apos;t exist. But others do.
-        </p>
+        </h1>
 
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-12">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mb-12">
           {ELSEWHERE.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="font-mono text-sm uppercase tracking-widest text-trax-ochre hover:text-trax-white transition-colors duration-300 border-b border-trax-red/40 hover:border-trax-white pb-1"
-            >
-              {l.label} →
-            </Link>
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className="flex items-center justify-between min-h-[64px] px-5 border-2 border-trax-bone font-sans text-xl font-semibold hover:bg-trax-bone hover:text-trax-ink transition-colors"
+              >
+                {l.label} <span aria-hidden="true">→</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Machine-readable indexes, stated plainly so a crawler that lands
             here can recover without guessing at conventional paths. */}
-        <p className="font-mono text-[11px] uppercase tracking-widest text-trax-ash">
-          <a href="/sitemap.xml" className="hover:text-trax-white transition-colors">
+        <p className="font-sans text-base text-trax-ash">
+          <a href="/sitemap.xml" className="inline-flex items-center min-h-[48px] underline underline-offset-4 hover:text-trax-bone">
             sitemap.xml
           </a>
-          <span className="mx-3">·</span>
-          <a href="/llms.txt" className="hover:text-trax-white transition-colors">
+          <span className="mx-3" aria-hidden="true">·</span>
+          <a href="/llms.txt" className="inline-flex items-center min-h-[48px] underline underline-offset-4 hover:text-trax-bone">
             llms.txt
           </a>
         </p>
       </Container>
-    </div>
+    </Band>
   );
 }

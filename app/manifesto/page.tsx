@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { Container } from '@/components/ui/Container';
+import { Band } from '@/components/ui/Band';
+import { Label } from '@/components/ui/Typography';
 import { CopyLinkButton } from '@/components/CopyLinkButton';
 
 export const metadata: Metadata = {
@@ -12,48 +15,52 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Reading page (docs/design-refresh-plan.md §8.3). Same words as before, set in
+ * sentence case instead of letter-spaced capitals, which are slow to read.
+ */
 export default function ManifestoPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 py-32 text-center">
-      <div className="max-w-3xl mx-auto">
-        <div className="space-y-8 md:space-y-12">
-          <p className="font-sans font-semibold text-2xl md:text-4xl lg:text-5xl tracking-[0.12em] text-trax-white leading-[1.3]">
-            WE DON'T CHASE DESTINATIONS.
+    <>
+      <Band tone="ink" className="!pb-10 md:!pb-14">
+        <Container>
+          <Label className="mb-4 block">Manifesto</Label>
+          <h1 className="font-sans font-semibold text-[40px] md:text-[64px] leading-[1.08] max-w-4xl">
+            We don&apos;t chase destinations.
             <br />
-            WE CHASE PRESENCE.
-          </p>
+            <span className="text-trax-ochre">We chase presence.</span>
+          </h1>
+        </Container>
+      </Band>
 
-          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-bone leading-[1.6]">
-            WE BELIEVE COMFORT DULLS INSTINCT,
-            <br />
-            AND UNCERTAINTY REVEALS CHARACTER.
-          </p>
+      <Band tone="paper">
+        <Container>
+          <div className="max-w-[34ch] md:max-w-[40ch] space-y-8 md:space-y-10 font-sans text-[24px] md:text-[34px] leading-[1.35]">
+            <p>
+              We believe comfort dulls instinct,
+              <br className="hidden md:block" />
+              and uncertainty reveals character.
+            </p>
+            <p>
+              We ride where maps become suggestions,
+              <br className="hidden md:block" />
+              where effort is shared,
+              <br className="hidden md:block" />
+              and ego doesn&apos;t survive long.
+            </p>
+            <p className="font-semibold">
+              TRAX exists for those who don&apos;t need applause.
+              <br className="hidden md:block" />
+              Just truth, terrain and real connection.
+            </p>
+          </div>
 
-          <p className="font-sans font-light text-lg md:text-2xl lg:text-3xl tracking-[0.08em] text-trax-bone leading-[1.6]">
-            WE RIDE WHERE MAPS BECOME SUGGESTIONS,
-            <br />
-            WHERE EFFORT IS SHARED,
-            <br />
-            AND EGO DOESN'T SURVIVE LONG.
-          </p>
-
-          <p className="font-sans font-semibold text-xl md:text-3xl lg:text-4xl tracking-[0.1em] text-trax-white leading-[1.4]">
-            TRAX EXISTS FOR THOSE WHO DON'T NEED APPLAUSE.
-            <br />
-            JUST TRUTH, TERRAIN AND REAL CONNECTION.
-          </p>
-        </div>
-
-        <div className="mt-16 md:mt-24">
-          <p className="font-mono text-xs md:text-sm uppercase tracking-widest text-trax-ash">
-            TRAX, MMXXV
-          </p>
-        </div>
-
-        <div className="mt-12">
-          <CopyLinkButton />
-        </div>
-      </div>
-    </div>
+          <div className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
+            <Label>TRAX, MMXXV</Label>
+            <CopyLinkButton />
+          </div>
+        </Container>
+      </Band>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { buttonClasses } from './ui/Button';
 
+/** Copies the page URL. An outlined button on paper; the result is announced to screen readers. */
 export function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
 
@@ -11,11 +13,8 @@ export function CopyLinkButton() {
   };
 
   return (
-    <button
-      onClick={handleCopy}
-      className="font-mono text-xs uppercase tracking-widest text-trax-grey/50 hover:text-trax-grey transition-colors duration-300"
-    >
-      {copied ? 'Link copied' : 'Copy link'}
+    <button type="button" onClick={handleCopy} className={buttonClasses('secondary-dark')}>
+      <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
     </button>
   );
 }
