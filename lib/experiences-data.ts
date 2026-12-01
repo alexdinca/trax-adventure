@@ -20,6 +20,22 @@ export interface Experience {
    * planned around it is owed a different sentence than one who never heard of it.
    */
   status: 'active' | 'upcoming' | 'tbd' | 'postponed';
+  /** Card photo, shown at full strength (docs/design-refresh-plan.md §7.4). */
+  photo: string;
+  photoAlt: string;
+  /** CSS object-position for the 4:3 crop, when the default centre crops badly. */
+  photoPosition?: string;
+  /** The date as the card says it. */
+  dateLabel: string;
+  /** For a postponed edition: the date that was announced, shown struck through. */
+  previousDateLabel?: string;
+  /**
+   * Plain difficulty marker (plan §7.3). Only where the experience page states
+   * it; left out otherwise, never guessed.
+   */
+  difficulty?: 'easy' | 'medium' | 'hard';
+  /** Analytics id for experience_card_click. Unchanged from the old cards. */
+  analyticsId: string;
 }
 
 /** One phrasing, used on every surface that has to say it. */
@@ -35,14 +51,19 @@ export const experiences: Experience[] = [
     dates: '1st – 3rd May 2026',
     startDate: '2026-05-01',
     endDate: '2026-05-03',
-    description: '650km across Dobrogea. Ancient terrain, quiet effort, shared discovery. No tour guides, no performance metrics.',
+    // 738 km is the figure on /dobrogea-calling; the old 650 km had drifted.
+    description: '738 km across Dobrogea. Ancient terrain, quiet effort, shared discovery. No tour guides, no performance metrics.',
     longDescription: 'Three days through the oldest terrain in Romania. Dobrogea sits east of everything, between the Danube and the Black Sea, shaped by centuries of wind and water. TRAX navigates it without shortcuts, flat limestone plateaus, gorges, river deltas, and long gravel roads that end at places you don\'t find on tourist maps.',
     image: '/assets/dobrogea/dobrogea.jpg',
     href: '/dobrogea-calling',
     duration: '3 days',
-    distanceKm: 650,
+    distanceKm: 738,
     level: 'intermediate',
     status: 'active',
+    photo: '/assets/dobrogea/dobrogea.jpg',
+    photoAlt: 'Dobrogea landscape',
+    dateLabel: '1–3 May 2026',
+    analyticsId: 'dobrogea_calling',
   },
   {
     slug: 'out-there',
@@ -54,11 +75,17 @@ export const experiences: Experience[] = [
     endDate: '2026-08-16',
     description: 'Self-supported off-road riding and remote camping. Ride remote, camp without infrastructure, live intentionally off the bike.',
     longDescription: 'A three-day self-supported expedition into remote terrain. No hotels, no support vehicles, no pre-arranged stops. Riders carry what they need. Camp where it makes sense. The experience is built around the gap between what you brought and what the terrain asks for.',
-    image: '/assets/trax landscape.png',
+    image: '/assets/out-there/bliss-there.jpg',
     href: '/out-there',
     duration: '3 days',
     level: 'advanced',
     status: 'active',
+    photo: '/assets/out-there/bliss-there.jpg',
+    photoAlt: 'Loaded adventure motorcycle on a remote Romanian trail',
+    dateLabel: '14–16 August 2026',
+    // /out-there: "Medium technical, loaded"
+    difficulty: 'medium',
+    analyticsId: 'out_there',
   },
   {
     slug: 'carpathian-ridge',
@@ -72,11 +99,19 @@ export const experiences: Experience[] = [
     dates: 'Postponed · To be rescheduled',
     description: 'Three days of sustained mountain riding in the Carpathians. Fatigue as design. Technical terrain. Honest mountains.',
     longDescription: 'The Carpathians don\'t reward speed. They reward patience, line choice, and a willingness to be genuinely uncomfortable. This three-day experience follows high-altitude ridge trails with long technical sections, significant elevation, and no flat recovery days.',
-    image: '/assets/trax landscape.png',
+    image: '/assets/carpathian-ridge/IMG_6451.jpg',
     href: '/carpathian-ridge',
     duration: '3 days',
     level: 'advanced',
     status: 'postponed',
+    photo: '/assets/carpathian-ridge/IMG_6451.jpg',
+    photoAlt: 'Adventure motorcycle on a Carpathian ridge trail',
+    photoPosition: 'center bottom',
+    dateLabel: 'To be rescheduled',
+    previousDateLabel: '28–30 August 2026',
+    // /carpathian-ridge: "Technical, sustained"
+    difficulty: 'hard',
+    analyticsId: 'carpathian_ridge',
   },
   {
     slug: 'the-ground',
@@ -87,11 +122,16 @@ export const experiences: Experience[] = [
     startDate: '2026-11-21',
     description: 'One year since the first TRAX gathering. A return to where it began. Open training day at TCS Racing Park.',
     longDescription: 'The Ground is where the TRAX collective started, a training day at TCS Racing Park in Bucharest. Not a competition. Not a race. A shared day of learning, technical practice, and connection with the same people who show up when the terrain gets difficult.',
-    image: '/assets/trax landscape.png',
+    image: '/assets/the-ground/IMG_3217.jpg',
     href: '/the-ground',
     duration: '1 day',
     level: 'intro',
     status: 'active',
+    photo: '/assets/the-ground/IMG_3217.jpg',
+    photoAlt: 'Riders training at TCS Racing Park',
+    dateLabel: '21 November 2026',
+    // No difficulty: the page says experience level is irrelevant here.
+    analyticsId: 'the_ground',
   },
   {
     slug: 'long-way-in',
@@ -108,6 +148,12 @@ export const experiences: Experience[] = [
     offRoadPercent: 45,
     level: 'expert',
     status: 'upcoming',
+    photo: '/assets/trax landscape.png',
+    photoAlt: 'Romanian mountain landscape',
+    dateLabel: '5 days · dates to be announced',
+    // /long-way-in: "Level: Advanced"
+    difficulty: 'hard',
+    analyticsId: 'long_way_in',
   },
 ];
 
