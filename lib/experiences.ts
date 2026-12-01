@@ -82,3 +82,18 @@ export function experienceDate(slug: string, today = todayInRomania()) {
     tag: status === 'past' ? 'Past edition' : status === 'postponed' ? 'Postponed' : undefined,
   };
 }
+
+/**
+ * The nearest experience with a firm date that has not happened yet, for the
+ * home page "Next ride" band (plan §8.2). Undated and postponed ones do not
+ * count. Undefined when nothing is dated, and the home page shows the calendar.
+ */
+export function nextRide(today = todayInRomania()) {
+  const next = experiences
+    .filter((e) => e.startDate && cardStatus(e, today) === 'open')
+    .sort((a, b) => a.startDate!.localeCompare(b.startDate!))[0];
+  if (!next) return undefined;
+  const card = experienceCards(today).find((c) => c.slug === next.slug)!;
+  const length = [next.duration, next.distanceKm ? `~${next.distanceKm} km` : null].filter(Boolean).join(' · ');
+  return { card, location: next.location, length };
+}
