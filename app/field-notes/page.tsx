@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllFieldNotes } from '@/lib/field-notes';
-import { Container, Spacer } from '@/components/ui/Container';
-import { Headline, MonoLabel } from '@/components/ui/Typography';
+import { Container } from '@/components/ui/Container';
+import { Band } from '@/components/ui/Band';
+import { Body, Label } from '@/components/ui/Typography';
 
 export const metadata: Metadata = {
   title: 'Field Notes',
@@ -15,51 +16,55 @@ export const metadata: Metadata = {
   },
 };
 
+/** Field notes index (docs/design-refresh-plan.md §8.3): ink title band, paper list. */
 export default function FieldNotesPage() {
   const notes = getAllFieldNotes();
 
   return (
-    <div className="min-h-screen pt-12 md:pt-16 pb-24">
-      <Container>
-        <MonoLabel className="mb-8 block">Field Notes</MonoLabel>
-        <Headline className="mb-6 max-w-2xl">Dispatches from the Terrain</Headline>
-        <p className="font-body text-trax-bone text-lg max-w-xl mb-16 leading-relaxed">
-          Not reports. Not recaps.<br />
-          What stays after the ride.
-        </p>
+    <>
+      <Band tone="ink" className="!pb-10 md:!pb-14">
+        <Container>
+          <Label className="mb-4 block">Field Notes</Label>
+          <h1 className="font-sans font-semibold text-[40px] md:text-[64px] leading-[1.08] max-w-3xl mb-5">
+            Dispatches from the Terrain
+          </h1>
+          <Body>
+            Not reports. Not recaps.<br />
+            What stays after the ride.
+          </Body>
+        </Container>
+      </Band>
 
-        <div className="divide-y divide-trax-grey/15">
-          {notes.map((note) => (
-            <Link
-              key={note.slug}
-              href={`/field-notes/${note.slug}`}
-              className="group flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-12 py-8 hover:bg-trax-white/[0.02] -mx-6 px-6 transition-colors duration-300"
-            >
-              <div className="flex-shrink-0 sm:w-36">
-                <span className="font-mono text-xs text-trax-ash uppercase tracking-widest">
-                  {note.date}
-                </span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <h2 className="font-sans text-xl md:text-2xl font-medium text-trax-white group-hover:text-trax-ochre transition-colors duration-200 leading-snug mb-2">
-                  {note.title}
-                  <span className="ml-3 text-trax-ochre font-mono text-sm opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                </h2>
-                <p className="font-body text-trax-bone text-sm leading-relaxed mb-2">
-                  {note.excerpt}
-                </p>
-                {note.location && (
-                  <span className="font-mono text-xs text-trax-ash uppercase tracking-widest">
-                    {note.location}
+      <Band tone="paper">
+        <Container>
+          <ul className="border-t border-trax-ink/20">
+            {notes.map((note) => (
+              <li key={note.slug} className="border-b border-trax-ink/20">
+                <Link
+                  href={`/field-notes/${note.slug}`}
+                  className="group flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-12 py-8"
+                >
+                  <span className="flex-shrink-0 sm:w-40 font-sans text-base font-semibold text-trax-stone pt-1">
+                    {note.date}
                   </span>
-                )}
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <Spacer size="xl" />
-      </Container>
-    </div>
+                  <span className="flex-1 min-w-0 block">
+                    <span className="block font-sans text-[22px] md:text-[26px] font-semibold leading-snug text-trax-ink group-hover:underline underline-offset-4">
+                      {note.title}
+                    </span>
+                    <span className="block font-body text-lg leading-[1.6] mt-2 max-w-[62ch]">{note.excerpt}</span>
+                    {note.location && (
+                      <span className="block font-sans text-base text-trax-stone mt-2">{note.location}</span>
+                    )}
+                    <span className="inline-flex items-center gap-2 min-h-[44px] mt-2 font-sans text-lg font-semibold text-trax-burgundy">
+                      Read <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Band>
+    </>
   );
 }
