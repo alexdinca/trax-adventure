@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAptabase } from '@aptabase/react';
 import { Container } from './ui/Container';
 import { buttonClasses, WhatsAppIcon } from './ui/Button';
-import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
+import { WHATSAPP_JOIN_URL } from '@/lib/whatsapp';
 import { lp, type Lang } from '@/lib/i18n';
 import { ui } from '@/content/i18n/ui';
 
@@ -14,7 +14,8 @@ import { ui } from '@/content/i18n/ui';
  * Analytics event names and sources are unchanged.
  */
 
-const GROUP_URL = WHATSAPP_GROUP_URL;
+// A join request to Alex, not a public group invite (Alex, 23 Dec 2026).
+const GROUP_URL = WHATSAPP_JOIN_URL;
 
 const SOCIAL = [
   {
