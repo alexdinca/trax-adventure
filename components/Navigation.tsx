@@ -5,18 +5,19 @@ import { usePathname } from 'next/navigation';
 import { useAptabase } from '@aptabase/react';
 import { Logo } from '@/components/ui/Logo';
 import { buttonClasses, WhatsAppIcon } from '@/components/ui/Button';
-import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
+import { WHATSAPP_JOIN_URL } from '@/lib/whatsapp';
 import { basePath, isUnlocalized, lp, ROMANIAN_PUBLIC, type Lang } from '@/lib/i18n';
 import { ui } from '@/content/i18n/ui';
 
 /**
  * The public header (docs/design-refresh-plan.md §7.1): one solid ink bar in the
  * page flow, sticky. Logo left, plain links, the language switch, and the one
- * action that is always visible: join the TRAX WhatsApp group.
+ * action that is always visible: ask to join TRAX Collective on WhatsApp.
  */
 
-// Alex, 1 Dec 2026: the header button opens the group invite, not a personal chat.
-const WHATSAPP_HREF = WHATSAPP_GROUP_URL;
+// Alex, 23 Dec 2026: no public group invite (it drew spam). The button opens a
+// chat with Alex with a join request prefilled; he sends the group link.
+const WHATSAPP_HREF = WHATSAPP_JOIN_URL;
 
 export const Navigation: React.FC<{ lang: Lang }> = ({ lang }) => {
   const t = ui[lang].nav;

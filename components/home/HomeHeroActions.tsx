@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useAptabase } from '@aptabase/react';
 import { buttonClasses, WhatsAppIcon } from '../ui/Button';
-import { WHATSAPP_GROUP_URL } from '@/lib/whatsapp';
+import { WHATSAPP_JOIN_URL } from '@/lib/whatsapp';
 import { lp, type Lang } from '@/lib/i18n';
 import { homeCopy } from '@/content/i18n/home';
 
@@ -23,10 +23,10 @@ export function HomeHeroActions({ lang }: { lang: Lang }) {
         {t.seeRides}
       </Link>
       <a
-        href={WHATSAPP_GROUP_URL}
+        href={WHATSAPP_JOIN_URL}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => trackEvent('join_button_click', { source: 'home_hero', url: WHATSAPP_GROUP_URL, timestamp: new Date().toISOString() })}
+        onClick={() => trackEvent('join_button_click', { source: 'home_hero', url: WHATSAPP_JOIN_URL, timestamp: new Date().toISOString() })}
         className={buttonClasses('secondary')}
       >
         <WhatsAppIcon className="w-6 h-6" />
